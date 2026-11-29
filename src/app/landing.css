@@ -713,3 +713,58 @@
     clip-path: none;
   }
 }
+
+/* ---- Transitions en fondu entre le noir de la page et le laqué ---- */
+.lx #fonctionnement {
+  border-top: 0;
+}
+.lx .hero-veil {
+  background:
+    radial-gradient(70% 55% at 50% 30%, rgba(3, 3, 4, 0.72), rgba(3, 3, 4, 0.2) 75%),
+    linear-gradient(180deg, transparent 40%, rgba(11, 11, 13, 0.7) 72%, #0b0b0d 100%);
+}
+.lx #questions {
+  padding-bottom: clamp(40px, 6vw, 72px);
+}
+.lx .lx-final {
+  min-height: 100vh;
+  align-items: flex-end;
+  padding-block: 45vh 120px;
+  background: #0b0b0d;
+}
+.lx .lx-final::before,
+.lx .lx-final::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.lx .lx-final::before {
+  top: 0;
+  height: 60%;
+  background: linear-gradient(
+    180deg,
+    #0b0b0d 0%,
+    rgba(11, 11, 13, 0.92) 18%,
+    rgba(11, 11, 13, 0.7) 38%,
+    rgba(11, 11, 13, 0.35) 62%,
+    rgba(11, 11, 13, 0.1) 82%,
+    rgba(11, 11, 13, 0) 100%
+  );
+}
+.lx .lx-final::after {
+  bottom: 0;
+  height: 22%;
+  background: linear-gradient(0deg, #0b0b0d, rgba(11, 11, 13, 0));
+}
+.lx .lx-final .hero-veil {
+  background: radial-gradient(80% 60% at 30% 75%, rgba(3, 3, 4, 0.55), rgba(3, 3, 4, 0) 70%);
+}
+.lx .lx-foot {
+  border-top: 0;
+}
+.lx .lx-final .cta-row {
+  justify-content: flex-start;
+}
