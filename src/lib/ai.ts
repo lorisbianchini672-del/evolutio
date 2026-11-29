@@ -80,3 +80,19 @@ export async function generatePost(
   const text = message.content.map((b) => (b.type === "text" ? b.text : "")).join("").trim();
   return text || fallbackPost(idea);
 }
+
+/** Client mystère : avis franc d'un client qui compare les fiches. Null sans clé d'IA. */
+export async function generateMystery(prompt: string): Promise<string | null> {
+  if (!aiConfigured()) return null;
+  if (!client || clientKey !== process.env.ANTHROPIC_API_KEY) {
+    clientKey = process.env.ANTHROPIC_API_KEY as string;
+    client = new Anthropic({ apiKey: clientKey });
+  }
+  const message = await client.messages.create({
+    model: process.env.ANTHROPIC_MODEL || "claude-haiku-5-5",
+    max_tokens: 500,
+    messages: [{ role: "user", content: prompt }],
+  });
+  const text = message.content.map((b) => (b.type === "text" ? b.text : "")).join("").trim();
+  return text || null;
+}

@@ -4,6 +4,7 @@ import { CopyButton } from "@/components/copy-button";
 import { SubmitButton } from "@/components/submit-button";
 import { siteUrl } from "@/lib/config";
 import { emailConfigured } from "@/lib/email";
+import { linkKit } from "@/lib/growth";
 import { monthStartIso, planOf } from "@/lib/plan";
 import { smsConfigured, whatsappConfigured } from "@/lib/alerts";
 import { loadReport } from "@/lib/report";
@@ -161,6 +162,39 @@ export default async function CollectPage({
                 {!emailConfigured() && " L'envoi d'e-mails n'est pas encore configuré (Resend)."}
               </p>
             </form>
+
+            <details className="kit border-t border-stone-200 pt-4">
+              <summary>Votre lien partout : e-mails, factures, tickets, réseaux</summary>
+              <div className="space-y-3 pt-3">
+                {linkKit(account.business_name || location.title, link).map((item) => (
+                  <div key={item.id} className="kit-row">
+                    <p className="label">{item.label}</p>
+                    <p className="kit-text">{item.text}</p>
+                    <CopyButton text={item.text} label="Copier" className="btn btn-quiet" />
+                  </div>
+                ))}
+              </div>
+            </details>
+
+            <details className="kit border-t border-stone-200 pt-4">
+              <summary>Vos meilleurs avis sur votre site web</summary>
+              <div className="space-y-3 pt-3">
+                <p className="text-sm text-stone-600">
+                  Collez ce code dans votre site (Wix, WordPress, Shopify…) : vos derniers avis 4 et 5 étoiles s&apos;affichent
+                  et se mettent à jour tout seuls.
+                </p>
+                <p className="kit-text font-mono text-xs">{`<iframe src="${siteUrl()}/widget/${location.slug}" title="Avis clients" style="width:100%;height:420px;border:0" loading="lazy"></iframe>`}</p>
+                <div className="actions">
+                  <CopyButton
+                    text={`<iframe src="${siteUrl()}/widget/${location.slug}" title="Avis clients" style="width:100%;height:420px;border:0" loading="lazy"></iframe>`}
+                    label="Copier le code"
+                  />
+                  <a className="btn btn-quiet" href={`/widget/${location.slug}`} target="_blank" rel="noreferrer">
+                    Aperçu
+                  </a>
+                </div>
+              </div>
+            </details>
           </div>
         </section>
       ))}

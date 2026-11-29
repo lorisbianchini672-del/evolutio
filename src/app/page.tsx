@@ -38,6 +38,17 @@ function qrCells(): boolean[] {
 /** Logo d'Evolutio : un « e. », la réponse qui part. */
 const HEADLINE = ["Chaque", "avis", "mérite", "une"];
 
+const MORE = [
+  { t: "Mode crise", d: "Une vague d'avis négatifs en une nuit ? Tout envoi automatique s'arrête et la marche à suivre s'affiche." },
+  { t: "Faux avis", d: "Les motifs de signalement repérés, et le texte prêt à envoyer à Google." },
+  { t: "Votre note dans 3 mois", d: "Où mène votre rythme actuel, et ce que changent quelques demandes d'avis par semaine." },
+  { t: "L'équipe la plus citée", d: "Qui vos clients remercient le plus, à afficher en salle de pause." },
+  { t: "Vos avis en visuels", d: "Chaque avis 5 étoiles devient une story ou un post prêt à publier." },
+  { t: "Le client mystère", d: "Un client qui hésite entre vous et vos concurrents vous dit franchement pourquoi." },
+  { t: "Bilan de l'année", d: "Vos chiffres de l'année en une image à partager avec vos clients." },
+  { t: "Vos avis sur votre site", d: "Un bloc à coller sur votre site, qui se met à jour tout seul." },
+];
+
 export default function LandingPage() {
   return (
     <div className="lp">
@@ -198,6 +209,14 @@ export default function LandingPage() {
                 </div>
               </article>
             </div>
+            <ul className="more" data-rv>
+              {MORE.map((m) => (
+                <li key={m.t}>
+                  <strong>{m.t}</strong>
+                  <span>{m.d}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 

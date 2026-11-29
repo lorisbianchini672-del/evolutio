@@ -13,6 +13,7 @@ import {
   addCompetitorAction,
   deletePostAction,
   draftPostAction,
+  mysteryAction,
   publishPostAction,
   refreshCompetitorsAction,
   removeCompetitorAction,
@@ -250,6 +251,46 @@ export default async function VisibilityPage({ searchParams }: { searchParams: P
           </>
         )}
       </section>
+
+      {/* ---- Client mystère ---- */}
+      {location && (
+        <section id="mystere" className="card scroll-mt-20 space-y-4" aria-labelledby="t-mystery">
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <h2 id="t-mystery" className="text-lg font-semibold">
+                Le client mystère
+              </h2>
+              <p className="text-sm text-stone-500">
+                Un client qui hésite entre vous et vos concurrents vous dit franchement ce qui le ferait choisir… ou partir.
+              </p>
+            </div>
+            <form action={mysteryAction}>
+              <input type="hidden" name="location_id" value={location.id} />
+              <SubmitButton className={account.mystery_text ? "btn btn-secondary" : "btn btn-primary"}>
+                {account.mystery_text ? "Lui redemander" : "Lancer le client mystère"}
+              </SubmitButton>
+            </form>
+          </div>
+          {account.mystery_text ? (
+            <blockquote className="mystery">
+              {account.mystery_text.split("\n").filter(Boolean).map((line, i) => (
+                <p key={i}>{line}</p>
+              ))}
+              {account.mystery_at && (
+                <footer className="hint">
+                  Avis du {new Intl.DateTimeFormat("fr-FR", { dateStyle: "long" }).format(new Date(account.mystery_at))}. Simulation à
+                  partir de votre fiche, de vos avis et des concurrents : un éclairage, pas une étude de marché.
+                </footer>
+              )}
+            </blockquote>
+          ) : (
+            <p className="text-sm text-stone-600">
+              Il s&apos;appuie sur l&apos;audit de votre fiche, vos avis et les concurrents que vous suivez. Plus vous en suivez,
+              plus son avis est précis.
+            </p>
+          )}
+        </section>
+      )}
 
       {/* ---- Statistiques Google ---- */}
       <section className="card space-y-4" aria-labelledby="t-perf">

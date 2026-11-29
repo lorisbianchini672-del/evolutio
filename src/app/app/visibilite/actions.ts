@@ -2,10 +2,12 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { generatePost } from "@/lib/ai";
+import { generateMystery, generatePost } from "@/lib/ai";
+import { auditPlace } from "@/lib/audit";
+import { buildMysteryPrompt, mysteryFallback } from "@/lib/growth";
 import { MAX_COMPETITORS, refreshCompetitors } from "@/lib/competitors";
 import { createLocalPost } from "@/lib/google";
-import { placeDetails } from "@/lib/places";
+import { nearbySimilar, placeDetails, placesConfigured } from "@/lib/places";
 import { getAccessTokenFor } from "@/lib/reviews";
 import { requireSubscriber } from "@/lib/session";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -143,4 +145,57 @@ export async function deletePostAction(formData: FormData) {
   await createAdminClient().from("google_posts").delete().eq("id", String(formData.get("post_id") ?? "")).eq("user_id", user.id);
   revalidatePath(PAGE);
   go("ok", "Publication supprimée d'Evolutio.", "#publications");
+}
+
+/** Client mystère : ce qu'un client qui hésite penserait de la fiche, face aux concurrents suivis. */
+export async function mysteryAction(formData: FormData) {
+  const { user, account } = await requireSubscriber();
+  const admin = createAdminClient();
+  const location = await ownLocation(user.id, String(formData.get("location_id") ?? ""));
+  const [{ data: rows }, { data: rivals }] = await Promise.all([
+    admin.from("reviews").select("rating, status, is_demo").eq("location_id", location.id).limit(5000),
+    admin.from("competitors").select("name, rating, review_count").eq("user_id", user.id),
+  ]);
+  const reviews = (rows ?? []) as { rating: number; status: string; is_demo: boolean }[];
+  let rating = reviews.length ? Math.round((reviews.reduce((s, r) => s + r.rating, 0) / reviews.length) * 10) / 10 : null;
+  let reviewCount = reviews.length;
+  let auditMissing: { label: string; advice: string }[] = [];
+  let neighbours: { name: string; rating: number | null; reviewCount: number | null }[] = [];
+  if (placesConfigured() && location.place_id) {
+    try {
+      const d = await placeDetails(location.place_id);
+      const n = await nearbySimilar(d).catch(() => []);
+      rating = d.rating ?? rating;
+      reviewCount = d.reviewCount ?? reviewCount;
+      auditMissing = auditPlace(d, n)
+        .items.filter((i) => !i.ok)
+        .map((i) => ({ label: i.label, advice: i.advice }));
+      neighbours = n.map((p) => ({ name: p.name, rating: p.rating, reviewCount: p.reviewCount }));
+    } catch {
+      // Fiche publique indisponible : on se contente des avis et des concurrents suivis.
+    }
+  }
+  const followed = (rivals ?? []).map((c) => ({
+    name: c.name as string,
+    rating: c.rating === null ? null : Number(c.rating),
+    reviewCount: (c.review_count as number | null) ?? null,
+  }));
+  const input = {
+    businessName: account.business_name || location.title,
+    rating,
+    reviewCount,
+    auditMissing,
+    rivals: [...followed, ...neighbours.filter((n) => !followed.some((f) => f.name === n.name))].slice(0, 6),
+    irritants: (account.insights?.irritants ?? []).map((i) => i.theme.toLowerCase()),
+    responseRate: reviews.length ? Math.round((reviews.filter((r) => r.status === "published").length / reviews.length) * 100) : null,
+  };
+  let text: string;
+  try {
+    text = (await generateMystery(buildMysteryPrompt(input))) ?? mysteryFallback(input).join("\n");
+  } catch {
+    text = mysteryFallback(input).join("\n");
+  }
+  await admin.from("accounts").update({ mystery_text: text.slice(0, 2000), mystery_at: new Date().toISOString() }).eq("id", user.id);
+  revalidatePath(PAGE);
+  go("ok", "Le client mystère a rendu son avis.", "#mystere");
 }

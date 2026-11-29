@@ -23,6 +23,10 @@ export type Account = {
   referred_by: string | null;
   referral_rewarded_at: string | null;
   onboarding_done: boolean;
+  /** Prénoms de l'équipe, séparés par des virgules (classement des prénoms cités dans les avis). */
+  staff_names: string;
+  mystery_text: string | null;
+  mystery_at: string | null;
   created_at: string;
 };
 

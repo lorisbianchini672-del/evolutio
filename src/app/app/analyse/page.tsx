@@ -2,6 +2,8 @@ import { Notice } from "@/components/notice";
 import { SubmitButton } from "@/components/submit-button";
 import { aiConfigured } from "@/lib/ai";
 import { emailConfigured } from "@/lib/email";
+import Link from "next/link";
+import { parseStaffNames, projectRating, staffMentions, suggestStaffNames } from "@/lib/growth";
 import { formatRating, loadReport, ratingDelta } from "@/lib/report";
 import { requireSubscriber } from "@/lib/session";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -11,6 +13,7 @@ export const metadata = { title: "Analyse" };
 
 type Row = {
   rating: number;
+  comment: string | null;
   status: string;
   review_created_at: string;
   reply_published_at: string | null;
@@ -53,7 +56,7 @@ export default async function AnalysisPage({ searchParams }: { searchParams: Pro
   const delta = ratingDelta(report.average, report.previousAverage);
   const { data } = await supabase
     .from("reviews")
-    .select("rating, status, review_created_at, reply_published_at, location_id, is_demo")
+    .select("rating, comment, status, review_created_at, reply_published_at, location_id, is_demo")
     .order("review_created_at", { ascending: false })
     .limit(1000)
     .returns<Row[]>();
@@ -91,6 +94,15 @@ export default async function AnalysisPage({ searchParams }: { searchParams: Pro
     return { key, label: MONTHS[d.getUTCMonth()], count: reviews.filter((r) => r.review_created_at.startsWith(key)).length };
   });
   const maxMonth = Math.max(1, ...months.map((m) => m.count));
+
+  const real = reviews.filter((r) => !r.is_demo);
+  const base = real.length ? real : reviews;
+  const extraRaw = Number(params.demandes);
+  const extra = Number.isFinite(extraRaw) && extraRaw >= 0 ? Math.min(100, Math.round(extraRaw)) : 5;
+  const projection = projectRating(base, { extraPerWeek: extra, weeks: 12 });
+  const staffNames = parseStaffNames(account.staff_names ?? "");
+  const team = staffMentions(base, staffNames);
+  const suggested = suggestStaffNames(base, staffNames, [account.business_name]);
 
   const insights = account.insights;
   const insightsDate = account.insights_at
@@ -245,6 +257,96 @@ export default async function AnalysisPage({ searchParams }: { searchParams: Pro
         </>
       )}
 
+      {total > 0 && (
+        <>
+          <section className="card space-y-4" aria-labelledby="t-sim">
+            <div>
+              <h2 id="t-sim" className="font-semibold">
+                Votre note dans 3 mois
+              </h2>
+              <p className="text-sm text-stone-500">
+                Au rythme actuel : {String(projection.perWeek).replace(".", ",")} avis par semaine, notés{" "}
+                {formatRating(projection.recentAverage)} en moyenne sur les 90 derniers jours.
+              </p>
+            </div>
+            <div className="sim">
+              <div>
+                <p className="report-n">{formatRating(projection.current)}</p>
+                <p className="report-l">aujourd&apos;hui</p>
+              </div>
+              <div>
+                <p className="report-n">{formatRating(projection.projected)}</p>
+                <p className="report-l">sans rien changer</p>
+              </div>
+              <div className="sim-plan">
+                <p className="report-n">{formatRating(projection.withPlan)}</p>
+                <p className="report-l">avec {extra} demande{extra > 1 ? "s" : ""} d&apos;avis en plus par semaine</p>
+              </div>
+            </div>
+            {projection.dropWarning && (
+              <p className="notice-error">
+                Attention : à ce rythme, votre note passe sous {formatRating(projection.dropWarning.threshold)} dans environ{" "}
+                {projection.dropWarning.weeks} semaine{projection.dropWarning.weeks > 1 ? "s" : ""}.
+              </p>
+            )}
+            <form className="sim-form" method="get">
+              <label className="label" htmlFor="demandes">
+                Demandes d&apos;avis en plus par semaine
+              </label>
+              <div className="flex gap-2">
+                <input className="input" id="demandes" name="demandes" type="number" min={0} max={100} defaultValue={extra} inputMode="numeric" />
+                <button className="btn btn-secondary" type="submit">
+                  Recalculer
+                </button>
+              </div>
+            </form>
+            <p className="hint">
+              Projection, pas promesse : on suppose que le rythme et la note des 90 derniers jours continuent, et que les avis
+              demandés en plus valent {formatRating(projection.planRating)} en moyenne.
+            </p>
+          </section>
+
+          <section className="card space-y-3" aria-labelledby="t-team">
+            <div className="flex flex-wrap items-end justify-between gap-2">
+              <h2 id="t-team" className="font-semibold">
+                L&apos;équipe citée par vos clients
+              </h2>
+              <Link className="link text-sm" href="/app/bilan">
+                Voir le bilan de l&apos;année
+              </Link>
+            </div>
+            {team.length > 0 ? (
+              <ol className="podium">
+                {team.slice(0, 8).map((s, i) => (
+                  <li key={s.name}>
+                    <span className="podium-rank">{i + 1}</span>
+                    <span className="podium-name">{s.name}</span>
+                    <span className="podium-n">
+                      {s.count} avis · {formatRating(s.average)}★
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            ) : (
+              <p className="text-sm text-stone-600">
+                {staffNames.length
+                  ? "Aucun de ces prénoms n'est encore cité dans vos avis."
+                  : "Indiquez les prénoms de votre équipe dans les réglages : Evolutio compte qui vos clients remercient le plus."}
+              </p>
+            )}
+            {suggested.length > 0 && (
+              <p className="hint">
+                Prénoms repérés dans vos avis : {suggested.join(", ")}.{" "}
+                <Link className="link" href="/app/reglages">
+                  Les ajouter à l&apos;équipe
+                </Link>
+              </p>
+            )}
+            <p className="hint">Un classement à afficher en salle de pause : l&apos;équipe se met d&apos;elle-même à demander des avis.</p>
+          </section>
+        </>
+      )}
+
       <section className="card space-y-4" aria-labelledby="t-insights">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
@@ -298,6 +400,19 @@ export default async function AnalysisPage({ searchParams }: { searchParams: Pro
                     </span>
                   ))}
                 </div>
+              </div>
+            )}
+            {(insights.wishes ?? []).length > 0 && (
+              <div className="md:col-span-2 space-y-2">
+                <p className="eyebrow-warn">Ce que vos clients réclament</p>
+                <ul className="space-y-2">
+                  {(insights.wishes ?? []).map((item) => (
+                    <li key={item.theme} className="insight">
+                      <span className="font-medium">{item.theme}</span>
+                      <span className="text-sm text-stone-600">{item.detail}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             )}
             {insights.action && (

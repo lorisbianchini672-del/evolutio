@@ -110,6 +110,13 @@ export default async function SettingsPage({
           </label>
           <textarea className="input" id="extra_instructions" name="extra_instructions" rows={3} maxLength={600} defaultValue={account.extra_instructions} placeholder="Exemple : toujours vouvoyer, ne jamais parler des prix." />
         </div>
+        <div>
+          <label className="label" htmlFor="staff_names">
+            Prénoms de votre équipe
+          </label>
+          <input className="input" id="staff_names" name="staff_names" defaultValue={account.staff_names ?? ""} maxLength={600} placeholder="Julie, Marc, Sofia" />
+          <p className="hint">Séparés par des virgules. Sert au classement de l&apos;équipe la plus citée dans vos avis (page Analyse).</p>
+        </div>
 
         <div className="grid gap-4 border-t border-stone-200 pt-5 sm:grid-cols-2">
           <div>

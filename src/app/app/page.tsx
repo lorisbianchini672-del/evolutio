@@ -5,6 +5,8 @@ import { PushSetup } from "@/components/push-setup";
 import { SubmitButton } from "@/components/submit-button";
 import { aiConfigured } from "@/lib/ai";
 import { googleConfigured } from "@/lib/google";
+import { daysAgoIso, detectCrisis, reportDossier, suspicionSignals, upcomingHoliday } from "@/lib/growth";
+import { CopyButton } from "@/components/copy-button";
 import { checkReply, type GuardWarning } from "@/lib/guard";
 import { onboardingSteps } from "@/lib/onboarding";
 import { pushConfigured, vapidPublicKey } from "@/lib/push";
@@ -49,11 +51,15 @@ function ReviewCard({
   locationTitle,
   view,
   warnings,
+  signals,
+  dossier,
 }: {
   review: Review;
   locationTitle: string;
   view: View;
   warnings: GuardWarning[];
+  signals: string[];
+  dossier: string;
 }) {
   const published = review.status === "published";
   return (
@@ -81,6 +87,41 @@ function ReviewCard({
       <p className="rv-text whitespace-pre-line">
         {review.comment ?? <span className="text-stone-500">Note laissée sans commentaire.</span>}
       </p>
+
+      {review.rating >= 4 && review.comment && (
+        <p className="rv-tools">
+          <a className="link" href={`/api/visuel/${review.id}?format=story`} target="_blank" rel="noopener">
+            Visuel story
+          </a>
+          <a className="link" href={`/api/visuel/${review.id}?format=carre`} target="_blank" rel="noopener">
+            Visuel carré
+          </a>
+          <span className="hint">à publier sur Instagram ou Facebook</span>
+        </p>
+      )}
+
+      {signals.length > 0 && (
+        <details className="suspect">
+          <summary>Cet avis vous semble faux ? Préparer le signalement</summary>
+          <ul>
+            {signals.map((s) => (
+              <li key={s}>{s}</li>
+            ))}
+          </ul>
+          <p className="hint">
+            Google seul décide de retirer un avis, et un avis simplement négatif reste en ligne. Signalez-le depuis votre
+            fiche (les trois points à côté de l&apos;avis, puis « Signaler comme inapproprié ») et gardez ce texte comme
+            trace.
+          </p>
+          <textarea className="input" readOnly rows={7} value={dossier} aria-label="Texte du signalement" />
+          <div className="actions">
+            <CopyButton text={dossier} label="Copier le texte" />
+            <a className="btn btn-quiet" href="https://support.google.com/business/answer/3474050?hl=fr" target="_blank" rel="noopener">
+              Aide Google sur les avis
+            </a>
+          </div>
+        </details>
+      )}
 
       {published ? (
         <div className="reply">
@@ -158,6 +199,21 @@ export default async function InboxPage({
     recentReplies(user.id),
     onboardingSteps(account),
   ]);
+  const since = daysAgoIso(61);
+  const [{ data: recentRows }, { data: rivals }] = await Promise.all([
+    supabase
+      .from("reviews")
+      .select("rating, comment, review_created_at")
+      .eq("is_demo", false)
+      .gte("review_created_at", since)
+      .limit(2000),
+    supabase.from("competitors").select("name"),
+  ]);
+  const crisis = detectCrisis((recentRows ?? []) as { rating: number; comment: string | null; review_created_at: string }[]);
+  const rivalNames = (rivals ?? []).map((c) => c.name as string);
+  const holiday = upcomingHoliday(new Date(), 10);
+  const month = new Date().getMonth();
+  const recapYear = month === 0 ? new Date().getFullYear() - 1 : new Date().getFullYear();
 
   const titles = new Map((locations ?? []).map((l) => [l.id, l.title]));
   const hasLocations = Boolean(locations?.length);
@@ -186,6 +242,45 @@ export default async function InboxPage({
           )}
         </div>
       </div>
+
+      {crisis.active && (
+        <section className="crisis" role="alert" aria-labelledby="t-crisis">
+          <h2 id="t-crisis">Mode crise activé</h2>
+          <p>
+            {crisis.low24h} avis à 1 ou 2 étoiles en 24 heures, bien au-dessus de votre habitude. Evolutio a suspendu
+            toute publication automatique.
+          </p>
+          <ol>
+            <li>Ne répondez pas à chaud : une seule réponse calme et identique pour tous, qui invite à vous écrire en privé.</li>
+            <li>Ne proposez jamais d&apos;argent ni de geste pour faire retirer des avis.</li>
+            <li>Préparez le signalement de chaque avis suspect (bouton sous l&apos;avis).</li>
+            <li>Si quelqu&apos;un vous réclame de l&apos;argent contre le retrait des avis, c&apos;est de l&apos;extorsion : gardez les preuves et signalez-le à Google.</li>
+          </ol>
+          <a className="link" href="https://support.google.com/business/answer/16404809?hl=fr" target="_blank" rel="noopener">
+            Signaler une extorsion à Google
+          </a>
+        </section>
+      )}
+
+      {holiday && (
+        <p className="notice-info">
+          {holiday.name} {holiday.inDays === 0 ? "aujourd'hui" : holiday.inDays === 1 ? "demain" : `dans ${holiday.inDays} jours`} : vérifiez vos
+          horaires sur Google. Un client qui trouve porte close laisse souvent 1 étoile.{" "}
+          <a className="link" href="https://business.google.com/" target="_blank" rel="noopener">
+            Modifier mes horaires
+          </a>
+        </p>
+      )}
+
+      {(month === 11 || month === 0) && (
+        <Link href={`/app/bilan?annee=${recapYear}`} className="recap-cta">
+          <span>
+            <strong>Votre bilan {recapYear} est prêt</strong>
+            Vos chiffres de l&apos;année, en une image à partager.
+          </span>
+          <span aria-hidden="true">›</span>
+        </Link>
+      )}
 
       {onboarding && <Onboarding steps={onboarding} />}
 
@@ -290,6 +385,10 @@ export default async function InboxPage({
                 review={review}
                 locationTitle={titles.get(review.location_id) ?? "Établissement"}
                 view={view}
+                signals={suspicionSignals(review, { crisis: crisis.active, competitorNames: rivalNames })}
+                dossier={reportDossier(review, suspicionSignals(review, { crisis: crisis.active, competitorNames: rivalNames }), {
+                  name: account.business_name || (titles.get(review.location_id) ?? "Établissement"),
+                })}
                 warnings={
                   review.status !== "published" && review.draft_text
                     ? checkReply(review.draft_text, {

@@ -234,3 +234,8 @@ create index if not exists google_posts_user_idx on public.google_posts (user_id
 alter table public.google_posts enable row level security;
 drop policy if exists "google_posts_select_own" on public.google_posts;
 create policy "google_posts_select_own" on public.google_posts for select using (auth.uid() = user_id);
+
+-- ---- v4 : équipe citée, client mystère ------------------------------------------------------
+alter table public.accounts add column if not exists staff_names text not null default '';
+alter table public.accounts add column if not exists mystery_text text;
+alter table public.accounts add column if not exists mystery_at timestamptz;

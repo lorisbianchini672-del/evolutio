@@ -1,5 +1,6 @@
 "use server";
 
+import { parseStaffNames } from "@/lib/growth";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { isPlanId, SECTORS, siteUrl, TONES, TRIAL_DAYS } from "@/lib/config";
@@ -269,6 +270,7 @@ export async function saveSettingsAction(formData: FormData) {
       signature: text("signature", 120),
       private_contact: text("private_contact", 160),
       extra_instructions: text("extra_instructions", 600),
+      staff_names: parseStaffNames(text("staff_names", 600)).join(", "),
       // Secret professionnel : pas de publication automatique pour la santé et les métiers du droit.
       auto_publish_min_rating:
         sector === "sante" || sector === "juridique" ? null : auto === "4" ? 4 : auto === "5" ? 5 : null,

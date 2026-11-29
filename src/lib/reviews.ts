@@ -1,4 +1,5 @@
 import { generateReply } from "./ai";
+import { detectCrisis } from "./growth";
 import { decryptSecret } from "./crypto";
 import { listReviews, publishReply, refreshAccessToken } from "./google";
 import { mapGoogleReview } from "./google-map";
@@ -149,6 +150,8 @@ export async function syncLocation(
       mapped.map((r) => r.google_review_name),
     );
   const knownByName = new Map((known ?? []).map((r) => [r.google_review_name as string, r]));
+  // Vague anormale d'avis négatifs : on suspend toute publication automatique.
+  const crisis = detectCrisis(mapped).active;
 
   for (const r of mapped) {
     const existing = knownByName.get(r.google_review_name);
@@ -196,7 +199,7 @@ export async function syncLocation(
       });
       // Jamais de publication automatique pour les métiers soumis au secret, ni si la relecture a un doute.
       const regulated = account.sector === "sante" || account.sector === "juridique";
-      if (threshold && threshold >= 4 && r.rating >= threshold && !regulated && warnings.length === 0) {
+      if (threshold && threshold >= 4 && r.rating >= threshold && !regulated && !crisis && warnings.length === 0) {
         await publishReview(userId, inserted.id, draft, accessToken);
         result.autoPublished += 1;
       } else {
