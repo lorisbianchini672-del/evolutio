@@ -1,50 +1,103 @@
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 import type { ReactElement } from "react";
 import type { YearRecap } from "./growth";
 
-// Visuels à partager (rendus en PNG par next/og). Mise en page en flexbox uniquement.
+// Visuels à partager (rendus en PNG par next/og, mise en page en flexbox).
+// Parti pris éditorial : papier crème, encre presque noire, une serif pour la voix du client,
+// une sans-serif sobre pour les informations. Pas de dégradé, pas d'effet, pas de gros guillemets décoratifs.
 
 export type VisualFormat = "story" | "carre";
+export type VisualTheme = "clair" | "sombre";
 
 export const SIZES: Record<VisualFormat, { width: number; height: number }> = {
   story: { width: 1080, height: 1920 },
   carre: { width: 1080, height: 1080 },
 };
 
-const BG = "#0b0b0d";
-const INK = "#f4f1ea";
-const MUTED = "#a8a398";
-const AMBER = "#e3a964";
+const THEMES = {
+  clair: { bg: "#F3EFE6", ink: "#1A1814", muted: "#7A746A", rule: "#D6CFC1", accent: "#B7752A", faint: "#B3AC9F" },
+  sombre: { bg: "#0E0D0C", ink: "#F1ECE2", muted: "#8C867B", rule: "#2A2724", accent: "#E3A964", faint: "#4A4640" },
+} as const;
+
+type Palette = (typeof THEMES)[VisualTheme];
+type Font = { name: string; data: ArrayBuffer; weight: 400 | 500 | 600; style: "normal" | "italic" };
+let fontsCache: Font[] | null = null;
+
+/** Polices embarquées (public/fonts) : Inter pour le texte, Instrument Serif pour la voix du client. */
+export async function visualFonts(): Promise<Font[]> {
+  if (fontsCache) return fontsCache;
+  const dir = path.join(process.cwd(), "public", "fonts");
+  const load = async (file: string) => {
+    const buf = await readFile(path.join(dir, file));
+    return buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength) as ArrayBuffer;
+  };
+  fontsCache = [
+    { name: "Inter", data: await load("inter-latin-400-normal.woff"), weight: 400, style: "normal" },
+    { name: "Inter", data: await load("inter-latin-500-normal.woff"), weight: 500, style: "normal" },
+    { name: "Inter", data: await load("inter-latin-600-normal.woff"), weight: 600, style: "normal" },
+    { name: "Serif", data: await load("instrument-serif-latin-400-normal.woff"), weight: 400, style: "normal" },
+    { name: "Serif", data: await load("instrument-serif-latin-400-italic.woff"), weight: 400, style: "italic" },
+  ];
+  return fontsCache;
+}
+
+/** Texte propre pour l'image : sans emoji (absents des polices), espaces normalisés, coupé proprement. */
+export function cleanForVisual(text: string, max: number): string {
+  const t = text
+    .replace(/\p{Extended_Pictographic}|️|‍/gu, "")
+    .replace(/\s+/g, " ")
+    .trim();
+  return t.length > max ? `${t.slice(0, max - 1).replace(/[\s,;:.!?]+\S*$/, "")}…` : t;
+}
 
 function shortName(name: string | null): string {
   if (!name) return "Un client";
   const parts = name.trim().split(/\s+/);
-  return parts.length > 1 ? `${parts[0]} ${parts[parts.length - 1].charAt(0)}.` : parts[0];
+  return parts.length > 1 ? `${parts[0]} ${parts[parts.length - 1].charAt(0).toUpperCase()}.` : parts[0];
 }
 
-function clip(text: string, max: number): string {
-  const t = text.replace(/\s+/g, " ").trim();
-  return t.length > max ? `${t.slice(0, max - 1).replace(/\s+\S*$/, "")}…` : t;
+function firstName(name: string | null): string | null {
+  const first = name?.trim().split(/\s+/)[0] ?? "";
+  return /^[\p{L}'-]{2,}$/u.test(first) ? first.charAt(0).toUpperCase() + first.slice(1) : null;
 }
 
-/** Étoile dessinée (la police par défaut des images n'a pas le caractère ★). */
+function longDate(iso: string): string {
+  return new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", year: "numeric" }).format(new Date(iso));
+}
+
 function Star({ size, color }: { size: number; color: string }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24">
-      <path fill={color} d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" />
+      <path fill={color} d="M12 2.4l2.95 6.2 6.75.82-4.98 4.62 1.3 6.72L12 17.4l-6.02 3.36 1.3-6.72L2.3 9.42l6.75-.82z" />
     </svg>
   );
 }
 
+function Rule({ color, top = 0, bottom = 0 }: { color: string; top?: number; bottom?: number }) {
+  return <div style={{ display: "flex", height: 2, background: color, marginTop: top, marginBottom: bottom }} />;
+}
+
+/** Taille du texte selon sa longueur : un avis court se lit comme un titre, un long comme une page. */
+function quoteSize(length: number, format: VisualFormat): number {
+  const scale = format === "story" ? [104, 88, 72, 60] : [76, 64, 54, 46];
+  return length < 80 ? scale[0] : length < 160 ? scale[1] : length < 260 ? scale[2] : scale[3];
+}
+
 export function reviewVisual(input: {
   format: VisualFormat;
+  theme?: VisualTheme;
   rating: number;
   comment: string;
   reviewer: string | null;
+  date: string;
   business: string;
 }): ReactElement {
   const story = input.format === "story";
-  const text = clip(input.comment, story ? 420 : 260);
-  const size = text.length < 90 ? 72 : text.length < 180 ? 58 : text.length < 300 ? 48 : 42;
+  const t: Palette = THEMES[input.theme ?? "clair"];
+  const text = cleanForVisual(input.comment, story ? 420 : 260);
+  const size = quoteSize(text.length, input.format);
+  const thanks = firstName(input.reviewer);
   return (
     <div
       style={{
@@ -52,43 +105,84 @@ export function reviewVisual(input: {
         height: "100%",
         display: "flex",
         flexDirection: "column",
-        justifyContent: "space-between",
-        background: BG,
-        color: INK,
-        padding: story ? "160px 96px" : "88px 88px",
+        background: t.bg,
+        color: t.ink,
+        fontFamily: "Inter",
+        padding: story ? "240px 112px 230px" : "88px",
       }}
     >
-      <div style={{ display: "flex", flexDirection: "column", gap: 28 }}>
-        <div style={{ display: "flex", fontSize: 34, color: MUTED }}>Avis Google</div>
-        <div style={{ display: "flex", gap: 14 }}>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", fontSize: story ? 30 : 26 }}>
+        <span style={{ fontWeight: 600, letterSpacing: -0.3 }}>{cleanForVisual(input.business, 34)}</span>
+        <span style={{ color: t.muted }}>Avis Google</span>
+      </div>
+      <Rule color={t.rule} top={story ? 36 : 28} />
+
+      <div style={{ display: "flex", flexDirection: "column", flexGrow: 1, justifyContent: "center" }}>
+        <div style={{ display: "flex", gap: 8 }}>
           {[1, 2, 3, 4, 5].map((i) => (
-            <Star key={i} size={story ? 76 : 64} color={i <= input.rating ? AMBER : "#3a3833"} />
+            <Star key={i} size={story ? 40 : 32} color={i <= input.rating ? t.accent : t.rule} />
           ))}
         </div>
+        <div
+          style={{
+            display: "flex",
+            marginTop: story ? 56 : 36,
+            fontFamily: "Serif",
+            fontSize: size,
+            lineHeight: 1.06,
+            letterSpacing: -size * 0.012,
+          }}
+        >
+          {`« ${text} »`}
+        </div>
+        <div style={{ display: "flex", marginTop: story ? 56 : 36, fontSize: story ? 32 : 26, color: t.muted }}>
+          <span style={{ color: t.ink, fontWeight: 500 }}>{shortName(input.reviewer)}</span>
+          <span>{` · ${longDate(input.date)}`}</span>
+        </div>
       </div>
-      <div style={{ display: "flex", flexDirection: "column", gap: 40 }}>
-        <div style={{ display: "flex", fontSize: size, lineHeight: 1.25, fontWeight: 500 }}>« {text} »</div>
-        <div style={{ display: "flex", fontSize: 38, color: MUTED }}>{shortName(input.reviewer)}</div>
-      </div>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", borderTop: "2px solid #26252a", paddingTop: 36 }}>
-        <div style={{ display: "flex", fontSize: 44, fontWeight: 600, maxWidth: 760 }}>{clip(input.business, 40)}</div>
-        <div style={{ display: "flex", fontSize: 26, color: "#6d6a63" }}>evolutio</div>
+
+      <Rule color={t.rule} bottom={story ? 36 : 28} />
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
+        <span style={{ fontFamily: "Serif", fontStyle: "italic", fontSize: story ? 46 : 38 }}>
+          {thanks ? `Merci, ${thanks}.` : "Merci pour ce mot."}
+        </span>
+        <span style={{ fontSize: 22, color: t.faint, letterSpacing: 0.4 }}>evolutio</span>
       </div>
     </div>
   );
 }
 
-function Figure({ value, label }: { value: string; label: string }) {
+function Row({ label, value, t, last }: { label: string; value: string; t: Palette; last?: boolean }) {
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 6, width: "50%", padding: "28px 0" }}>
-      <div style={{ display: "flex", fontSize: 96, fontWeight: 600, color: INK }}>{value}</div>
-      <div style={{ display: "flex", fontSize: 32, color: MUTED }}>{label}</div>
+    <div
+      style={{
+        display: "flex",
+        justifyContent: "space-between",
+        alignItems: "baseline",
+        padding: "26px 0",
+        borderBottom: last ? "none" : `2px solid ${t.rule}`,
+      }}
+    >
+      <span style={{ fontSize: 34, color: t.muted }}>{label}</span>
+      <span style={{ fontSize: 40, fontWeight: 500, letterSpacing: -0.4 }}>{value}</span>
     </div>
   );
 }
 
-export function recapVisual(recap: YearRecap, business: string): ReactElement {
-  const avg = recap.average === null ? "–" : recap.average.toFixed(1).replace(".", ",");
+export function recapVisual(recap: YearRecap, business: string, theme: VisualTheme = "clair"): ReactElement {
+  const t: Palette = THEMES[theme];
+  const avg = recap.average === null ? "–" : `${recap.average.toFixed(1).replace(".", ",")} / 5`;
+  const rows: { label: string; value: string }[] = [
+    { label: "Avis reçus", value: String(recap.count) },
+    { label: "Note moyenne", value: avg },
+    { label: "Avis 5 étoiles", value: String(recap.fiveStars) },
+    { label: "Avis qui ont eu une réponse", value: recap.responseRate === null ? "–" : `${recap.responseRate} %` },
+  ];
+  if (recap.bestMonth)
+    rows.push({ label: "Mois record", value: recap.bestMonth.label.charAt(0).toUpperCase() + recap.bestMonth.label.slice(1) });
+  if (recap.topWords[0]) rows.push({ label: "Le mot qui revient", value: `« ${recap.topWords[0].word} »` });
+  if (recap.staff[0]) rows.push({ label: "Le prénom le plus cité", value: recap.staff[0].name });
+
   return (
     <div
       style={{
@@ -96,47 +190,36 @@ export function recapVisual(recap: YearRecap, business: string): ReactElement {
         height: "100%",
         display: "flex",
         flexDirection: "column",
-        justifyContent: "space-between",
-        background: BG,
-        color: INK,
-        padding: "150px 96px",
+        background: t.bg,
+        color: t.ink,
+        fontFamily: "Inter",
+        padding: "240px 112px 230px",
       }}
     >
-      <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
-        <div style={{ display: "flex", fontSize: 36, color: AMBER }}>Notre année {recap.year}</div>
-        <div style={{ display: "flex", fontSize: 84, fontWeight: 600, lineHeight: 1.05 }}>{clip(business, 36)}</div>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", fontSize: 30 }}>
+        <span style={{ fontWeight: 600, letterSpacing: -0.3 }}>{cleanForVisual(business, 34)}</span>
+        <span style={{ color: t.muted }}>Bilan annuel</span>
       </div>
-      <div style={{ display: "flex", flexWrap: "wrap" }}>
-        <Figure value={String(recap.count)} label="avis reçus" />
-        <Figure value={avg} label="note moyenne" />
-        <Figure value={String(recap.fiveStars)} label="avis 5 étoiles" />
-        <Figure value={recap.responseRate === null ? "–" : `${recap.responseRate} %`} label="avis répondus" />
+      <Rule color={t.rule} top={36} />
+
+      <div style={{ display: "flex", flexDirection: "column", marginTop: 56 }}>
+        <span style={{ fontFamily: "Serif", fontSize: 300, lineHeight: 0.86, letterSpacing: -12 }}>{String(recap.year)}</span>
+        <span style={{ fontFamily: "Serif", fontStyle: "italic", fontSize: 58, color: t.muted, marginTop: 24 }}>
+          Une année racontée par nos clients.
+        </span>
       </div>
-      <div style={{ display: "flex", flexDirection: "column", gap: 26, fontSize: 40 }}>
-        {recap.bestMonth && (
-          <div style={{ display: "flex" }}>
-            <span style={{ color: MUTED }}>Mois record :&nbsp;</span>
-            <span>
-              {recap.bestMonth.label} ({recap.bestMonth.count} avis)
-            </span>
-          </div>
-        )}
-        {recap.topWords[0] && (
-          <div style={{ display: "flex" }}>
-            <span style={{ color: MUTED }}>Le mot le plus cité :&nbsp;</span>
-            <span style={{ color: AMBER }}>{recap.topWords[0].word}</span>
-          </div>
-        )}
-        {recap.staff[0] && (
-          <div style={{ display: "flex" }}>
-            <span style={{ color: MUTED }}>Le prénom le plus cité :&nbsp;</span>
-            <span>{recap.staff[0].name}</span>
-          </div>
-        )}
+
+      <div style={{ display: "flex", flexDirection: "column", flexGrow: 1, justifyContent: "center" }}>
+        <Rule color={t.ink} />
+        {rows.map((r, i) => (
+          <Row key={r.label} label={r.label} value={r.value} t={t} last={i === rows.length - 1} />
+        ))}
+        <Rule color={t.ink} />
       </div>
-      <div style={{ display: "flex", justifyContent: "space-between", borderTop: "2px solid #26252a", paddingTop: 36, fontSize: 32 }}>
-        <span style={{ color: MUTED }}>Merci à tous nos clients</span>
-        <span style={{ color: "#6d6a63", fontSize: 26 }}>evolutio</span>
+
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
+        <span style={{ fontFamily: "Serif", fontStyle: "italic", fontSize: 50 }}>Merci à vous tous.</span>
+        <span style={{ fontSize: 22, color: t.faint, letterSpacing: 0.4 }}>evolutio</span>
       </div>
     </div>
   );

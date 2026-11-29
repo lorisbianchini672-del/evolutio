@@ -96,6 +96,9 @@ function ReviewCard({
           <a className="link" href={`/api/visuel/${review.id}?format=carre`} target="_blank" rel="noopener">
             Visuel carré
           </a>
+          <a className="link" href={`/api/visuel/${review.id}?format=story&theme=sombre`} target="_blank" rel="noopener">
+            Version sombre
+          </a>
           <span className="hint">à publier sur Instagram ou Facebook</span>
         </p>
       )}

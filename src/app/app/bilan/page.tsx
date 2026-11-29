@@ -129,6 +129,9 @@ export default async function RecapPage({ searchParams }: { searchParams: Promis
               <a className="btn btn-primary" href={`/api/bilan?annee=${year}`} download={`bilan-${year}.png`}>
                 Télécharger l&apos;image
               </a>
+              <a className="btn btn-secondary" href={`/api/bilan?annee=${year}&theme=sombre`} download={`bilan-${year}-sombre.png`}>
+                Version sombre
+              </a>
               <CopyButton text={caption} label="Copier le texte du post" />
             </div>
             <p className="hint">Format story (1080 × 1920). Aucun nom de client n&apos;apparaît, seulement vos chiffres.</p>
