@@ -768,3 +768,118 @@
 .lx .lx-final .cta-row {
   justify-content: flex-start;
 }
+
+/* ---- Couleur : les reflets du laqué descendent dans la page ---- */
+/* Héros : fondu plus long vers le noir */
+.lx .hero .hero-veil {
+  background:
+    radial-gradient(70% 55% at 50% 30%, rgba(3, 3, 4, 0.66), rgba(3, 3, 4, 0.15) 75%),
+    linear-gradient(
+      180deg,
+      transparent 0%,
+      transparent 48%,
+      rgba(11, 11, 13, 0.25) 62%,
+      rgba(11, 11, 13, 0.55) 76%,
+      rgba(11, 11, 13, 0.85) 90%,
+      #0b0b0d 100%
+    );
+}
+/* Juste sous le héros : la lumière ambre et bleue continue de couler */
+.lx #fonctionnement {
+  background:
+    radial-gradient(60% 520px at 78% 0%, rgba(227, 169, 100, 0.13), rgba(227, 169, 100, 0) 100%),
+    radial-gradient(50% 460px at 18% 0%, rgba(118, 128, 255, 0.09), rgba(118, 128, 255, 0) 100%),
+    radial-gradient(40% 380px at 85% 70%, rgba(227, 169, 100, 0.06), rgba(227, 169, 100, 0) 100%);
+}
+/* Halo chaud derrière l'écran de démonstration */
+.lx .ls-sticky::before {
+  content: "";
+  position: absolute;
+  inset: -12% -10%;
+  z-index: -1;
+  background: radial-gradient(50% 50% at 60% 45%, rgba(227, 169, 100, 0.14), rgba(227, 169, 100, 0) 70%);
+  pointer-events: none;
+}
+.lx .ls-sticky {
+  isolation: isolate;
+}
+@media (max-width: 899px) {
+  .lx .ls-sticky::before {
+    display: none;
+  }
+}
+.lx #fonctions {
+  background:
+    radial-gradient(55% 420px at 100% 45%, rgba(118, 128, 255, 0.07), rgba(118, 128, 255, 0) 100%),
+    radial-gradient(45% 380px at 0% 30%, rgba(227, 169, 100, 0.06), rgba(227, 169, 100, 0) 100%);
+}
+
+/* Bande laquée au milieu de la page (démonstration + règles), fondue en haut et en bas */
+.lx .lx-band {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.lx .lx-band > .lacquer {
+  opacity: 0.85;
+}
+.lx .lx-band-veil {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      180deg,
+      #0b0b0d 0%,
+      rgba(11, 11, 13, 0.78) 14%,
+      rgba(11, 11, 13, 0.5) 30%,
+      rgba(11, 11, 13, 0.55) 50%,
+      rgba(11, 11, 13, 0.5) 70%,
+      rgba(11, 11, 13, 0.8) 86%,
+      #0b0b0d 100%
+    ),
+    radial-gradient(60% 40% at 50% 50%, rgba(11, 11, 13, 0.55), rgba(11, 11, 13, 0) 100%);
+}
+.lx .lx-band .lx-sec {
+  position: relative;
+  border-top: 0;
+  background: none;
+}
+/* Les cartes posées sur le laqué restent lisibles */
+.lx .lx-band .live,
+.lx .lx-band .lx-rules {
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+}
+.lx .lx-band .lx-rules {
+  padding: 8px 24px;
+  border: 1px solid var(--lx-line);
+  border-radius: 22px;
+  background: rgba(11, 11, 13, 0.55);
+}
+@media (max-width: 759px) {
+  .lx .lx-band .lx-rules li:last-child {
+    border-bottom: 0;
+  }
+}
+
+/* Tarifs et questions : une lumière chaude basse, qui annonce le laqué de la fin */
+.lx #tarifs {
+  background:
+    radial-gradient(70% 380px at 50% 62%, rgba(227, 169, 100, 0.09), rgba(227, 169, 100, 0) 100%),
+    radial-gradient(40% 320px at 0% 35%, rgba(118, 128, 255, 0.06), rgba(118, 128, 255, 0) 100%);
+}
+.lx #questions {
+  background: radial-gradient(60% 300px at 90% 45%, rgba(118, 128, 255, 0.06), rgba(118, 128, 255, 0) 100%);
+}
+/* Fondu de la fin : plus long */
+.lx .lx-final::before {
+  height: 75%;
+}
+
+/* L'aperçu du héros se fond dans la page au lieu d'être coupé net */
+.lx .hero .stage {
+  -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
+}

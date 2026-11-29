@@ -5,28 +5,70 @@ import { LandingMotion } from "@/components/landing/motion";
 import { LiveDemo } from "@/components/landing/live-demo";
 import { Story } from "@/components/landing/story";
 import { LogoMark } from "@/components/logo-mark";
-import { APP_NAME, PLAN_IDS, PLANS, supportWhatsappUrl, TRIAL_DAYS } from "@/lib/config";
+import {
+  APP_NAME,
+  PLAN_IDS,
+  PLANS,
+  supportWhatsappUrl,
+  TRIAL_DAYS,
+} from "@/lib/config";
 import { TESTIMONIALS } from "@/lib/testimonials";
 import "./landing.css";
 
 const HEADLINE = ["Chaque", "avis", "mérite", "une"];
 
 const FEATURES = [
-  { t: "Des réponses dans votre ton", d: "Chaleureux, professionnel ou décontracté. Evolutio apprend de vos anciennes réponses et ne répète jamais la même phrase." },
-  { t: "Alerte immédiate", d: "Notification, SMS ou WhatsApp dès qu'un client est déçu, avec la réponse prête à valider." },
-  { t: "Plus d'avis, sans tricher", d: "QR code, affiche, lien à partager, demandes par e-mail. Le même lien pour tous vos clients." },
-  { t: "Mode crise", d: "Une vague d'avis négatifs en une nuit ? Les envois automatiques s'arrêtent et la marche à suivre s'affiche." },
-  { t: "Faux avis", d: "Les motifs de signalement repérés, et le texte prêt à envoyer à Google." },
-  { t: "Votre fiche face aux concurrents", d: "Audit sur 100, concurrents suivis chaque semaine, et un client mystère qui dit franchement ce qui coince." },
-  { t: "Votre note dans trois mois", d: "Où mène votre rythme actuel, et ce que changent quelques demandes d'avis par semaine." },
-  { t: "Vos avis deviennent du contenu", d: "Stories, posts, bilan de l'année et bloc d'avis pour votre site, prêts à publier." },
+  {
+    t: "Des réponses dans votre ton",
+    d: "Chaleureux, professionnel ou décontracté. Evolutio apprend de vos anciennes réponses et ne répète jamais la même phrase.",
+  },
+  {
+    t: "Alerte immédiate",
+    d: "Notification, SMS ou WhatsApp dès qu'un client est déçu, avec la réponse prête à valider.",
+  },
+  {
+    t: "Plus d'avis, sans tricher",
+    d: "QR code, affiche, lien à partager, demandes par e-mail. Le même lien pour tous vos clients.",
+  },
+  {
+    t: "Mode crise",
+    d: "Une vague d'avis négatifs en une nuit ? Les envois automatiques s'arrêtent et la marche à suivre s'affiche.",
+  },
+  {
+    t: "Faux avis",
+    d: "Les motifs de signalement repérés, et le texte prêt à envoyer à Google.",
+  },
+  {
+    t: "Votre fiche face aux concurrents",
+    d: "Audit sur 100, concurrents suivis chaque semaine, et un client mystère qui dit franchement ce qui coince.",
+  },
+  {
+    t: "Votre note dans trois mois",
+    d: "Où mène votre rythme actuel, et ce que changent quelques demandes d'avis par semaine.",
+  },
+  {
+    t: "Vos avis deviennent du contenu",
+    d: "Stories, posts, bilan de l'année et bloc d'avis pour votre site, prêts à publier.",
+  },
 ];
 
 const RULES = [
-  { t: "Le même lien pour tous", d: "Aucun tri des clients satisfaits. C'est interdit par Google, et c'est ce qui protège votre fiche." },
-  { t: "Aucune récompense", d: "Pas de remise contre un avis. Evolutio vous aide à demander, simplement, au bon moment." },
-  { t: "Aucun faux avis", d: "Jamais. Evolutio répond aux vrais avis de vos vrais clients." },
-  { t: "Secret professionnel", d: "Santé, droit, comptabilité : des réponses qui ne confirment rien, jamais publiées sans vous." },
+  {
+    t: "Le même lien pour tous",
+    d: "Aucun tri des clients satisfaits. C'est interdit par Google, et c'est ce qui protège votre fiche.",
+  },
+  {
+    t: "Aucune récompense",
+    d: "Pas de remise contre un avis. Evolutio vous aide à demander, simplement, au bon moment.",
+  },
+  {
+    t: "Aucun faux avis",
+    d: "Jamais. Evolutio répond aux vrais avis de vos vrais clients.",
+  },
+  {
+    t: "Secret professionnel",
+    d: "Santé, droit, comptabilité : des réponses qui ne confirment rien, jamais publiées sans vous.",
+  },
 ];
 
 const FAQ = [
@@ -34,7 +76,10 @@ const FAQ = [
     q: "Triez-vous les clients pour n'envoyer que les satisfaits vers Google ?",
     a: "Non. Google interdit de ne solliciter que les clients contents ou de décourager les avis négatifs, et une fiche qui le fait risque le retrait de ses avis. Chaque client reçoit le même lien, avec la possibilité de vous écrire en privé.",
   },
-  { q: "Puis-je relire avant publication ?", a: "Oui, c'est le réglage par défaut. La publication automatique est une option, réservée aux avis 4 et 5 étoiles, et elle s'arrête d'elle-même en cas de vague d'avis négatifs." },
+  {
+    q: "Puis-je relire avant publication ?",
+    a: "Oui, c'est le réglage par défaut. La publication automatique est une option, réservée aux avis 4 et 5 étoiles, et elle s'arrête d'elle-même en cas de vague d'avis négatifs.",
+  },
   {
     q: "Faut-il être à l'aise avec l'informatique ?",
     a: "Non. Vous connectez votre fiche Google en deux clics, vous choisissez votre ton, et tout se fait ensuite depuis votre téléphone.",
@@ -83,7 +128,10 @@ export default function LandingPage() {
             <h1 id="titre" className="h-xl">
               {HEADLINE.map((word, i) => (
                 <span key={word}>
-                  <span className="word" style={{ animationDelay: `${0.08 + i * 0.11}s` }}>
+                  <span
+                    className="word"
+                    style={{ animationDelay: `${0.08 + i * 0.11}s` }}
+                  >
                     {word}
                   </span>{" "}
                 </span>
@@ -92,7 +140,10 @@ export default function LandingPage() {
                 réponse.
               </span>
             </h1>
-            <p className="lead rise" style={{ animationDelay: "0.8s", maxWidth: 640 }}>
+            <p
+              className="lead rise"
+              style={{ animationDelay: "0.8s", maxWidth: 640 }}
+            >
               {APP_NAME} rédige vos réponses aux avis, dans votre ton.
             </p>
             <div className="cta-row rise" style={{ animationDelay: "0.95s" }}>
@@ -127,7 +178,11 @@ export default function LandingPage() {
           </div>
         </section>
 
-        <section id="fonctions" className="lx-sec" aria-labelledby="t-fonctions">
+        <section
+          id="fonctions"
+          className="lx-sec"
+          aria-labelledby="t-fonctions"
+        >
           <div className="wrap">
             <header className="lx-head lx-head-split" data-rv>
               <div>
@@ -136,12 +191,21 @@ export default function LandingPage() {
                   Tout ce qu&apos;il faut autour de vos avis. Rien de plus.
                 </h2>
               </div>
-              <p className="lx-sub">Un seul outil, pensé pour le téléphone, qui travaille pendant que vous tenez votre commerce.</p>
+              <p className="lx-sub">
+                Un seul outil, pensé pour le téléphone, qui travaille pendant
+                que vous tenez votre commerce.
+              </p>
             </header>
             <ol className="lx-features">
               {FEATURES.map((f, i) => (
-                <li key={f.t} data-rv style={{ "--d": `${(i % 2) * 0.06}s` } as React.CSSProperties}>
-                  <span className="lx-idx">{String(i + 1).padStart(2, "0")}</span>
+                <li
+                  key={f.t}
+                  data-rv
+                  style={{ "--d": `${(i % 2) * 0.06}s` } as React.CSSProperties}
+                >
+                  <span className="lx-idx">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
                   <div>
                     <h3>{f.t}</h3>
                     <p>{f.d}</p>
@@ -152,30 +216,38 @@ export default function LandingPage() {
           </div>
         </section>
 
-        <section id="demo" className="lx-sec" aria-labelledby="t-demo">
-          <div className="wrap" data-rv>
-            <LiveDemo />
-          </div>
-        </section>
+        <div className="lx-band">
+          <Lacquer className="lacquer" />
+          <div className="lx-band-veil" aria-hidden="true" />
+          <section id="demo" className="lx-sec" aria-labelledby="t-demo">
+            <div className="wrap" data-rv>
+              <LiveDemo />
+            </div>
+          </section>
 
-        <section className="lx-sec" aria-labelledby="t-regles">
-          <div className="wrap">
-            <header className="lx-head" data-rv>
-              <p className="lx-kicker">Conformité</p>
-              <h2 id="t-regles" className="lx-h2">
-                Les règles de Google, respectées par construction.
-              </h2>
-            </header>
-            <ul className="lx-rules">
-              {RULES.map((r, i) => (
-                <li key={r.t} data-rv style={{ "--d": `${i * 0.06}s` } as React.CSSProperties}>
-                  <h3>{r.t}</h3>
-                  <p>{r.d}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
+          <section className="lx-sec" aria-labelledby="t-regles">
+            <div className="wrap">
+              <header className="lx-head" data-rv>
+                <p className="lx-kicker">Conformité</p>
+                <h2 id="t-regles" className="lx-h2">
+                  Les règles de Google, respectées par construction.
+                </h2>
+              </header>
+              <ul className="lx-rules">
+                {RULES.map((r, i) => (
+                  <li
+                    key={r.t}
+                    data-rv
+                    style={{ "--d": `${i * 0.06}s` } as React.CSSProperties}
+                  >
+                    <h3>{r.t}</h3>
+                    <p>{r.d}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        </div>
 
         {TESTIMONIALS.length > 0 && (
           <section className="lx-sec" aria-labelledby="t-avis-clients">
@@ -192,7 +264,8 @@ export default function LandingPage() {
                       {t.before !== undefined && t.after !== undefined && (
                         <span>
                           {" "}
-                          · {t.before.toFixed(1).replace(".", ",")} → {t.after.toFixed(1).replace(".", ",")} ★
+                          · {t.before.toFixed(1).replace(".", ",")} →{" "}
+                          {t.after.toFixed(1).replace(".", ",")} ★
                         </span>
                       )}
                     </figcaption>
@@ -213,7 +286,8 @@ export default function LandingPage() {
                 </h2>
               </div>
               <p className="lx-sub">
-                Essai de {TRIAL_DAYS} jours sans carte bancaire. Résiliable en un clic depuis votre espace.
+                Essai de {TRIAL_DAYS} jours sans carte bancaire. Résiliable en
+                un clic depuis votre espace.
               </p>
             </header>
             <div className="lx-plans">
@@ -221,7 +295,12 @@ export default function LandingPage() {
                 const plan = PLANS[id];
                 const hot = id === "pro";
                 return (
-                  <article key={id} className={hot ? "lx-plan hot" : "lx-plan"} data-rv style={{ "--d": `${i * 0.08}s` } as React.CSSProperties}>
+                  <article
+                    key={id}
+                    className={hot ? "lx-plan hot" : "lx-plan"}
+                    data-rv
+                    style={{ "--d": `${i * 0.08}s` } as React.CSSProperties}
+                  >
                     <header>
                       <h3>{plan.name}</h3>
                       {hot && <span className="lx-badge">Le plus choisi</span>}
@@ -234,7 +313,10 @@ export default function LandingPage() {
                         <li key={feature}>{feature}</li>
                       ))}
                     </ul>
-                    <Link href="/inscription" className={hot ? "btn btn-light" : "btn btn-ghost-dark"}>
+                    <Link
+                      href="/inscription"
+                      className={hot ? "btn btn-light" : "btn btn-ghost-dark"}
+                    >
                       Commencer l&apos;essai
                     </Link>
                   </article>
@@ -244,7 +326,11 @@ export default function LandingPage() {
           </div>
         </section>
 
-        <section id="questions" className="lx-sec" aria-labelledby="t-questions">
+        <section
+          id="questions"
+          className="lx-sec"
+          aria-labelledby="t-questions"
+        >
           <div className="wrap lx-faq">
             <h2 id="t-questions" className="lx-h2" data-rv>
               Questions fréquentes.
@@ -254,7 +340,16 @@ export default function LandingPage() {
                 <details key={item.q}>
                   <summary>
                     {item.q}
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+                    <svg
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.8"
+                      strokeLinecap="round"
+                      aria-hidden="true"
+                    >
                       <path d="M12 5v14M5 12h14" />
                     </svg>
                   </summary>
@@ -297,7 +392,11 @@ export default function LandingPage() {
               <Link href="/partenaires">Agences et partenaires</Link>
               <Link href="/connexion">Connexion</Link>
               {supportWhatsappUrl() && (
-                <a href={supportWhatsappUrl() as string} target="_blank" rel="noreferrer">
+                <a
+                  href={supportWhatsappUrl() as string}
+                  target="_blank"
+                  rel="noreferrer"
+                >
                   WhatsApp
                 </a>
               )}
