@@ -787,8 +787,9 @@
 /* Juste sous le héros : la lumière ambre et bleue continue de couler */
 .lx #fonctionnement {
   background:
-    radial-gradient(60% 520px at 78% 0%, rgba(227, 169, 100, 0.13), rgba(227, 169, 100, 0) 100%),
-    radial-gradient(50% 460px at 18% 0%, rgba(118, 128, 255, 0.09), rgba(118, 128, 255, 0) 100%),
+    linear-gradient(180deg, #0b0b0d 0, rgba(11, 11, 13, 0.85) 120px, rgba(11, 11, 13, 0.4) 300px, rgba(11, 11, 13, 0) 480px),
+    radial-gradient(60% 560px at 78% 220px, rgba(227, 169, 100, 0.13), rgba(227, 169, 100, 0) 100%),
+    radial-gradient(50% 500px at 18% 260px, rgba(118, 128, 255, 0.09), rgba(118, 128, 255, 0) 100%),
     radial-gradient(40% 380px at 85% 70%, rgba(227, 169, 100, 0.06), rgba(227, 169, 100, 0) 100%);
 }
 /* Halo chaud derrière l'écran de démonstration */
@@ -880,6 +881,6 @@
 
 /* L'aperçu du héros se fond dans la page au lieu d'être coupé net */
 .lx .hero .stage {
-  -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
-  mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 30%, rgba(0, 0, 0, 0.5) 60%, transparent 90%);
+  mask-image: linear-gradient(180deg, #000 30%, rgba(0, 0, 0, 0.5) 60%, transparent 90%);
 }
