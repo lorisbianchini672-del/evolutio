@@ -187,6 +187,14 @@ export function LandingPage({ lang = "fr" }: { lang?: Lang }) {
             <a href="#tarifs">{c.nav.pricing}</a>
             <a href="#questions">{c.nav.faq}</a>
           </nav>
+          <div className="lang-switch" role="group" aria-label={lang === "en" ? "Language" : "Langue"}>
+            <Link href="/" hrefLang="fr" lang="fr" aria-current={lang === "fr" ? "true" : undefined}>
+              FR
+            </Link>
+            <Link href="/en" hrefLang="en" lang="en" aria-current={lang === "en" ? "true" : undefined}>
+              EN
+            </Link>
+          </div>
           <Link href="/connexion">{c.nav.login}</Link>
           <Link href="/inscription" className="cta">
             {c.nav.trial}
