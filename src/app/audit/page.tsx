@@ -6,6 +6,7 @@ import { auditPlace } from "@/lib/audit";
 import { APP_NAME, TRIAL_DAYS } from "@/lib/config";
 import { nearbySimilar, placeDetails, placesConfigured, searchPlaces } from "@/lib/places";
 import { createLimiter } from "@/lib/rate-limit";
+import "../landing.css";
 
 export const metadata: Metadata = {
   title: `Audit gratuit de votre fiche Google · ${APP_NAME}`,
@@ -53,7 +54,7 @@ export default async function AuditPage({ searchParams }: { searchParams: Promis
   const weak = report?.audit.items.filter((i) => !i.ok) ?? [];
 
   return (
-    <div className="lp">
+    <div className="lp lx">
       <header className="lp-nav">
         <div className="wrap row">
           <Link href="/" className="logo" aria-label={`${APP_NAME}, accueil`}>

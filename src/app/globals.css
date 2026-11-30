@@ -3925,3 +3925,57 @@ body:has(.appx) {
   line-height: 1.5;
   color: #a8a398;
 }
+
+/* ============================================================
+   Harmonisation avec la page d'accueil (2026) : Inter, reflets ambre et bleus,
+   bandeau en dégradé au lieu d'une barre pleine.
+   ============================================================ */
+.appx {
+  --x-bg: #0b0b0d;
+  font-family: "Inter", system-ui, sans-serif;
+  font-optical-sizing: auto;
+  background: var(--x-bg);
+}
+.appx-glow {
+  display: block;
+  background:
+    radial-gradient(55% 520px at 92% -80px, rgba(227, 169, 100, 0.15), rgba(227, 169, 100, 0) 100%),
+    radial-gradient(48% 480px at 0% 60px, rgba(118, 128, 255, 0.11), rgba(118, 128, 255, 0) 100%),
+    radial-gradient(70% 460px at 50% calc(100% + 120px), rgba(227, 169, 100, 0.08), rgba(227, 169, 100, 0) 100%);
+}
+.appx-bar {
+  margin-bottom: -22px;
+  padding-bottom: 22px;
+  border-bottom: 0;
+  background:
+    radial-gradient(36% 150% at 90% 0%, rgba(227, 169, 100, 0.13), rgba(227, 169, 100, 0) 100%),
+    radial-gradient(30% 150% at 6% 0%, rgba(118, 128, 255, 0.1), rgba(118, 128, 255, 0) 100%),
+    linear-gradient(180deg, rgba(11, 11, 13, 0.92) 0%, rgba(11, 11, 13, 0.75) 58%, rgba(11, 11, 13, 0) 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 66%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 66%, transparent 100%);
+}
+.appx main {
+  position: relative;
+}
+.appx .page-title {
+  letter-spacing: -0.035em;
+}
+
+/* Zone de suppression du compte */
+.appx .danger-zone {
+  border-top: 1px solid var(--x-line);
+  padding-top: 14px;
+}
+.appx .danger-zone summary {
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--x-red);
+}
+.appx .btn-danger {
+  background: #3a1714;
+  color: #ffd2ca;
+  border: 1px solid rgba(255, 138, 122, 0.4);
+}
+.appx .btn-danger:hover {
+  background: #4a1c18;
+}

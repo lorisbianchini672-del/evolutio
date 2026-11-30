@@ -5,28 +5,68 @@ import { useEffect, useRef, useState } from "react";
 // « Comment ça marche » : trois étapes qui défilent, et un écran de l'application qui suit l'étape lue.
 // L'écran reste collé pendant le défilement ; chaque étape change son état (avis reçu, réponse prête, publiée).
 
-const STEPS = [
-  {
-    k: "01",
-    t: "Un avis arrive.",
-    d: "Evolutio le voit en quelques minutes et vous prévient sur votre téléphone. Les avis de 1 à 3 étoiles passent devant.",
+const COPY = {
+  fr: {
+    steps: [
+      {
+        k: "01",
+        t: "Un avis arrive.",
+        d: "Evolutio le voit en quelques minutes et vous prévient sur votre téléphone. Les avis de 1 à 3 étoiles passent devant.",
+      },
+      {
+        k: "02",
+        t: "La réponse est déjà écrite.",
+        d: "Dans votre ton, avec votre signature, en reprenant ce que le client a dit. Avant chaque envoi, une relecture vérifie qu'elle respecte les règles.",
+      },
+      {
+        k: "03",
+        t: "Vous publiez d'un geste.",
+        d: "Relisez, ajustez un mot, publiez. Ou laissez partir seules les réponses aux avis 4 et 5 étoiles, et gardez la main sur le reste.",
+      },
+    ],
+    bar: "Avis · Boulangerie des Halles",
+    toast: "Nouvel avis 2 étoiles · à l'instant",
+    name: "Thomas B.",
+    source: "Avis Google",
+    review: "Plus de quarante minutes d'attente samedi et personne pour s'excuser. Dommage, le pain est bon.",
+    k: "Réponse proposée · ton chaleureux",
+    reply:
+      "Bonjour Thomas, merci d'avoir pris le temps de nous écrire, et désolés pour cette attente samedi : ce n'est pas l'accueil que nous voulons vous offrir. Écrivez-nous à contact@halles.fr, nous aimerions en parler avec vous.",
+    sign: "L'équipe des Halles",
+    publish: "Publier sur Google",
+    published: "Publiée sur Google",
   },
-  {
-    k: "02",
-    t: "La réponse est déjà écrite.",
-    d: "Dans votre ton, avec votre signature, en reprenant ce que le client a dit. Avant chaque envoi, une relecture vérifie qu'elle respecte les règles.",
+  en: {
+    steps: [
+      { k: "01", t: "A review comes in.", d: "Evolutio spots it within minutes and alerts you on your phone. One to three-star reviews jump the queue." },
+      {
+        k: "02",
+        t: "The reply is already written.",
+        d: "In your tone, with your sign-off, picking up on what the customer said. Before anything is sent, a check makes sure it follows the rules.",
+      },
+      {
+        k: "03",
+        t: "You publish in one tap.",
+        d: "Read it, tweak a word, publish. Or let replies to four and five-star reviews go out on their own, and keep control of the rest.",
+      },
+    ],
+    bar: "Reviews · The Corner Bakery",
+    toast: "New 2-star review · just now",
+    name: "Tom B.",
+    source: "Google review",
+    review: "Over forty minutes of waiting on Saturday and nobody apologised. Shame, the bread is good.",
+    k: "Suggested reply · warm tone",
+    reply:
+      "Hi Tom, thank you for taking the time to write, and we are sorry about the wait on Saturday: that is not the welcome we want to give you. Please email us at hello@cornerbakery.co, we would love to talk it over.",
+    sign: "The Corner Bakery team",
+    publish: "Publish on Google",
+    published: "Published on Google",
   },
-  {
-    k: "03",
-    t: "Vous publiez d'un geste.",
-    d: "Relisez, ajustez un mot, publiez. Ou laissez partir seules les réponses aux avis 4 et 5 étoiles, et gardez la main sur le reste.",
-  },
-];
+};
 
-const REPLY =
-  "Bonjour Thomas, merci d'avoir pris le temps de nous écrire, et désolés pour cette attente samedi : ce n'est pas l'accueil que nous voulons vous offrir. Écrivez-nous à contact@halles.fr, nous aimerions en parler avec vous.";
-
-export function Story() {
+export function Story({ lang = "fr" }: { lang?: "fr" | "en" }) {
+  const c = COPY[lang];
+  const STEPS = c.steps;
   const [step, setStep] = useState(0);
   const refs = useRef<(HTMLLIElement | null)[]>([]);
 
@@ -54,42 +94,42 @@ export function Story() {
               <i />
               <i />
             </span>
-            <span>Avis · Boulangerie des Halles</span>
+            <span>{c.bar}</span>
           </div>
 
           <div className="ls-toast">
             <span className="ls-toast-dot" />
-            Nouvel avis 2 étoiles · à l&apos;instant
+            {c.toast}
           </div>
 
           <div className="ls-review">
             <div className="ls-who">
-              <span className="ls-av">T</span>
+              <span className="ls-av">{c.name.charAt(0)}</span>
               <span>
-                <b>Thomas B.</b>
-                <small>Avis Google</small>
+                <b>{c.name}</b>
+                <small>{c.source}</small>
               </span>
               <span className="ls-stars">
                 ★★<em>★★★</em>
               </span>
             </div>
-            <p>Plus de quarante minutes d&apos;attente samedi et personne pour s&apos;excuser. Dommage, le pain est bon.</p>
+            <p>{c.review}</p>
           </div>
 
           <div className="ls-reply">
-            <p className="ls-k">Réponse proposée · ton chaleureux</p>
-            <p className="ls-line">{REPLY}</p>
-            <span className="ls-sign">L&apos;équipe des Halles</span>
+            <p className="ls-k">{c.k}</p>
+            <p className="ls-line">{c.reply}</p>
+            <span className="ls-sign">{c.sign}</span>
           </div>
 
           <div className="ls-actions">
             <span className="ls-btn">
-              <span className="ls-btn-a">Publier sur Google</span>
+              <span className="ls-btn-a">{c.publish}</span>
               <span className="ls-btn-b">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M5 12.5l4.5 4.5L19 7.5" />
                 </svg>
-                Publiée sur Google
+                {c.published}
               </span>
             </span>
           </div>

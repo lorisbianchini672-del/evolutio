@@ -13,6 +13,7 @@ import { smsConfigured, whatsappConfigured } from "@/lib/alerts";
 import { pushConfigured, vapidPublicKey } from "@/lib/push";
 import {
   clearDemoAction,
+  deleteAccountAction,
   disconnectGoogleAction,
   saveSettingsAction,
   testPhoneAlertAction,
@@ -260,6 +261,35 @@ export default async function SettingsPage({
         </div>
         <SubmitButton className="btn btn-secondary">Changer le mot de passe</SubmitButton>
       </form>
+
+      <section className="card space-y-4" aria-labelledby="t-donnees">
+        <h2 id="t-donnees" className="font-semibold">
+          Vos données
+        </h2>
+        <p className="text-sm text-stone-600">
+          Téléchargez tous vos avis et réponses au format tableur, à tout moment.{" "}
+          <a className="link" href="/api/export/avis">
+            Exporter mes avis (CSV)
+          </a>
+        </p>
+        <details className="danger-zone">
+          <summary>Supprimer mon compte</summary>
+          <form action={deleteAccountAction} className="space-y-3 pt-3">
+            <p className="text-sm text-stone-600">
+              Tout est effacé définitivement : établissements, avis importés, réponses, demandes d&apos;avis, réglages.
+              L&apos;abonnement est arrêté immédiatement et l&apos;accès à votre fiche Google est retiré. Vos avis et réponses
+              déjà publiés restent sur Google.
+            </p>
+            <label className="label" htmlFor="confirmation">
+              Tapez SUPPRIMER pour confirmer
+            </label>
+            <input className="input max-w-xs" id="confirmation" name="confirmation" autoComplete="off" required />
+            <SubmitButton className="btn btn-danger" confirmMessage="Supprimer définitivement votre compte Evolutio ?">
+              Supprimer définitivement
+            </SubmitButton>
+          </form>
+        </details>
+      </section>
     </div>
   );
 }

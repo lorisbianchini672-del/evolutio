@@ -3,18 +3,54 @@
 import { useEffect, useRef, useState } from "react";
 
 const SECTOR_CHOICES = [
-  ["commerce", "Commerce"],
-  ["restaurant", "Restaurant"],
-  ["boulangerie", "Boulangerie"],
-  ["coiffure", "Coiffure"],
-  ["garage", "Garage, location"],
-  ["artisan", "Artisan"],
-  ["beaute", "Institut de beauté"],
-  ["immobilier", "Immobilier"],
+  ["commerce", "Commerce", "Shop"],
+  ["restaurant", "Restaurant", "Restaurant"],
+  ["boulangerie", "Boulangerie", "Bakery"],
+  ["coiffure", "Coiffure", "Hair salon"],
+  ["garage", "Garage, location", "Garage, rental"],
+  ["artisan", "Artisan", "Tradesperson"],
+  ["beaute", "Institut de beauté", "Beauty salon"],
+  ["immobilier", "Immobilier", "Real estate"],
 ] as const;
 
+const T = {
+  fr: {
+    kicker: "En direct",
+    title: "Collez un vrai avis. Voyez la réponse.",
+    sub: "Un avis de votre fiche Google, ou d'un concurrent. Rien n'est enregistré.",
+    placeholder: "Exemple : Accueil sympathique, mais 30 minutes d'attente et personne pour s'excuser…",
+    text: "Texte de l'avis",
+    rating: "Note de l'avis",
+    star: (n: number) => `${n} étoile${n > 1 ? "s" : ""}`,
+    trade: "Votre métier",
+    busy: "Rédaction…",
+    go: "Voir la réponse",
+    k: "Réponse proposée",
+    ai: "Rédigée à l'instant par l'IA d'Evolutio.",
+    noAi: "Réponse type : l'IA n'est pas encore branchée sur ce serveur.",
+    retry: "Réessayez dans un instant.",
+  },
+  en: {
+    kicker: "Live",
+    title: "Paste a real review. See the reply.",
+    sub: "A review from your Google profile, or a competitor's. Nothing is stored.",
+    placeholder: "Example: Friendly staff, but a 30-minute wait and nobody apologised…",
+    text: "Review text",
+    rating: "Review rating",
+    star: (n: number) => `${n} star${n > 1 ? "s" : ""}`,
+    trade: "Your business",
+    busy: "Writing…",
+    go: "See the reply",
+    k: "Suggested reply",
+    ai: "Written just now by Evolutio's AI.",
+    noAi: "Sample reply: the AI is not connected on this server yet.",
+    retry: "Please try again in a moment.",
+  },
+};
+
 /** Démo en direct : le visiteur colle un vrai avis, l'IA propose la réponse, mot à mot. */
-export function LiveDemo({ defaultSector = "commerce" }: { defaultSector?: string }) {
+export function LiveDemo({ defaultSector = "commerce", lang = "fr" }: { defaultSector?: string; lang?: "fr" | "en" }) {
+  const t = T[lang];
   const [review, setReview] = useState("");
   const [rating, setRating] = useState(2);
   const [sector, setSector] = useState(defaultSector);
@@ -61,13 +97,13 @@ export function LiveDemo({ defaultSector = "commerce" }: { defaultSector?: strin
         body: JSON.stringify({ review, rating, sector }),
       });
       const data = (await res.json()) as { reply?: string; ai?: boolean; error?: string };
-      if (!res.ok || !data.reply) throw new Error(data.error ?? "Réessayez dans un instant.");
-      setNote(data.ai ? "Rédigée à l'instant par l'IA d'Evolutio." : "Réponse type : l'IA n'est pas encore branchée sur ce serveur.");
+      if (!res.ok || !data.reply) throw new Error(data.error ?? t.retry);
+      setNote(data.ai ? t.ai : t.noAi);
       reveal(data.reply);
       setState("done");
       window.setTimeout(() => out.current?.scrollIntoView({ behavior: "smooth", block: "nearest" }), 50);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Réessayez dans un instant.");
+      setError(err instanceof Error ? err.message : t.retry);
       setState("idle");
     }
   }
@@ -75,11 +111,9 @@ export function LiveDemo({ defaultSector = "commerce" }: { defaultSector?: strin
   return (
     <div className="live">
       <div className="live-head">
-        <p className="eyebrow">En direct</p>
-        <h3 className="h-md">
-          Collez un <span className="serif gold">vrai avis</span>. Voyez la réponse.
-        </h3>
-        <p className="live-sub">Un avis de votre fiche Google, ou d&apos;un concurrent. Rien n&apos;est enregistré.</p>
+        <p className="eyebrow">{t.kicker}</p>
+        <h3 className="h-md">{t.title}</h3>
+        <p className="live-sub">{t.sub}</p>
       </div>
       <form className="live-form" onSubmit={submit}>
         <textarea
@@ -89,18 +123,18 @@ export function LiveDemo({ defaultSector = "commerce" }: { defaultSector?: strin
           maxLength={800}
           rows={4}
           required
-          placeholder="Exemple : Accueil sympathique, mais 30 minutes d'attente et personne pour s'excuser…"
-          aria-label="Texte de l'avis"
+          placeholder={t.placeholder}
+          aria-label={t.text}
         />
         <div className="live-row">
-          <div className="live-stars" role="radiogroup" aria-label="Note de l'avis">
+          <div className="live-stars" role="radiogroup" aria-label={t.rating}>
             {[1, 2, 3, 4, 5].map((n) => (
               <button
                 key={n}
                 type="button"
                 role="radio"
                 aria-checked={rating === n}
-                aria-label={`${n} étoile${n > 1 ? "s" : ""}`}
+                aria-label={t.star(n)}
                 className={n <= rating ? "on" : ""}
                 onClick={() => setRating(n)}
               >
@@ -108,15 +142,15 @@ export function LiveDemo({ defaultSector = "commerce" }: { defaultSector?: strin
               </button>
             ))}
           </div>
-          <select className="live-select" value={sector} onChange={(e) => setSector(e.target.value)} aria-label="Votre métier">
-            {SECTOR_CHOICES.map(([id, label]) => (
+          <select className="live-select" value={sector} onChange={(e) => setSector(e.target.value)} aria-label={t.trade}>
+            {SECTOR_CHOICES.map(([id, fr, en]) => (
               <option key={id} value={id}>
-                {label}
+                {lang === "en" ? en : fr}
               </option>
             ))}
           </select>
           <button type="submit" className="btn btn-light live-go" disabled={state === "busy" || review.trim().length < 3}>
-            {state === "busy" ? "Rédaction…" : "Voir la réponse"}
+            {state === "busy" ? t.busy : t.go}
           </button>
         </div>
         {error && (
@@ -128,7 +162,7 @@ export function LiveDemo({ defaultSector = "commerce" }: { defaultSector?: strin
       <div ref={out} className={`live-out${reply ? " is-on" : ""}`} aria-live="polite">
         {reply && (
           <>
-            <p className="live-k">Réponse proposée</p>
+            <p className="live-k">{t.k}</p>
             <p className="live-reply">
               {shown}
               {shown.length < reply.length && <span className="caret" />}

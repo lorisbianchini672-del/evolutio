@@ -407,3 +407,43 @@ export async function portalAction() {
   if (error || !url) go("/app/abonnement", "erreur", error ?? "Portail Stripe indisponible.");
   redirect(url);
 }
+
+// ---- Suppression du compte (droit à l'effacement, RGPD) ---------------------------------------
+
+export async function deleteAccountAction(formData: FormData) {
+  const { supabase, user, subscription } = await requireAccount();
+  if (String(formData.get("confirmation") ?? "").trim().toUpperCase() !== "SUPPRIMER") {
+    go("/app/reglages", "erreur", "Tapez SUPPRIMER pour confirmer la suppression du compte.");
+  }
+  const admin = createAdminClient();
+
+  // 1. Arrêter l'abonnement tout de suite : plus aucun prélèvement après la suppression.
+  const subId = subscription?.stripe_subscription_id;
+  if (subId && process.env.STRIPE_SECRET_KEY) {
+    try {
+      await getStripe().subscriptions.cancel(subId);
+    } catch {
+      // Abonnement déjà annulé ou introuvable : on continue la suppression.
+    }
+  }
+
+  // 2. Retirer à Evolutio l'accès à la fiche Google.
+  const { data: google } = await admin
+    .from("google_connections")
+    .select("refresh_token_enc")
+    .eq("user_id", user.id)
+    .maybeSingle<{ refresh_token_enc: string }>();
+  if (google) {
+    try {
+      await revokeToken(decryptSecret(google.refresh_token_enc));
+    } catch {
+      // Jeton déjà révoqué : rien à faire.
+    }
+  }
+
+  // 3. Supprimer l'utilisateur : toutes les tables liées sont effacées en cascade (voir schema.sql).
+  const { error } = await admin.auth.admin.deleteUser(user.id);
+  if (error) go("/app/reglages", "erreur", "La suppression a échoué. Réessayez ou écrivez-nous.");
+  await supabase.auth.signOut().catch(() => undefined);
+  redirect("/?compte=supprime");
+}

@@ -52,6 +52,17 @@ export default async function SignUpPage({
           <p className="hint">8 caractères au minimum.</p>
         </div>
         <SubmitButton className="btn btn-primary w-full">Créer mon compte</SubmitButton>
+        <p className="hint text-center">
+          En créant un compte, vous acceptez les{" "}
+          <Link className="link" href="/cgv">
+            conditions générales de vente
+          </Link>{" "}
+          et la{" "}
+          <Link className="link" href="/confidentialite">
+            politique de confidentialité
+          </Link>
+          .
+        </p>
       </form>
       <p className="text-center text-sm text-stone-600">
         Déjà inscrit ?{" "}

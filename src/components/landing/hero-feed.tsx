@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 
 // Démonstration animée du héros : un avis arrive, les étoiles s'allument, la réponse s'écrit.
 // Les avis et les établissements sont des exemples.
-const FEED = [
+const FEED_FR = [
   {
     name: "Camille R.",
     place: "Boulangerie des Halles",
@@ -31,12 +31,59 @@ const FEED = [
   },
 ];
 
+const FEED_EN: typeof FEED_FR = [
+  {
+    name: "Charlotte R.",
+    place: "The Corner Bakery",
+    rating: 5,
+    review: "Lovely welcome and the bread is still warm at 7am. It has become my morning stop.",
+    reply: "Hi Charlotte, thank you for such a kind message! Warm bread from opening time is our little point of pride. See you tomorrow morning, perhaps?\nThe Corner Bakery team",
+  },
+  {
+    name: "Tom B.",
+    place: "Park Garage",
+    rating: 2,
+    review: "Forty minutes of waiting despite my appointment, and nobody apologised.",
+    reply: "Hi Tom, thank you for taking the time to write. Waiting forty minutes despite an appointment is not the experience we want for you. Could we talk it over? Please email us at hello@parkgarage.co.\nPark Garage",
+  },
+  {
+    name: "Ines M.",
+    place: "Studio Sève",
+    rating: 4,
+    review: "Beautiful work on my haircut, the team really looked after me. A bit of a wait on arrival.",
+    reply: "Hi Ines, thank you so much! We are glad you love the cut. We have noted the wait on arrival and would be happy to see you again.\nStudio Sève",
+  },
+];
+
+const FR_LABELS = {
+  aria: "Aperçu animé : un avis Google arrive et Evolutio rédige la réponse",
+  reviews: "Avis",
+  fresh: "Nouvel avis Google · à l'instant",
+  alert: "Alerte envoyée au gérant",
+  suggested: "Réponse proposée",
+  tone: "Ton chaleureux",
+  waiting: "En attente de votre validation",
+  auto: "Publiée automatiquement",
+};
+const EN_LABELS: typeof FR_LABELS = {
+  aria: "Animated preview: a Google review arrives and Evolutio writes the reply",
+  reviews: "Reviews",
+  fresh: "New Google review · just now",
+  alert: "Alert sent to the owner",
+  suggested: "Suggested reply",
+  tone: "Warm tone",
+  waiting: "Waiting for your approval",
+  auto: "Published automatically",
+};
+
 const TICK = 40;
 const TYPE_START = 1300;
 const PER_CHAR = 22;
 const HOLD = 3200;
 
-export function HeroFeed() {
+export function HeroFeed({ lang = "fr" }: { lang?: "fr" | "en" }) {
+  const FEED = lang === "en" ? FEED_EN : FEED_FR;
+  const L = lang === "en" ? EN_LABELS : FR_LABELS;
   const [{ index, time }, setState] = useState({ index: 0, time: 0 });
   const [still, setStill] = useState(false);
 
@@ -49,12 +96,13 @@ export function HeroFeed() {
     }
     const timer = setInterval(() => {
       setState((s) => {
-        const total = TYPE_START + FEED[s.index].reply.length * PER_CHAR + HOLD;
-        return s.time + TICK > total ? { index: (s.index + 1) % FEED.length, time: 0 } : { index: s.index, time: s.time + TICK };
+        const feed = lang === "en" ? FEED_EN : FEED_FR;
+        const total = TYPE_START + feed[s.index].reply.length * PER_CHAR + HOLD;
+        return s.time + TICK > total ? { index: (s.index + 1) % feed.length, time: 0 } : { index: s.index, time: s.time + TICK };
       });
     }, TICK);
     return () => clearInterval(timer);
-  }, []);
+  }, [lang]);
 
   const item = FEED[index];
   const t = still ? Number.MAX_SAFE_INTEGER : time;
@@ -64,12 +112,12 @@ export function HeroFeed() {
   const low = item.rating <= 3;
 
   return (
-    <div className="window" role="img" aria-label="Aperçu animé : un avis Google arrive et Evolutio rédige la réponse">
+    <div className="window" role="img" aria-label={L.aria}>
       <div className="window-bar">
         <i />
         <i />
         <i />
-        <span style={{ marginLeft: 10 }}>Avis · {item.place}</span>
+        <span style={{ marginLeft: 10 }}>{L.reviews} · {item.place}</span>
         <div className="dots">
           {FEED.map((f, k) => (
             <span key={f.name} className={k === index ? "on" : undefined} />
@@ -82,7 +130,7 @@ export function HeroFeed() {
             <span className="avatar">{item.name.charAt(0)}</span>
             <div>
               <div style={{ fontWeight: 600 }}>{item.name}</div>
-              <div style={{ fontSize: "0.78rem", color: "var(--mute)" }}>Nouvel avis Google · à l&apos;instant</div>
+              <div style={{ fontSize: "0.78rem", color: "var(--mute)" }}>{L.fresh}</div>
             </div>
           </div>
           <div aria-hidden="true">
@@ -93,12 +141,12 @@ export function HeroFeed() {
             ))}
           </div>
           <p style={{ fontSize: "1.08rem", lineHeight: 1.5 }}>{item.review}</p>
-          {low && t > 1000 && <span className="chip chip-warn pop">Alerte envoyée au gérant</span>}
+          {low && t > 1000 && <span className="chip chip-warn pop">{L.alert}</span>}
         </div>
         <div className="pane">
           <div style={{ display: "flex", justifyContent: "space-between", gap: 12, fontSize: "0.78rem", color: "var(--mute)" }}>
-            <span style={{ fontWeight: 600, color: "var(--gold-deep)" }}>Réponse proposée</span>
-            <span>Ton chaleureux</span>
+            <span style={{ fontWeight: 600, color: "var(--gold-deep)" }}>{L.suggested}</span>
+            <span>{L.tone}</span>
           </div>
           <p style={{ whiteSpace: "pre-line", lineHeight: 1.55, flex: 1 }}>
             {item.reply.slice(0, typed)}
@@ -107,7 +155,7 @@ export function HeroFeed() {
           <div style={{ minHeight: 30, display: "flex", justifyContent: "flex-end" }}>
             {done && (
               <span className={`chip pop ${low ? "chip-warn" : "chip-ok"}`}>
-                {low ? "En attente de votre validation" : "Publiée automatiquement"}
+                {low ? L.waiting : L.auto}
               </span>
             )}
           </div>

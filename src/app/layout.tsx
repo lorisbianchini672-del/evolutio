@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { APP_NAME } from "@/lib/config";
+import { APP_NAME, siteUrl } from "@/lib/config";
 import { ensureLocalEnv } from "@/lib/local-env";
 import "./globals.css";
 
@@ -9,6 +9,15 @@ export const metadata: Metadata = {
   description:
     "Evolutio rédige la réponse à chaque avis Google dans votre ton, vous alerte quand un client est déçu et vous aide à récolter de nouveaux avis.",
   appleWebApp: { capable: true, title: APP_NAME, statusBarStyle: "black-translucent" },
+  metadataBase: new URL(siteUrl()),
+  openGraph: {
+    type: "website",
+    siteName: APP_NAME,
+    locale: "fr_FR",
+    title: "Chaque avis mérite une réponse.",
+    description: "Evolutio rédige la réponse à chaque avis Google, dans votre ton. Essai de 14 jours, sans carte bancaire.",
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {

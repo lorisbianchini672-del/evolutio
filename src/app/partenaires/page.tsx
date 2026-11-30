@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { LogoMark } from "@/components/logo-mark";
 import { APP_NAME, CONTACT_EMAIL, PLANS, supportWhatsappUrl } from "@/lib/config";
+import "../landing.css";
 
 export const metadata: Metadata = {
   title: `Agences et partenaires · ${APP_NAME}`,
@@ -13,7 +14,7 @@ export default function PartnersPage() {
     ? `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Partenariat Evolutio")}`
     : supportWhatsappUrl("Bonjour, je souhaite devenir partenaire d'Evolutio.");
   return (
-    <div className="lp">
+    <div className="lp lx">
       <header className="lp-nav">
         <div className="wrap row">
           <Link href="/" className="logo" aria-label={`${APP_NAME}, accueil`}>

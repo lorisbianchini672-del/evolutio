@@ -91,7 +91,8 @@ export function Lacquer({ className }: { className?: string }) {
     const start = performance.now() - 4000;
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      // Sur téléphone : résolution 1x, la différence ne se voit pas sur un fond flou et la batterie dit merci.
+      const dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 700 ? 1 : 1.5);
       const w = Math.max(1, Math.round(canvas.clientWidth * dpr));
       const h = Math.max(1, Math.round(canvas.clientHeight * dpr));
       if (canvas.width !== w || canvas.height !== h) {
@@ -111,9 +112,17 @@ export function Lacquer({ className }: { className?: string }) {
       gl.uniform1f(u.V, 0);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
+    const small = window.innerWidth < 700;
+    let last = 0;
     const loop = (now: number) => {
       raf = 0;
       if (!visible) return;
+      // Sur téléphone, 30 images par seconde suffisent pour un mouvement aussi lent.
+      if (small && now - last < 32) {
+        raf = requestAnimationFrame(loop);
+        return;
+      }
+      last = now;
       draw(now);
       if (!reduced) raf = requestAnimationFrame(loop);
     };
