@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { HeroFeed } from "@/components/landing/hero-feed";
+import { HeroReel } from "@/components/landing/hero-reel";
 import { Lacquer } from "@/components/landing/lacquer";
 import { LandingMotion } from "@/components/landing/motion";
 import { LiveDemo } from "@/components/landing/live-demo";
@@ -238,7 +239,10 @@ export function LandingPage({ lang = "fr" }: { lang?: Lang }) {
               </Link>
             </p>
           </div>
-          <div className="stage rise" style={{ animationDelay: "1.2s" }}>
+          <div className="rise" style={{ animationDelay: "1.1s" }}>
+            <HeroReel />
+          </div>
+          <div className="stage rise" style={{ animationDelay: "1.3s" }}>
             <HeroFeed lang={lang} />
           </div>
         </section>

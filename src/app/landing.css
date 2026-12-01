@@ -1066,3 +1066,10 @@
 .lx .lp-nav .lang-switch a:hover {
   color: #f4f1ea;
 }
+
+/* Petits écrans : FR / EN + Essai gratuit tiennent sur une ligne, Connexion reste dans le pied de page */
+@media (max-width: 480px) {
+  .lx .lp-nav .row > a:not(.cta):not(.logo) {
+    display: none;
+  }
+}
