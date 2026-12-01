@@ -1073,3 +1073,101 @@
     display: none;
   }
 }
+
+/* ============================================================
+   Plus lisse : une seule lumière continue derrière toute la page,
+   qui dérive lentement, au lieu de lueurs posées section par section.
+   ============================================================ */
+html:has(.lx) {
+  scroll-behavior: smooth;
+}
+.lx {
+  position: relative;
+  isolation: isolate;
+}
+.lx::before {
+  content: "";
+  position: fixed;
+  inset: -20vh -20vw;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(40vw 46vh at 80% 18%, rgba(227, 169, 100, 0.16), rgba(227, 169, 100, 0) 70%),
+    radial-gradient(38vw 44vh at 14% 42%, rgba(118, 128, 255, 0.13), rgba(118, 128, 255, 0) 70%),
+    radial-gradient(46vw 40vh at 62% 86%, rgba(214, 140, 96, 0.12), rgba(214, 140, 96, 0) 70%),
+    radial-gradient(30vw 34vh at 30% 8%, rgba(160, 120, 210, 0.07), rgba(160, 120, 210, 0) 70%);
+  filter: blur(20px);
+  animation: lx-drift 38s ease-in-out infinite alternate;
+}
+@keyframes lx-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-4vw, 3vh, 0) scale(1.06);
+  }
+  100% {
+    transform: translate3d(3vw, -2vh, 0) scale(1.02);
+  }
+}
+/* Les sections laissent passer cette lumière : plus de traits ni de fonds qui se coupent */
+.lx .lx-sec {
+  border-top: 0;
+}
+.lx #fonctionnement,
+.lx #fonctions,
+.lx #tarifs,
+.lx #questions {
+  background: none;
+}
+.lx #fonctionnement {
+  background: linear-gradient(180deg, #0b0b0d 0, rgba(11, 11, 13, 0.6) 180px, rgba(11, 11, 13, 0) 420px);
+}
+/* Les cartes 3D se fondent en haut et en bas */
+.lx .lx-reel {
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 16%, #000 78%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 16%, #000 78%, transparent 100%);
+}
+/* Bande laquée du milieu : fondus encore plus longs */
+.lx .lx-band-veil {
+  background:
+    linear-gradient(
+      180deg,
+      #0b0b0d 0%,
+      rgba(11, 11, 13, 0.86) 10%,
+      rgba(11, 11, 13, 0.62) 24%,
+      rgba(11, 11, 13, 0.5) 40%,
+      rgba(11, 11, 13, 0.5) 60%,
+      rgba(11, 11, 13, 0.62) 76%,
+      rgba(11, 11, 13, 0.86) 90%,
+      #0b0b0d 100%
+    ),
+    radial-gradient(60% 40% at 50% 50%, rgba(11, 11, 13, 0.45), rgba(11, 11, 13, 0) 100%);
+}
+/* Contours plus doux sur les cartes */
+.lx .lx-plan,
+.lx .ls-device,
+.lx .lx-band .lx-rules {
+  border-color: rgba(255, 255, 255, 0.07);
+  background: rgba(17, 16, 18, 0.72);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+.lx .lx-plan.hot {
+  border-color: rgba(227, 169, 100, 0.4);
+  background:
+    linear-gradient(180deg, rgba(227, 169, 100, 0.08), rgba(227, 169, 100, 0) 45%),
+    rgba(17, 16, 18, 0.72);
+}
+.lx .lx-features li::before {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.02));
+}
+.lx .lx-faq details,
+.lx .lx-faq details:first-child {
+  border-color: rgba(255, 255, 255, 0.07);
+}
+@media (prefers-reduced-motion: reduce) {
+  .lx::before {
+    animation: none;
+  }
+}

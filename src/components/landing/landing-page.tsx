@@ -239,7 +239,7 @@ export function LandingPage({ lang = "fr" }: { lang?: Lang }) {
               </Link>
             </p>
           </div>
-          <div className="rise" style={{ animationDelay: "1.1s" }}>
+          <div className="rise lx-reel" style={{ animationDelay: "1.1s" }}>
             <HeroReel />
           </div>
           <div className="stage rise" style={{ animationDelay: "1.3s" }}>
