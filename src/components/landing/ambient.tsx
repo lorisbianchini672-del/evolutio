@@ -66,8 +66,8 @@ export function AmbientField() {
       const vh = window.innerHeight;
       const scroll = window.scrollY;
       // Le pointeur est suivi avec un léger retard, pour un mouvement souple.
-      pointer.x += (pointer.tx - pointer.x) * 0.06;
-      pointer.y += (pointer.ty - pointer.y) * 0.06;
+      pointer.x += (pointer.tx - pointer.x) * 0.08;
+      pointer.y += (pointer.ty - pointer.y) * 0.08;
       const px = pointer.x - 0.5;
       const py = pointer.y - 0.5;
 
@@ -78,8 +78,8 @@ export function AmbientField() {
         let y = (o.y / 100) * vh - scroll * o.speed;
         y = ((((y + 0.8 * vh) % loop) + loop) % loop) - 0.8 * vh;
         const breathe = reduce ? 0 : Math.sin(t * 0.18 + o.drift);
-        const dx = px * o.depth + breathe * 18;
-        const dy = py * o.depth * 0.6 + Math.cos(t * 0.14 + o.drift) * (reduce ? 0 : 14);
+        const dx = px * o.depth * 2.2 + breathe * 18;
+        const dy = py * o.depth * 1.4 + Math.cos(t * 0.14 + o.drift) * (reduce ? 0 : 14);
         const s = 1 + breathe * 0.06;
         el.style.transform = `translate3d(calc(${o.x}vw - 50% + ${dx.toFixed(1)}px), ${(y + dy).toFixed(1)}px, 0) translateY(-50%) scale(${s.toFixed(3)})`;
       });
