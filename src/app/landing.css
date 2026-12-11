@@ -1184,3 +1184,34 @@ html:has(.lx) {
 .lx .hero .stage .window {
   pointer-events: auto;
 }
+
+/* Passage cartes 3D → aperçu : une seule lueur large et diffuse au lieu d'une ombre portée,
+   et les cartes s'effacent plus lentement, pour un fondu sans aucun bord. */
+.lx .lx-reel {
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 16%, #000 56%, rgba(0, 0, 0, 0.55) 74%, rgba(0, 0, 0, 0.18) 88%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 16%, #000 56%, rgba(0, 0, 0, 0.55) 74%, rgba(0, 0, 0, 0.18) 88%, transparent 100%);
+}
+.lx .hero .stage::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -40px;
+  width: min(1500px, 160%);
+  height: 620px;
+  transform: translateX(-50%);
+  background:
+    radial-gradient(42% 46% at 50% 58%, rgba(236, 176, 92, 0.2), rgba(236, 176, 92, 0) 100%),
+    radial-gradient(60% 55% at 50% 62%, rgba(196, 128, 84, 0.12), rgba(196, 128, 84, 0) 100%),
+    radial-gradient(80% 60% at 50% 66%, rgba(120, 112, 220, 0.06), rgba(120, 112, 220, 0) 100%);
+  filter: blur(24px);
+  pointer-events: none;
+  z-index: 0;
+}
+.lx .hero .stage .window {
+  position: relative;
+  z-index: 1;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 -1px 0 rgba(255, 236, 205, 0.08),
+    0 30px 90px -30px rgba(0, 0, 0, 0.7);
+}
