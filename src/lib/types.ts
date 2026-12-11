@@ -16,6 +16,12 @@ export type Account = {
   insights_at: string | null;
   alert_phone: string;
   alert_channel: AlertChannel;
+  /** Sur le téléphone : seulement les avis de 1 à 3 étoiles (« low ») ou tous les avis à valider (« all »). */
+  phone_scope: "low" | "all";
+  /** Bilan du mois envoyé aussi par WhatsApp ou SMS. */
+  report_phone: boolean;
+  /** Début de la période de garantie (connexion de la fiche Google). */
+  guarantee_started_at: string | null;
   report_email: boolean;
   last_report_at: string | null;
   last_alert_review_id: string | null;

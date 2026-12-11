@@ -2,12 +2,17 @@ import { NextResponse, type NextRequest } from "next/server";
 import { normalizePhone } from "@/lib/alerts";
 import { billingEnabled, siteUrl } from "@/lib/config";
 import { hasAccess } from "@/lib/entitlement";
-import { publishDraft } from "@/lib/reviews";
+import { helpText, parseMerchantReply, rewrittenText } from "@/lib/launch";
+import { draftReview, publishDraft } from "@/lib/reviews";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { validTwilioSignature } from "@/lib/twilio-signature";
 
-// Réponse du commerçant à une alerte SMS ou WhatsApp. « OUI » publie la réponse proposée
-// pour le dernier avis signalé. À déclarer dans Twilio comme adresse des messages entrants.
+// Réponse du commerçant à une alerte SMS ou WhatsApp, pour le dernier avis envoyé :
+// « OUI » publie la réponse proposée, « NON » la laisse dans l'app, « AIDE » rappelle les commandes,
+// tout autre message est une consigne : la réponse est réécrite et renvoyée pour validation.
+// À déclarer dans Twilio comme adresse des messages entrants.
+
+export const maxDuration = 30;
 
 function twiml(message: string) {
   const safe = message.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -31,7 +36,6 @@ export async function POST(request: NextRequest) {
   }
 
   const from = normalizePhone((params.From ?? "").replace(/^whatsapp:/i, ""));
-  const body = (params.Body ?? "").trim();
   if (!from) return twiml("Numéro non reconnu.");
 
   const admin = createAdminClient();
@@ -44,23 +48,41 @@ export async function POST(request: NextRequest) {
     | undefined;
   if (!account) return twiml("Ce numéro n'est relié à aucun compte Evolutio.");
 
-  if (!/^(oui|ok|yes|si|1|publier|valider)\b/i.test(body)) {
-    return twiml(`Répondez OUI pour publier la réponse proposée, ou modifiez-la ici : ${siteUrl()}/app/rapide`);
+  const appUrl = `${siteUrl()}/app/rapide`;
+  const reply = parseMerchantReply(params.Body ?? "");
+  if (reply.kind === "help") return twiml(helpText(appUrl));
+
+  const reviewId = account.last_alert_review_id;
+  if (!reviewId) return twiml(`Aucun avis en attente ici. Tous vos avis sont dans votre espace : ${appUrl}`);
+  const reviewUrl = `${appUrl}?avis=${reviewId}`;
+
+  if (reply.kind === "skip") {
+    await admin.from("accounts").update({ last_alert_review_id: null }).eq("id", account.id);
+    return twiml(`D'accord, rien n'est publié. L'avis vous attend dans votre espace : ${reviewUrl}`);
   }
-  if (!account.last_alert_review_id) return twiml("Aucun avis en attente de validation.");
 
   const { data: subscription } = await admin.from("subscriptions").select("status").eq("user_id", account.id).maybeSingle();
   if (!hasAccess(subscription?.status as string | undefined, billingEnabled())) {
     return twiml("Votre abonnement Evolutio n'est pas actif.");
   }
 
+  if (reply.kind === "rewrite") {
+    try {
+      const draft = await draftReview(account.id, reviewId, reply.instruction);
+      return twiml(rewrittenText(draft));
+    } catch (err) {
+      console.error("[twilio] réécriture", err instanceof Error ? err.message : err);
+      return twiml(`Je n'ai pas pu réécrire la réponse. Modifiez-la ici : ${reviewUrl}`);
+    }
+  }
+
   try {
-    const result = await publishDraft(account.id, account.last_alert_review_id);
-    if (!result.ok) return twiml(`${result.reason} Ouvrez l'avis : ${siteUrl()}/app/rapide?avis=${account.last_alert_review_id}`);
+    const result = await publishDraft(account.id, reviewId);
+    if (!result.ok) return twiml(`${result.reason} Ouvrez l'avis : ${reviewUrl}`);
     await admin.from("accounts").update({ last_alert_review_id: null }).eq("id", account.id);
     return twiml("C'est publié ✓ Votre réponse est en ligne sur Google.");
   } catch (err) {
     console.error("[twilio]", err instanceof Error ? err.message : err);
-    return twiml(`Publication impossible pour le moment. Ouvrez l'avis : ${siteUrl()}/app/rapide`);
+    return twiml(`Publication impossible pour le moment. Ouvrez l'avis : ${reviewUrl}`);
   }
 }

@@ -136,6 +136,16 @@ export async function GET(request: NextRequest) {
     }
 
     await syncUser(user.id, { initial: true });
+    // Début de la garantie de résultat : la première connexion de la fiche (jamais remis à zéro ensuite).
+    await admin
+      .from("accounts")
+      .update({ guarantee_started_at: new Date().toISOString() })
+      .eq("id", user.id)
+      .is("guarantee_started_at", null)
+      .then(
+        () => undefined,
+        () => undefined,
+      );
   } catch (err) {
     return finish("erreur", err instanceof Error ? err.message : "Connexion Google impossible.");
   }

@@ -140,7 +140,7 @@ export default async function SettingsPage({
         <div className="grid gap-4 border-t border-stone-200 pt-5 sm:grid-cols-2">
           <div>
             <label className="label" htmlFor="alert_channel">
-              Alerte immédiate pour les avis de 1 à 3 étoiles
+              Valider vos réponses depuis le téléphone
             </label>
             <select className="input" id="alert_channel" name="alert_channel" defaultValue={account.alert_channel ?? "none"}>
               <option value="none">Pas d&apos;alerte sur le téléphone</option>
@@ -167,9 +167,26 @@ export default async function SettingsPage({
               placeholder="06 12 34 56 78"
             />
           </div>
+          <div className="sm:col-span-2">
+            <label className="label" htmlFor="phone_scope">
+              Avis envoyés sur le téléphone
+            </label>
+            <select className="input" id="phone_scope" name="phone_scope" defaultValue={account.phone_scope ?? "low"}>
+              <option value="low">Seulement les avis de 1 à 3 étoiles</option>
+              <option value="all">Tous les avis qui attendent ma validation</option>
+            </select>
+            <p className="hint">
+              Vous recevez l&apos;avis et la réponse proposée. Répondez OUI pour la publier, NON pour la laisser de côté, ou
+              écrivez une consigne (« plus court », « ajoute qu&apos;on ouvre le dimanche ») pour la faire réécrire.
+            </p>
+          </div>
           <label className="flex items-start gap-2 text-sm text-stone-700 sm:col-span-2">
             <input type="checkbox" name="report_email" defaultChecked={account.report_email ?? true} className="mt-1" />
             <span>Recevoir le rapport du mois par e-mail, le 1er de chaque mois</span>
+          </label>
+          <label className="flex items-start gap-2 text-sm text-stone-700 sm:col-span-2">
+            <input type="checkbox" name="report_phone" defaultChecked={account.report_phone ?? true} className="mt-1" />
+            <span>Recevoir aussi le bilan du mois par WhatsApp ou SMS (si un canal est choisi ci-dessus)</span>
           </label>
         </div>
         <SubmitButton>Enregistrer</SubmitButton>

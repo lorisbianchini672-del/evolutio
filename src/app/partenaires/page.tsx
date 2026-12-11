@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { AmbientField } from "@/components/landing/ambient";
 import { LogoMark } from "@/components/logo-mark";
 import { APP_NAME, CONTACT_EMAIL, PLANS, supportWhatsappUrl } from "@/lib/config";
 import "../landing.css";
@@ -15,6 +16,7 @@ export default function PartnersPage() {
     : supportWhatsappUrl("Bonjour, je souhaite devenir partenaire d'Evolutio.");
   return (
     <div className="lp lx">
+      <AmbientField />
       <header className="lp-nav">
         <div className="wrap row">
           <Link href="/" className="logo" aria-label={`${APP_NAME}, accueil`}>

@@ -99,6 +99,9 @@ export default async function CollectPage({
             <a href={`/r/${location.slug}/affiche`} target="_blank" rel="noreferrer" className="btn btn-secondary w-full">
               Affiche à imprimer
             </a>
+            <a href={`/r/${location.slug}/affiche?format=chevalet`} target="_blank" rel="noreferrer" className="btn btn-secondary w-full">
+              Chevalet de comptoir
+            </a>
           </div>
 
           <div className="space-y-4">

@@ -239,3 +239,10 @@ create policy "google_posts_select_own" on public.google_posts for select using 
 alter table public.accounts add column if not exists staff_names text not null default '';
 alter table public.accounts add column if not exists mystery_text text;
 alter table public.accounts add column if not exists mystery_at timestamptz;
+
+-- ---- v5 : tout valider sur WhatsApp, bilan du mois sur le téléphone, garantie de résultat ------
+alter table public.accounts add column if not exists phone_scope text not null default 'low';
+alter table public.accounts drop constraint if exists accounts_phone_scope_check;
+alter table public.accounts add constraint accounts_phone_scope_check check (phone_scope in ('low', 'all'));
+alter table public.accounts add column if not exists report_phone boolean not null default true;
+alter table public.accounts add column if not exists guarantee_started_at timestamptz;

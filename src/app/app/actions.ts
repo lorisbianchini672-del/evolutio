@@ -278,6 +278,8 @@ export async function saveSettingsAction(formData: FormData) {
       alert_channel: ["sms", "whatsapp"].includes(channel) ? channel : "none",
       alert_phone: text("alert_phone", 30),
       report_email: formData.get("report_email") === "on",
+      phone_scope: text("phone_scope", 4) === "all" ? "all" : "low",
+      report_phone: formData.get("report_phone") === "on",
     })
     .eq("id", user.id);
   revalidatePath("/app", "layout");

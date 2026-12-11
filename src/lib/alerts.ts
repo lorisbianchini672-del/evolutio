@@ -33,7 +33,7 @@ export function phoneAlertText(input: {
   const head = `Evolutio : avis ${stars} pour ${input.locationTitle}${input.reviewer ? ` (${input.reviewer})` : ""}.${quote}`;
   if (input.draft) {
     const draft = input.draft.replace(/\s+/g, " ").trim();
-    return `${head}\n\nRéponse proposée : « ${draft.slice(0, 320)}${draft.length > 320 ? "…" : ""} »\n\nRépondez OUI pour la publier, ou modifiez-la ici : ${input.url}`;
+    return `${head}\n\nRéponse proposée : « ${draft.slice(0, 320)}${draft.length > 320 ? "…" : ""} »\n\nRépondez OUI pour la publier, NON pour la laisser de côté, ou écrivez une consigne pour la réécrire (« plus court »…). Ou modifiez-la ici : ${input.url}`;
   }
   return `${head} Réponse prête : ${input.url}`;
 }

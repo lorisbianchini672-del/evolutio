@@ -18,7 +18,8 @@ type NewReview = {
 /**
  * Prévient le commerçant qu'un avis attend sa validation, sur tous les canaux qu'il a choisis :
  * notification du téléphone (toujours, si un appareil est abonné), e-mail, et SMS ou WhatsApp
- * pour les avis de 1 à 3 étoiles. Un canal en panne n'empêche pas les autres.
+ * pour les avis de 1 à 3 étoiles, ou pour tous les avis si le commerçant gère tout depuis WhatsApp.
+ * Un canal en panne n'empêche pas les autres.
  */
 export async function notifyNewReview(account: Account, locationTitle: string, review: NewReview): Promise<void> {
   const url = `${siteUrl()}/app/rapide?avis=${review.id}`;
@@ -39,7 +40,8 @@ export async function notifyNewReview(account: Account, locationTitle: string, r
     const mail = newReviewAlert({ locationTitle, rating: review.rating, reviewer: review.reviewer_name, comment: review.comment });
     tasks.push(sendEmail({ to: account.email, ...mail }));
   }
-  if (low && account.alert_channel !== "none") {
+  const phone = account.alert_channel !== "none" && (low || account.phone_scope === "all");
+  if (phone) {
     tasks.push(
       sendPhoneAlert(
         account,

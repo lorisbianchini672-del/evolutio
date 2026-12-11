@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import Link from "next/link";
+import { AmbientField } from "@/components/landing/ambient";
 import { LogoMark } from "@/components/logo-mark";
 import { auditPlace } from "@/lib/audit";
+import { rivalToBeat } from "@/lib/launch";
 import { APP_NAME, TRIAL_DAYS } from "@/lib/config";
 import { nearbySimilar, placeDetails, placesConfigured, searchPlaces } from "@/lib/places";
 import { createLimiter } from "@/lib/rate-limit";
@@ -52,9 +54,14 @@ export default async function AuditPage({ searchParams }: { searchParams: Promis
   }
 
   const weak = report?.audit.items.filter((i) => !i.ok) ?? [];
+  const gap = report ? rivalToBeat(report.details, report.rivals) : null;
+  const fr1 = (n: number | null) => (n === null ? "–" : n.toFixed(1).replace(".", ","));
+  const away = (m: number | null) =>
+    m === null ? "" : m < 1000 ? ` à ${Math.max(10, Math.round(m / 10) * 10)} m` : ` à ${(m / 1000).toFixed(1).replace(".", ",")} km`;
 
   return (
     <div className="lp lx">
+      <AmbientField />
       <header className="lp-nav">
         <div className="wrap row">
           <Link href="/" className="logo" aria-label={`${APP_NAME}, accueil`}>
@@ -141,6 +148,41 @@ export default async function AuditPage({ searchParams }: { searchParams: Promis
                       )}
                     </div>
                   </div>
+                  {gap ? (
+                    <div className="audit-rival">
+                      <p className="eyebrow">Le voisin à rattraper</p>
+                      <div className="audit-duel">
+                        <div>
+                          <span>Vous</span>
+                          <strong>{fr1(report.details.rating)} ★</strong>
+                          <em>{report.details.reviewCount} avis</em>
+                        </div>
+                        <div className="vs" aria-hidden="true">
+                          vs
+                        </div>
+                        <div className="them">
+                          <span>
+                            {gap.rival.name}
+                            {away(gap.distance)}
+                          </span>
+                          <strong>{fr1(gap.rival.rating)} ★</strong>
+                          <em>{gap.rival.reviewCount} avis</em>
+                        </div>
+                      </div>
+                      <p>
+                        {gap.fiveStars
+                          ? `Pour atteindre sa note, il vous faudrait environ ${gap.fiveStars} nouveaux avis 5 étoiles.`
+                          : `Même note, mais ${gap.moreReviews} avis de plus chez lui.`}
+                        {gap.fiveStars && gap.moreReviews > 0 ? ` Il a aussi ${gap.moreReviews} avis de plus que vous.` : ""} {APP_NAME} vous aide à
+                        les obtenir : QR code en caisse, demande d&apos;avis après chaque passage, réponse à chaque client.
+                      </p>
+                    </div>
+                  ) : report.rivals.length > 0 ? (
+                    <div className="audit-rival">
+                      <p className="eyebrow">Autour de vous</p>
+                      <p>Vous êtes devant tous les établissements du même type à proximité. L&apos;enjeu maintenant : y rester.</p>
+                    </div>
+                  ) : null}
                   <ul className="audit-items">
                     {report.audit.items.map((i) => (
                       <li key={i.id} className={i.ok ? "ok" : "ko"}>

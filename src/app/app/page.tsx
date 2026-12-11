@@ -7,6 +7,10 @@ import { aiConfigured } from "@/lib/ai";
 import { googleConfigured } from "@/lib/google";
 import { daysAgoIso, detectCrisis, reportDossier, suspicionSignals, upcomingHoliday } from "@/lib/growth";
 import { CopyButton } from "@/components/copy-button";
+import { GuaranteeCard } from "@/components/guarantee-card";
+import { siteUrl } from "@/lib/config";
+import { guaranteeProgress, guaranteeTerms, guaranteeVisible } from "@/lib/launch";
+import { ensureReferralCode } from "@/lib/referral";
 import { checkReply, type GuardWarning } from "@/lib/guard";
 import { onboardingSteps } from "@/lib/onboarding";
 import { pushConfigured, vapidPublicKey } from "@/lib/push";
@@ -218,6 +222,33 @@ export default async function InboxPage({
   const month = new Date().getMonth();
   const recapYear = month === 0 ? new Date().getFullYear() - 1 : new Date().getFullYear();
 
+  // Objectif de départ : il commence à la connexion de la fiche Google (ou, à défaut, au premier établissement réel).
+  const firstReal = (locations ?? []).find((l) => !l.is_demo);
+  const guaranteeStart = account.guarantee_started_at ?? firstReal?.created_at ?? null;
+  let guarantee: ReturnType<typeof guaranteeProgress> | null = null;
+  let referralUrl: string | null = null;
+  if (guaranteeStart) {
+    const terms = guaranteeTerms();
+    const { data: since } = await supabase
+      .from("reviews")
+      .select("review_created_at")
+      .eq("is_demo", false)
+      .gte("review_created_at", guaranteeStart)
+      .limit(1000);
+    guarantee = guaranteeProgress({
+      start: guaranteeStart,
+      reviewDates: (since ?? []).map((r) => r.review_created_at as string),
+      target: terms.reviews,
+      days: terms.days,
+    });
+    // Passé 30 jours après la fin, la jauge disparaît : elle a fait son travail.
+    if (!guaranteeVisible(guarantee)) guarantee = null;
+    if (guarantee?.done) {
+      const code = await ensureReferralCode(account.id, account.referral_code ?? null).catch(() => null);
+      referralUrl = code ? `${siteUrl()}/inscription?parrain=${code}` : null;
+    }
+  }
+
   const titles = new Map((locations ?? []).map((l) => [l.id, l.title]));
   const hasLocations = Boolean(locations?.length);
   const googleReady = googleConfigured();
@@ -264,6 +295,8 @@ export default async function InboxPage({
           </a>
         </section>
       )}
+
+      {guarantee && <GuaranteeCard progress={guarantee} referralUrl={referralUrl} />}
 
       {holiday && (
         <p className="notice-info">
