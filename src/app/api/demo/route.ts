@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { aiConfigured, generateReply } from "@/lib/ai";
+import { generateReplyDetailed } from "@/lib/ai";
 import { SECTORS, TONES, type Sector, type Tone } from "@/lib/config";
 import { createLimiter } from "@/lib/rate-limit";
 
@@ -25,11 +25,11 @@ export async function POST(request: NextRequest) {
   if (review.length < 3) return NextResponse.json({ error: "Collez le texte d'un avis." }, { status: 400 });
 
   try {
-    const reply = await generateReply(
+    const result = await generateReplyDetailed(
       { reviewer_name: name || null, rating, comment: review },
       { business_name: "", sector, tone, signature: "", private_contact: "", extra_instructions: "" },
     );
-    return NextResponse.json({ reply, ai: aiConfigured() });
+    return NextResponse.json({ reply: result.text, ai: result.source === "ai" });
   } catch (err) {
     console.error("[demo]", err instanceof Error ? err.message : err);
     return NextResponse.json({ error: "L'IA n'a pas répondu. Réessayez dans un instant." }, { status: 502 });

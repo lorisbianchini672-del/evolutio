@@ -27,7 +27,7 @@ const T = {
     go: "Voir la réponse",
     k: "Réponse proposée",
     ai: "Rédigée à l'instant par l'IA d'Evolutio.",
-    noAi: "Réponse type : l'IA n'est pas encore branchée sur ce serveur.",
+    noAi: "Rédigée par le moteur intégré d'Evolutio (l'IA Claude n'est pas encore branchée sur ce serveur).",
     retry: "Réessayez dans un instant.",
   },
   en: {
@@ -43,7 +43,7 @@ const T = {
     go: "See the reply",
     k: "Suggested reply",
     ai: "Written just now by Evolutio's AI.",
-    noAi: "Sample reply: the AI is not connected on this server yet.",
+    noAi: "Written by Evolutio's built-in engine (Claude AI is not connected on this server yet).",
     retry: "Please try again in a moment.",
   },
 };

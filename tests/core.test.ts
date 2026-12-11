@@ -4,7 +4,8 @@ import { test } from "node:test";
 import { decryptSecret, encryptSecret } from "../src/lib/crypto.ts";
 import { hasAccess, statusLabel } from "../src/lib/entitlement.ts";
 import { cleanComment, extractLocationNames, mapGoogleReview } from "../src/lib/google-map.ts";
-import { buildSystemPrompt, buildUserPrompt, fallbackReply, firstName, type ReplySettings } from "../src/lib/prompt.ts";
+import { buildSystemPrompt, buildUserPrompt, firstName, type ReplySettings } from "../src/lib/prompt.ts";
+import { fallbackReply } from "../src/lib/reply-engine.ts";
 
 const settings: ReplySettings = {
   business_name: "Boulangerie Martin",
@@ -113,7 +114,8 @@ test("consignes : seul le prénom de l'auteur est transmis", () => {
 
 test("réponse de secours : polie, sans promesse, et muette sur le patient en santé", () => {
   const good = fallbackReply({ reviewer_name: "Inès B.", rating: 5, comment: "Top" }, settings);
-  assert.match(good, /^Bonjour Inès, merci/);
+  assert.match(good, /Inès/);
+  assert.doesNotMatch(good, /Inès B/);
   assert.match(good, /L'équipe Martin$/);
   const bad = fallbackReply({ reviewer_name: null, rating: 1, comment: "Nul" }, settings);
   assert.match(bad, /contact@martin\.fr/);
