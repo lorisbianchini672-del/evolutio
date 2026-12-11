@@ -1237,3 +1237,75 @@ html:has(.lx) {
   -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.12) 16%, rgba(0, 0, 0, 0.4) 34%, rgba(0, 0, 0, 0.75) 52%, #000 68%);
   mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.12) 16%, rgba(0, 0, 0, 0.4) 34%, rgba(0, 0, 0, 0.75) 52%, #000 68%);
 }
+
+/* ============================================================
+   Lumières de fond interactives (composant AmbientField)
+   Des halos de couleur partout derrière la page, qui bougent avec le défilement
+   et le pointeur. Remplace l'ancienne lumière fixe.
+   ============================================================ */
+.lx::before {
+  display: none;
+}
+.lx-ambient {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+}
+.lx-orb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  will-change: transform;
+}
+.lx-glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 46vmax;
+  height: 46vmax;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgba(240, 190, 120, 0.11),
+    rgba(214, 150, 120, 0.06) 40%,
+    rgba(150, 130, 230, 0.025) 72%,
+    rgba(150, 130, 230, 0) 100%
+  );
+  opacity: 0;
+  transition: opacity 1.2s var(--lx-ease);
+  will-change: transform;
+}
+.lx-ambient.has-pointer .lx-glow {
+  opacity: 1;
+}
+/* Grain très fin : évite les paliers visibles dans les dégradés sombres */
+.lx-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+/* Plus aucun fond plein qui cacherait ces lumières */
+.lx #fonctionnement {
+  background: none;
+}
+.lx .lx-foot {
+  background: none;
+}
+.lx .ls-sticky {
+  background: rgba(11, 11, 13, 0.5);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+.lx .ls-sticky::after {
+  display: none;
+}
+@media (max-width: 720px) {
+  .lx .ls-sticky {
+    background: rgba(11, 11, 13, 0.74);
+  }
+}

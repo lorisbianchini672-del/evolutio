@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AmbientField } from "@/components/landing/ambient";
 import { HeroFeed } from "@/components/landing/hero-feed";
 import { HeroReel } from "@/components/landing/hero-reel";
 import { Lacquer } from "@/components/landing/lacquer";
@@ -175,6 +176,7 @@ export function LandingPage({ lang = "fr" }: { lang?: Lang }) {
   const last = c.headline.length - 1;
   return (
     <div className="lp lx" lang={lang}>
+      <AmbientField />
       <LandingMotion />
 
       <header className="lp-nav">
