@@ -7,7 +7,7 @@ import { LandingMotion } from "@/components/landing/motion";
 import { LiveDemo } from "@/components/landing/live-demo";
 import { Story } from "@/components/landing/story";
 import { LogoMark } from "@/components/logo-mark";
-import { APP_NAME, PLAN_IDS, PLANS, supportWhatsappUrl, TRIAL_DAYS, type PlanId } from "@/lib/config";
+import { APP_NAME, PLAN_IDS, PLANS, siteUrl, supportWhatsappUrl, TRIAL_DAYS, type PlanId } from "@/lib/config";
 import { TESTIMONIALS } from "@/lib/testimonials";
 
 export type Lang = "fr" | "en";
@@ -171,11 +171,48 @@ const COPY = {
   },
 };
 
+/** Données structurées de l'accueil : l'éditeur, le logiciel et son prix, la FAQ (pour les résultats enrichis de Google). */
+function homeJsonLd(lang: Lang, faq: { q: string; a: string }[]): string {
+  const base = siteUrl();
+  const data = [
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      name: APP_NAME,
+      url: base,
+      logo: `${base}/icons/icon-512.png`,
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      name: APP_NAME,
+      applicationCategory: "BusinessApplication",
+      operatingSystem: "Web, iOS, Android",
+      inLanguage: lang,
+      url: lang === "en" ? `${base}/en` : base,
+      offers: PLAN_IDS.map((id) => ({
+        "@type": "Offer",
+        name: PLANS[id].name,
+        price: String(PLANS[id].priceEur),
+        priceCurrency: "EUR",
+      })),
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      inLanguage: lang,
+      mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+    },
+  ];
+  return JSON.stringify(data).replace(/</g, "\\u003c");
+}
+
 export function LandingPage({ lang = "fr" }: { lang?: Lang }) {
   const c = COPY[lang];
   const last = c.headline.length - 1;
   return (
     <div className="lp lx" lang={lang}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: homeJsonLd(lang, c.faq) }} />
       <AmbientField />
       <LandingMotion />
 
@@ -427,6 +464,7 @@ export function LandingPage({ lang = "fr" }: { lang?: Lang }) {
               <a href="#tarifs">{c.nav.pricing}</a>
               <Link href="/audit">{c.foot.audit}</Link>
               <Link href="/guides">Guides</Link>
+              {lang === "fr" && <Link href="/pour">Par métier</Link>}
               <Link href="/partenaires">{c.foot.partners}</Link>
               <Link href="/connexion">{c.nav.login}</Link>
               {supportWhatsappUrl() && (

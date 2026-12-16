@@ -110,6 +110,116 @@ export const GUIDES: Guide[] = [
       },
     ],
   },
+  {
+    slug: "modele-reponse-avis-google",
+    title: "Modèles de réponse aux avis Google (positifs et négatifs)",
+    description:
+      "Des modèles de réponse à adapter pour les avis positifs, mitigés, négatifs et sans commentaire, avec la règle pour qu'ils ne sonnent jamais copiés-collés.",
+    updated: "16 décembre 2026",
+    sections: [
+      {
+        h: "La règle d'or : un modèle est un point de départ",
+        p: [
+          "Une réponse copiée-collée se repère tout de suite, surtout quand on lit dix réponses d'affilée sur une fiche. Gardez la structure des modèles ci-dessous, mais reprenez à chaque fois un détail de l'avis : le plat, le prénom du vendeur, le délai, la raison de la visite.",
+          "Google peut aussi retenir avant publication des réponses jugées répétitives ou génériques : varier ses réponses n'est pas un détail.",
+        ],
+      },
+      {
+        h: "Avis positif (4 ou 5 étoiles)",
+        p: [
+          "« Bonjour [prénom], merci pour ce message ! Ravis que [détail cité dans l'avis] vous ait plu. Au plaisir de vous revoir. »",
+          "Variante courte pour un avis sans détail : « Merci beaucoup [prénom], ça fait plaisir. À bientôt ! »",
+        ],
+      },
+      {
+        h: "Avis mitigé (du bon et du moins bon)",
+        p: [
+          "« Bonjour [prénom], merci pour ce retour nuancé. Content que [point positif] vous ait plu. Pour [point négatif], vous avez raison, et nous en avons parlé en équipe. J'espère vous revoir pour une visite sans fausse note. »",
+          "Commencez par le positif, mais ne noyez pas la critique : c'est elle que les autres lecteurs regardent.",
+        ],
+      },
+      {
+        h: "Avis négatif (1 à 3 étoiles)",
+        p: [
+          "« Bonjour [prénom], merci d'avoir pris le temps de nous écrire. [Le problème précis] n'est pas ce que nous voulons pour nos clients. Nous aimerions en parler avec vous : écrivez-nous à [contact]. »",
+          "Pas de justification longue, pas d'accusation, pas de geste commercial promis en public.",
+        ],
+      },
+      {
+        h: "Note sans commentaire",
+        p: [
+          "5 étoiles : « Merci beaucoup pour votre note, au plaisir de vous revoir. »",
+          "1 ou 2 étoiles : « Bonjour, nous aimerions comprendre ce qui ne vous a pas plu. N'hésitez pas à nous écrire à [contact]. »",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "supprimer-avis-google",
+    title: "Peut-on supprimer un avis Google ?",
+    description:
+      "Ce que vous pouvez faire (et ne pas faire) face à un avis Google qui vous semble injuste : signalement, réponse, et les cas où un avis peut être retiré.",
+    updated: "16 décembre 2026",
+    sections: [
+      {
+        h: "Non, vous ne pouvez pas supprimer un avis vous-même",
+        p: [
+          "Un avis appartient à la personne qui l'a écrit. Le propriétaire de la fiche ne peut pas l'effacer, même s'il le trouve injuste. Seuls son auteur, ou Google s'il enfreint ses règles, peuvent le retirer.",
+        ],
+      },
+      {
+        h: "Les avis que Google peut retirer",
+        p: [
+          "Google retire les avis qui ne respectent pas ses règles : faux avis ou avis d'une personne qui n'est jamais venue, contenu insultant ou discriminatoire, conflit d'intérêts (un concurrent, un ancien salarié), publicité, informations personnelles, contenu hors sujet.",
+          "Un avis simplement négatif, même sévère, n'entre pas dans ces cas s'il décrit une vraie expérience.",
+        ],
+      },
+      {
+        h: "Comment signaler un avis",
+        p: [
+          "Depuis votre fiche d'établissement Google, ouvrez l'avis, puis choisissez l'option pour le signaler et indiquez la raison. Restez factuel : expliquez pourquoi l'avis enfreint une règle précise.",
+          "Le traitement peut prendre plusieurs jours, et Google n'est pas obligé de vous donner raison. En attendant, répondez quand même, calmement : les autres lecteurs verront surtout votre réponse.",
+        ],
+      },
+      {
+        h: "Ce qu'il ne faut jamais faire",
+        p: [
+          "Ne proposez pas de cadeau ou de réduction pour faire retirer un avis, ne publiez pas de faux avis positifs pour le noyer, et ne menacez pas l'auteur en public. Chacune de ces pratiques peut vous coûter bien plus que l'avis lui-même.",
+          "Pour un contenu diffamatoire grave, il existe des recours juridiques : parlez-en à un avocat plutôt que de répondre à chaud.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "repondre-avis-positif-google",
+    title: "Faut-il répondre aux avis positifs sur Google ?",
+    description:
+      "Oui, et voici pourquoi : ce que votre réponse apporte au client, aux futurs clients et à votre fiche, avec des exemples qui ne sonnent pas copiés-collés.",
+    updated: "16 décembre 2026",
+    sections: [
+      {
+        h: "Pourquoi répondre à un client déjà content",
+        p: [
+          "Un client qui a pris le temps d'écrire un avis attend rarement une réponse, et c'est justement pour ça qu'elle marque. Elle transforme un client satisfait en habitué.",
+          "Pour ceux qui lisent votre fiche, une page où chaque avis a sa réponse montre un établissement présent et attentif. Et Google recommande lui-même aux établissements de répondre à leurs avis.",
+        ],
+      },
+      {
+        h: "Comment éviter la réponse type",
+        p: [
+          "Reprenez un détail de l'avis : le plat cité, le prénom du vendeur, la raison de la visite. Variez l'ouverture (« Merci Inès ! », « Bonjour Inès, ») et la fin.",
+          "Restez court : deux ou trois phrases suffisent pour un avis positif.",
+        ],
+      },
+      {
+        h: "Exemples",
+        p: [
+          "« Merci Camille ! Le pain encore tiède à 7 h, c'est notre fierté : ravis qu'il fasse partie de vos matins. »",
+          "« Bonjour Marc, merci pour votre confiance. Ne changer que ce qui doit l'être, c'est notre façon de travailler. Bonne route ! »",
+        ],
+      },
+    ],
+  },
 ];
 
 export function guideBySlug(slug: string): Guide | undefined {

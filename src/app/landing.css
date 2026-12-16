@@ -1350,3 +1350,95 @@ html:has(.lx) {
 .lx .sec-dark {
   background: transparent;
 }
+
+/* ---------- Pages métier et pied de page des pages de contenu ---------- */
+.legal .metier ul li,
+.legal ul li {
+  margin-bottom: 6px;
+}
+.legal .mt-note {
+  font-size: 14px;
+  color: var(--mute);
+}
+.legal .mt-examples {
+  display: grid;
+  gap: 16px;
+  margin-top: 12px;
+}
+.legal .mt-example {
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+.legal .mt-example blockquote {
+  margin: 0;
+  padding: 18px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 16px;
+  background: rgba(17, 16, 18, 0.7);
+}
+.legal .mt-example blockquote p {
+  margin: 8px 0 0;
+  color: #d4d0c8;
+}
+.legal .mt-example figcaption {
+  margin-left: clamp(0px, 4vw, 32px);
+  padding: 16px 20px;
+  border-radius: 16px;
+  background: #f3f0ea;
+  color: #15130f;
+}
+.legal .mt-example figcaption span {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #6f6a60;
+}
+.legal .mt-example figcaption p {
+  margin: 6px 0 0;
+  color: #15130f;
+}
+.legal .mt-stars {
+  color: #f0b23c;
+  letter-spacing: 2px;
+}
+.legal .mt-stars span {
+  opacity: 0.22;
+}
+.legal .mt-help h3 {
+  margin: 22px 0 6px;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.legal .mt-help p {
+  margin: 0;
+}
+.seo-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px 80px;
+  padding-top: 48px;
+  padding-bottom: 72px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.seo-foot nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+}
+.seo-foot nav p {
+  margin: 0 0 4px;
+  color: var(--mute);
+  font-size: 13px;
+}
+.seo-foot a {
+  color: #d4d0c8;
+}
+.seo-foot a:hover {
+  color: #f4f1ea;
+}
+.legal a.btn {
+  text-decoration: none;
+}
