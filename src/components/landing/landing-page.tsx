@@ -17,13 +17,24 @@ const COPY = {
     nav: { how: "Fonctionnement", features: "Fonctions", pricing: "Tarifs", faq: "Questions", login: "Connexion", trial: "Essai gratuit" },
     eyebrow: "Réponses et collecte d'avis Google",
     headline: ["Chaque", "avis", "mérite", "une", "réponse."],
-    lead: `${APP_NAME} rédige vos réponses aux avis, dans votre ton.`,
+    lead: `${APP_NAME} rédige vos réponses aux avis, dans votre ton. Vous les validez d'un mot sur WhatsApp.`,
     ctaTrial: `Essayer ${TRIAL_DAYS} jours gratuitement`,
     ctaHow: "Voir comment ça marche",
     fine: "Sans carte bancaire. Sans engagement.",
     audit: "Ou testez votre fiche gratuitement →",
     howKicker: "Fonctionnement",
     howTitle: "Trois secondes de votre temps par avis.",
+    diffKicker: "La différence",
+    diffTitle: "Pas un logiciel de plus. Quelqu'un qui s'occupe de vos avis.",
+    diffSub: "Ce qu'Evolutio fait que la plupart des outils d'avis ne font pas.",
+    diffs: [
+      { t: "Tout sur WhatsApp", d: "Pas d'application à installer, pas de mot de passe à retenir. Vous recevez l'avis et la réponse, vous répondez OUI. Ou vous écrivez « plus court » et elle est réécrite." },
+      { t: "Installé chez vous", d: "À Lyon et alentours, on vient dans votre commerce : fiche Google connectée, chevalet QR posé sur le comptoir, vos anciens avis traités avec vous. Quinze minutes." },
+      { t: "Un objectif, suivi", d: "Dix nouveaux avis en soixante jours. Une jauge vous montre où vous en êtes et quoi faire si vous prenez du retard." },
+      { t: "Le voisin à rattraper", d: "Votre note face au concurrent le mieux noté autour de vous, et le nombre d'avis qu'il vous faut pour passer devant." },
+      { t: "Jamais deux fois la même réponse", d: "Chaque réponse reprend ce que dit l'avis, même l'ironie ou le charabia. Google peut retenir les réponses répétitives : les vôtres ne le seront pas." },
+      { t: "Votre bilan sur WhatsApp", d: "Le premier du mois : vos nouveaux avis, votre note et votre taux de réponse, en quatre lignes." },
+    ],
     featKicker: "Fonctions",
     featTitle: "Tout ce qu'il faut autour de vos avis. Rien de plus.",
     featSub: "Un seul outil, pensé pour le téléphone, qui travaille pendant que vous tenez votre commerce.",
@@ -93,13 +104,24 @@ const COPY = {
     nav: { how: "How it works", features: "Features", pricing: "Pricing", faq: "FAQ", login: "Log in", trial: "Free trial" },
     eyebrow: "Google review replies and collection",
     headline: ["Every", "review", "deserves", "a", "reply."],
-    lead: `${APP_NAME} writes your review replies, in your own tone.`,
+    lead: `${APP_NAME} writes your review replies, in your own tone. You approve them with one word on WhatsApp.`,
     ctaTrial: `Try it free for ${TRIAL_DAYS} days`,
     ctaHow: "See how it works",
     fine: "No credit card. No commitment.",
     audit: "Or audit your profile for free →",
     howKicker: "How it works",
     howTitle: "Three seconds of your time per review.",
+    diffKicker: "The difference",
+    diffTitle: "Not one more app. Someone who takes care of your reviews.",
+    diffSub: "What Evolutio does that most review tools don't.",
+    diffs: [
+      { t: "Everything on WhatsApp", d: "No app to install, no password to remember. You get the review and the reply, you answer YES. Or you write \"shorter\" and it is rewritten." },
+      { t: "Set up at your place", d: "Around Lyon, we come to your shop: Google profile connected, QR stand on the counter, your old reviews handled with you. Fifteen minutes." },
+      { t: "A goal you can track", d: "Ten new reviews in sixty days. A gauge shows where you stand and what to do if you fall behind." },
+      { t: "The neighbour to beat", d: "Your rating next to the best-rated competitor around you, and how many reviews you need to pass them." },
+      { t: "Never the same reply twice", d: "Every reply picks up what the review says, irony and gibberish included. Google may hold back repetitive replies: yours won't be." },
+      { t: "Your report on WhatsApp", d: "On the first of the month: your new reviews, your rating and your reply rate, in four lines." },
+    ],
     featKicker: "Features",
     featTitle: "Everything around your reviews. Nothing more.",
     featSub: "One tool, built for your phone, that works while you run your business.",
@@ -295,6 +317,29 @@ export function LandingPage({ lang = "fr" }: { lang?: Lang }) {
               </h2>
             </header>
             <Story lang={lang} />
+          </div>
+        </section>
+
+        <section id="difference" className="lx-sec" aria-labelledby="t-difference">
+          <div className="wrap">
+            <header className="lx-head lx-head-split" data-rv>
+              <div>
+                <p className="lx-kicker">{c.diffKicker}</p>
+                <h2 id="t-difference" className="lx-h2">
+                  {c.diffTitle}
+                </h2>
+              </div>
+              <p className="lx-sub">{c.diffSub}</p>
+            </header>
+            <ul className="lx-diffs">
+              {c.diffs.map((f, i) => (
+                <li key={f.t} data-rv style={{ "--d": `${(i % 3) * 0.06}s` } as React.CSSProperties}>
+                  <span className="lx-diff-dot" aria-hidden="true" />
+                  <h3>{f.t}</h3>
+                  <p>{f.d}</p>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 

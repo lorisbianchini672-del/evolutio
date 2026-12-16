@@ -1442,3 +1442,66 @@ html:has(.lx) {
 .legal a.btn {
   text-decoration: none;
 }
+
+/* ---------- La différence : six cartes, trois colonnes ---------- */
+.lx .lx-diffs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lx .lx-diffs li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 28px 26px 30px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  background:
+    radial-gradient(120% 90% at 0% 0%, rgba(227, 169, 100, 0.07), rgba(227, 169, 100, 0) 60%),
+    rgba(17, 16, 18, 0.55);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  transition: border-color 0.4s var(--lx-ease), transform 0.5s var(--lx-ease);
+}
+.lx .lx-diffs li:hover {
+  border-color: rgba(227, 169, 100, 0.3);
+  transform: translateY(-3px);
+}
+.lx .lx-diff-dot {
+  width: 10px;
+  height: 10px;
+  margin-bottom: 8px;
+  border-radius: 50%;
+  background: #e3a964;
+  box-shadow: 0 0 18px rgba(227, 169, 100, 0.6);
+}
+.lx .lx-diffs h3 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: #f4f1ea;
+}
+.lx .lx-diffs p {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: #a8a398;
+}
+@media (max-width: 960px) {
+  .lx .lx-diffs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 620px) {
+  .lx .lx-diffs {
+    grid-template-columns: 1fr;
+  }
+  .lx .lx-diffs li {
+    padding: 22px 20px 24px;
+  }
+}
