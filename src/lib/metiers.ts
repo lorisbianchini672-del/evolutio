@@ -26,7 +26,7 @@ export const METIERS: Metier[] = [
     description:
       "Evolutio rédige la réponse à chaque avis Google de votre restaurant, dans votre ton, et vous aide à récolter plus d'avis après chaque service.",
     h1: "Les avis de votre restaurant, traités entre deux services.",
-    lead: "Un client hésite entre deux adresses : il lit les avis, puis vos réponses. Evolutio vous propose une réponse pour chaque avis, vous la validez en un mot sur WhatsApp.",
+    lead: "Un client hésite entre deux adresses : il lit les avis, puis vos réponses. Evolutio vous propose une réponse pour chaque avis, vous la validez d'un geste sur WhatsApp.",
     pains: [
       "Les avis tombent le soir et le week-end, pendant le coup de feu.",
       "Les reproches reviennent souvent sur les mêmes points : attente, addition, réservation.",
@@ -47,7 +47,7 @@ export const METIERS: Metier[] = [
     ],
     helps: [
       { h: "Une réponse par avis, dans votre ton", p: "Tutoiement ou vouvoiement, chaleureux ou sobre : la réponse ressemble à ce que vous auriez écrit, en reprenant ce que dit l'avis (le plat, le serveur, l'attente)." },
-      { h: "Validée en un mot", p: "Vous recevez l'avis et la réponse proposée sur WhatsApp. « OUI » publie, une consigne la fait réécrire." },
+      { h: "Validée en un mot", p: "Vous recevez l'avis et la réponse proposée sur WhatsApp. Un bouton la publie, une consigne la fait réécrire." },
       { h: "Plus d'avis après le service", p: "Un QR code sur la table ou l'addition, un chevalet de comptoir : le client laisse son avis en une minute, avec le même lien pour tous." },
     ],
     faq: [
@@ -231,7 +231,7 @@ export const METIERS: Metier[] = [
       },
     ],
     helps: [
-      { h: "Tout depuis le téléphone", p: "L'avis et la réponse arrivent sur WhatsApp, vous validez d'un mot, même depuis le chantier." },
+      { h: "Tout depuis le téléphone", p: "L'avis et la réponse arrivent sur WhatsApp, vous validez d'un geste, même depuis le chantier." },
       { h: "Un lien après l'intervention", p: "Un lien ou un QR code sur la facture : le client donne son avis tant que le travail est frais dans sa tête." },
       { h: "Des réponses sobres", p: "Professionnelles et courtes, sans promesse ni détail sur le chantier ou le prix." },
     ],
