@@ -21,7 +21,7 @@ export default function LegalLayout({ children }: { children: ReactNode }) {
             <Link href="/cgv">CGV</Link>
             <Link href="/confidentialite">Confidentialité</Link>
           </nav>
-          <Link href="/inscription" className="cta">
+          <Link href="/commencer" className="cta">
             Essai gratuit
           </Link>
         </div>

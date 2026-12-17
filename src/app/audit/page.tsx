@@ -68,8 +68,7 @@ export default async function AuditPage({ searchParams }: { searchParams: Promis
             <LogoMark />
           </Link>
           <span style={{ flex: 1 }} />
-          <Link href="/connexion">Connexion</Link>
-          <Link href="/inscription" className="cta">
+          <Link href="/commencer" className="cta">
             Essai gratuit
           </Link>
         </div>
@@ -218,7 +217,7 @@ export default async function AuditPage({ searchParams }: { searchParams: Promis
                         ? `${weak.length} point${weak.length > 1 ? "s" : ""} à corriger. ${APP_NAME} s'occupe des avis : réponses prêtes, demandes d'avis, suivi des concurrents.`
                         : `Belle fiche. ${APP_NAME} vous aide à rester devant : réponses prêtes et suivi des concurrents.`}
                     </p>
-                    <Link href="/inscription" className="btn btn-light btn-lg">
+                    <Link href="/commencer" className="btn btn-light btn-lg">
                       Essayer {TRIAL_DAYS} jours gratuitement
                     </Link>
                     <p className="fine">Sans carte bancaire. Sans engagement.</p>

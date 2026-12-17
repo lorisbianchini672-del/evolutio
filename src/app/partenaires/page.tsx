@@ -23,8 +23,7 @@ export default function PartnersPage() {
             <LogoMark />
           </Link>
           <span style={{ flex: 1 }} />
-          <Link href="/connexion">Connexion</Link>
-          <Link href="/inscription" className="cta">
+          <Link href="/commencer" className="cta">
             Essai gratuit
           </Link>
         </div>
@@ -78,7 +77,7 @@ export default function PartnersPage() {
                   Devenir partenaire
                 </a>
               ) : (
-                <Link className="btn btn-light btn-lg" href="/inscription">
+                <Link className="btn btn-light btn-lg" href="/commencer">
                   Créer un compte
                 </Link>
               )}

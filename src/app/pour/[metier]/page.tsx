@@ -59,7 +59,7 @@ export default async function MetierPage({ params }: { params: Promise<{ metier:
       <h1>{m.h1}</h1>
       <p className="guide-lead">{m.lead}</p>
       <p>
-        <Link href="/inscription" className="btn btn-light">
+        <Link href="/commencer" className="btn btn-light">
           Essayer {TRIAL_DAYS} jours gratuitement
         </Link>
       </p>
@@ -117,7 +117,7 @@ export default async function MetierPage({ params }: { params: Promise<{ metier:
           <strong>À partir de {PLANS.essentiel.priceEur} € HT par mois.</strong> {TRIAL_DAYS} jours d&apos;essai sans carte bancaire, sans
           engagement.
         </p>
-        <Link href="/inscription" className="btn btn-light">
+        <Link href="/commencer" className="btn btn-light">
           Commencer l&apos;essai
         </Link>
       </aside>

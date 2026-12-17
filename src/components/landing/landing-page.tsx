@@ -257,8 +257,7 @@ export function LandingPage({ lang = "fr" }: { lang?: Lang }) {
               EN
             </Link>
           </div>
-          <Link href="/connexion">{c.nav.login}</Link>
-          <Link href="/inscription" className="cta">
+          <Link href="/commencer" className="cta">
             {c.nav.trial}
           </Link>
         </div>
@@ -286,7 +285,7 @@ export function LandingPage({ lang = "fr" }: { lang?: Lang }) {
               {c.lead}
             </p>
             <div className="cta-row rise" style={{ animationDelay: "0.95s" }}>
-              <Link href="/inscription" className="btn btn-light btn-lg">
+              <Link href="/commencer" className="btn btn-light btn-lg">
                 {c.ctaTrial}
               </Link>
               <a href="#fonctionnement" className="btn btn-ghost-dark btn-lg">
@@ -448,7 +447,7 @@ export function LandingPage({ lang = "fr" }: { lang?: Lang }) {
                         <li key={feature}>{feature}</li>
                       ))}
                     </ul>
-                    <Link href="/inscription" className={hot ? "btn btn-light" : "btn btn-ghost-dark"}>
+                    <Link href="/commencer" className={hot ? "btn btn-light" : "btn btn-ghost-dark"}>
                       {c.planCta}
                     </Link>
                   </article>
@@ -487,7 +486,7 @@ export function LandingPage({ lang = "fr" }: { lang?: Lang }) {
               {c.finalTitle}
             </h2>
             <div className="cta-row">
-              <Link href="/inscription" className="btn btn-light btn-lg">
+              <Link href="/commencer" className="btn btn-light btn-lg">
                 {c.ctaTrial}
               </Link>
               <Link href="/audit" className="btn btn-ghost-dark btn-lg">
@@ -511,7 +510,6 @@ export function LandingPage({ lang = "fr" }: { lang?: Lang }) {
               <Link href="/guides">Guides</Link>
               {lang === "fr" && <Link href="/pour">Par métier</Link>}
               <Link href="/partenaires">{c.foot.partners}</Link>
-              <Link href="/connexion">{c.nav.login}</Link>
               {supportWhatsappUrl() && (
                 <a href={supportWhatsappUrl() as string} target="_blank" rel="noreferrer">
                   WhatsApp

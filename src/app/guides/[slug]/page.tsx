@@ -52,7 +52,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
           <strong>{APP_NAME} s&apos;en charge pour vous.</strong> Une réponse rédigée pour chaque avis, dans votre ton, et des
           demandes d&apos;avis conformes aux règles de Google.
         </p>
-        <Link href="/inscription" className="btn btn-light">
+        <Link href="/commencer" className="btn btn-light">
           Essayer {TRIAL_DAYS} jours gratuitement
         </Link>
       </aside>
