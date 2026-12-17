@@ -1690,3 +1690,50 @@ html:has(.lx) {
   .lx .lp-nav .cta { white-space: nowrap; }
 }
 @media (max-width: 370px) { .lx .lp-nav .row > a.nav-login:not(.cta):not(.logo) { font-size: 12px; } .lx .lp-nav .cta { padding: 6px 9px; font-size: 12px; } }
+
+/* ---- Essai gratuit (/essai-gratuit) ---- */
+.tr { opacity: 0; transition: opacity .3s; }
+.tr.is-ready { opacity: 1; }
+.tr-steps { list-style: none; padding: 0; margin: 0 0 40px; display: flex; gap: 8px; flex-wrap: wrap; }
+.tr-steps li { display: flex; align-items: center; gap: 8px; padding: 7px 14px 7px 8px; border-radius: 999px; border: 1px solid rgba(255,255,255,.1); font-size: 13px; color: #8d877c; }
+.tr-steps li span { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.06); font-size: 12px; font-weight: 600; }
+.tr-steps li.now { border-color: rgba(227,169,100,.55); color: #f4f1ea; }
+.tr-steps li.now span { background: #e3a964; color: #15130f; }
+.tr-steps li.done { color: #a8a398; }
+.tr-steps li.done span { background: rgba(143,216,178,.18); color: #8fd8b2; }
+.tr-form { max-width: 520px; }
+.legal .tr-link, .tr-link { background: none; border: 0; padding: 0; color: #a8a398; font: inherit; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.tr-link:hover { color: #f4f1ea; }
+.ev-actions { align-items: center; }
+.tr-timer { margin-top: 28px; padding: 22px 24px; border-radius: 22px; border: 1px solid rgba(227,169,100,.35); background: rgba(227,169,100,.07); display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+.tr-timer strong { font-size: 44px; font-weight: 600; letter-spacing: -.03em; color: #e3a964; font-variant-numeric: tabular-nums; line-height: 1; }
+.legal .tr-timer p { margin: 0; flex: 1; min-width: 220px; color: #e9e5dc; font-size: 15.5px; }
+.tr-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 14px; margin-top: 18px; }
+@media (max-width: 760px) { .tr-grid { grid-template-columns: 1fr; } }
+.tr-card { padding: 22px; border-radius: 22px; border: 1px solid var(--lx-line); background: rgba(17,16,18,.62); backdrop-filter: blur(12px); }
+.legal .tr-card h2 { margin: 0 0 12px; font-size: 17px; }
+.tr-list { margin: 0; padding-left: 18px; }
+.legal .tr-list li { margin-top: 8px; font-size: 15px; }
+.tr-wa { background: rgba(11,20,17,.7); }
+.legal .tr-wa-bubble { margin: 0; padding: 12px 14px; border-radius: 4px 14px 14px 14px; background: #1f2c27; color: #e9e5dc; font-size: 14px; line-height: 1.55; }
+.tr-wa-btns { display: grid; gap: 6px; margin-top: 8px; }
+.tr-wa-btns span { text-align: center; padding: 9px; border-radius: 10px; background: #1f2c27; color: #7fb3f0; font-size: 14px; font-weight: 500; }
+.tr-wa-btns span.go { color: #8fd8b2; }
+.tr-dots { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-top: 22px; }
+.tr-dots i { width: 14px; height: 14px; border-radius: 50%; background: rgba(255,255,255,.1); transition: background .4s; }
+.tr-dots i.sent { background: #8fd8b2; }
+.tr-dots span { margin-left: 8px; font-size: 13.5px; color: #a8a398; }
+.tr button[disabled] { opacity: .45; cursor: not-allowed; }
+.tr-plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 30px; }
+@media (max-width: 860px) { .tr-plans { grid-template-columns: 1fr; } }
+.tr-plan { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 24px 22px; border-radius: 22px; border: 1px solid var(--lx-line); background: rgba(17,16,18,.62); backdrop-filter: blur(12px); }
+.tr-plan.hot { border-color: rgba(227,169,100,.5); box-shadow: 0 0 60px -24px rgba(227,169,100,.4); }
+.tr-badge { position: absolute; top: -11px; left: 20px; padding: 3px 10px; border-radius: 999px; background: #e3a964; color: #15130f; font-size: 12px; font-weight: 600; }
+.legal .tr-plan h2 { margin: 0; font-size: 18px; }
+.legal .tr-price { margin: 0; color: #a8a398; font-size: 14px; }
+.tr-price strong { font-size: 34px; letter-spacing: -.03em; color: #f4f1ea; margin-right: 4px; }
+.tr-plan ul { margin: 6px 0 10px; padding-left: 18px; flex: 1; }
+.legal .tr-plan li { font-size: 14.5px; margin-top: 6px; }
+.tr-plan .btn { align-self: stretch; justify-content: center; text-decoration: none !important; }
+.tr-foot { margin-top: 22px !important; }
+.lp .tr section { padding: 0; }
