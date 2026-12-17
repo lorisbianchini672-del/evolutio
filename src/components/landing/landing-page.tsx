@@ -257,6 +257,9 @@ export function LandingPage({ lang = "fr" }: { lang?: Lang }) {
               EN
             </Link>
           </div>
+          <Link href="/mon-espace" className="nav-login">
+            {c.nav.login}
+          </Link>
           <Link href="/commencer" className="cta">
             {c.nav.trial}
           </Link>
@@ -509,6 +512,7 @@ export function LandingPage({ lang = "fr" }: { lang?: Lang }) {
               <Link href="/audit">{c.foot.audit}</Link>
               <Link href="/guides">Guides</Link>
               {lang === "fr" && <Link href="/pour">Par métier</Link>}
+              <Link href="/mon-espace">{lang === "en" ? "Client area" : "Mon espace client"}</Link>
               <Link href="/partenaires">{c.foot.partners}</Link>
               {supportWhatsappUrl() && (
                 <a href={supportWhatsappUrl() as string} target="_blank" rel="noreferrer">

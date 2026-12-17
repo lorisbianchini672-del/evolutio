@@ -1669,3 +1669,24 @@ html:has(.lx) {
 .lx .ld-note { font-size: 12.5px; color: #8d877c; }
 .lx .ld-out.is-on { border-color: rgba(227,169,100,.28); box-shadow: 0 30px 80px -30px rgba(0,0,0,.7), 0 0 60px -20px rgba(227,169,100,.25); }
 @media (prefers-reduced-motion: reduce) { .lx .ld-out.is-busy .ld-line { animation: none; } }
+
+/* ---- Connexion (/mon-espace) ---- */
+.lx .lp-nav .nav-login { margin-left: 14px; margin-right: 6px; font-size: 14px; color: #d4d0c8; text-decoration: none; }
+.lx .lp-nav .nav-login:hover { color: #f4f1ea; }
+.ml .ev-form { max-width: 520px; }
+.ml .ev-form a { color: var(--lx-amber); }
+.ml-saved { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: 24px; border: 1px solid var(--lx-line); border-radius: 22px; background: rgba(17,16,18,.6); backdrop-filter: blur(12px); }
+.legal .ml-saved-k { margin: 0; color: #f4f1ea; font-size: 16px; }
+.ml-link { background: none; border: 0; padding: 0; color: #a8a398; font: inherit; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.ml-link:hover { color: #f4f1ea; }
+.esp .esp-logout { margin-left: 16px; background: none; border: 1px solid rgba(255,255,255,.14); color: #cfc9bd; border-radius: 999px; padding: 6px 12px; font: inherit; font-size: 13px; cursor: pointer; }
+.esp .esp-logout:hover { color: #f4f1ea; border-color: rgba(255,255,255,.3); }
+@media (max-width: 640px) { .lx .lp-nav .nav-login { margin-left: 6px; margin-right: 2px; font-size: 13px; } }
+@media (max-width: 480px) { .lx .lp-nav .row > a.nav-login:not(.cta):not(.logo) { display: inline-flex; margin-left: 4px; margin-right: 0; font-size: 13px; } .lx .lp-nav .cta { padding: 6px 11px; font-size: 13px; } }
+@media (max-width: 480px) {
+  .lx .lp-nav .row { flex-wrap: nowrap; gap: 8px; }
+  .lx .lp-nav .lang-switch a { padding: 4px 7px; font-size: 11px; }
+  .lx .lp-nav .row > a.nav-login:not(.cta):not(.logo) { white-space: nowrap; margin-left: 2px; }
+  .lx .lp-nav .cta { white-space: nowrap; }
+}
+@media (max-width: 370px) { .lx .lp-nav .row > a.nav-login:not(.cta):not(.logo) { font-size: 12px; } .lx .lp-nav .cta { padding: 6px 9px; font-size: 12px; } }

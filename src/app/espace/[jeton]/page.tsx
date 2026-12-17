@@ -6,6 +6,7 @@ import { LogoMark } from "@/components/logo-mark";
 import { fetchClientReport, type ClientReport } from "@/lib/bot";
 import { supportWhatsappUrl } from "@/lib/config";
 import { demoReport } from "@/lib/demo-report";
+import { LogoutButton, RememberDevice } from "./remember-device";
 import "../../landing.css";
 
 export const dynamic = "force-dynamic";
@@ -84,6 +85,7 @@ export default async function EspacePage({ params }: { params: Promise<{ jeton: 
             <LogoMark />
           </Link>
           <span className="esp-tag">Mon espace</span>
+          {!demo && report !== "unavailable" ? <LogoutButton /> : null}
         </div>
       </header>
       <main className="wrap esp-main">
@@ -99,6 +101,7 @@ export default async function EspacePage({ params }: { params: Promise<{ jeton: 
           </section>
         ) : (
           <>
+            {!demo ? <RememberDevice token={jeton} /> : null}
             {demo ? <p className="esp-demo">Exemple de démonstration : établissement et avis fictifs.</p> : null}
             <section className="esp-head">
               <p className="ev-kicker">Suivi depuis le {fmtDate(report.establishment.since)}</p>

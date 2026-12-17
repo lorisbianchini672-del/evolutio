@@ -20,6 +20,9 @@ export function SiteShell({ children, label }: { children: ReactNode; label: str
             <Link href="/guides">Guides</Link>
             <Link href="/audit">Audit gratuit</Link>
           </nav>
+          <Link href="/mon-espace" className="nav-login">
+            Connexion
+          </Link>
           <Link href="/commencer" className="cta">
             Essai gratuit
           </Link>
@@ -40,6 +43,7 @@ export function SiteShell({ children, label }: { children: ReactNode; label: str
           <Link href="/guides">Guides</Link>
           <Link href="/audit">Audit gratuit de votre fiche</Link>
           <Link href="/">Accueil</Link>
+          <Link href="/mon-espace">Mon espace client</Link>
         </nav>
       </footer>
     </div>
