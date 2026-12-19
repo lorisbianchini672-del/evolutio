@@ -68,17 +68,17 @@ function isLand(x: number, y: number, z: number) {
   return (MASK[idx >> 3] >> (idx & 7)) & 1;
 }
 
-function build(kind: SceneKind) {
+function build(kind: SceneKind, small: boolean) {
   const pos: number[] = [];
   const b: number[] = [];
   const seed: number[] = [];
   if (kind === "mountain") {
-    const N = 330;
+    const N = small ? 320 : 470;
     const S = 3.4;
     for (let i = 0; i < N; i++) {
       for (let j = 0; j < N; j++) {
-        const x = (i / (N - 1) - 0.5) * S + (Math.random() - 0.5) * 0.012;
-        const z = (j / (N - 1) - 0.5) * S + (Math.random() - 0.5) * 0.012;
+        const x = (i / (N - 1) - 0.5) * S + (Math.random() - 0.5) * 0.008;
+        const z = (j / (N - 1) - 0.5) * S + (Math.random() - 0.5) * 0.008;
         const y = mountainHeight(x, z);
         const e = 0.01;
         const g = Math.hypot(mountainHeight(x + e, z) - y, mountainHeight(x, z + e) - y) / e;
@@ -115,7 +115,7 @@ function build(kind: SceneKind) {
 
 /**
  * Scène WebGL de points lumineux (three.js) : montagne du héros, globe ou dôme du bas de page.
- * Réagit à la souris et au défilement. Rendu seulement quand la scène est visible.
+ * Tourne seule, sans interaction. Rendu seulement quand la scène est visible.
  */
 export function PointsScene({ kind, className }: { kind: SceneKind; className?: string }) {
   const host = useRef<HTMLDivElement>(null);
@@ -130,13 +130,17 @@ export function PointsScene({ kind, className }: { kind: SceneKind; className?: 
       return;
     }
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const pix = Math.min(Math.max(window.devicePixelRatio || 1, 1.5), 2);
+    // Rendu très net : au moins 2 pixels par pixel d'écran (jusqu'à 3 sur les écrans Retina), plafonné vers la 4K.
+    const dpr = window.devicePixelRatio || 1;
+    const area = Math.max(1, el.clientWidth * el.clientHeight);
+    const pix = Math.max(1, Math.min(Math.max(dpr, 2), 3, Math.sqrt(8_300_000 / area)));
     renderer.setPixelRatio(pix);
     el.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(kind === "dome" ? 38 : 42, 1, 0.05, 50);
-    const geo = build(kind);
+    const small = window.innerWidth < 760;
+    const geo = build(kind, small);
     const colors = {
       mountain: [new THREE.Color("#2050ff"), new THREE.Color("#a9d0ff")],
       globe: [new THREE.Color("#3a5bd0"), new THREE.Color("#dbe9ff")],
@@ -150,7 +154,7 @@ export function PointsScene({ kind, className }: { kind: SceneKind; className?: 
       blending: THREE.AdditiveBlending,
       uniforms: {
         uTime: { value: 0 },
-        uSize: { value: kind === "mountain" ? 6 : kind === "globe" ? 4.5 : 9 },
+        uSize: { value: kind === "mountain" ? (small ? 5 : 4.2) : kind === "globe" ? 4.5 : 9 },
         uPix: { value: pix },
         uWave: { value: kind === "mountain" ? 0.6 : 0 },
         uLow: { value: colors[0] },
@@ -171,14 +175,6 @@ export function PointsScene({ kind, className }: { kind: SceneKind; className?: 
       camera.position.set(0, 0, 3.4);
     }
 
-    const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
-    const onMove = (e: PointerEvent) => {
-      const r = el.getBoundingClientRect();
-      mouse.tx = ((e.clientX - r.left) / r.width - 0.5) * 2;
-      mouse.ty = ((e.clientY - r.top) / r.height - 0.5) * 2;
-    };
-    window.addEventListener("pointermove", onMove, { passive: true });
-
     const resize = () => {
       const w = el.clientWidth;
       const h = el.clientHeight;
@@ -193,45 +189,29 @@ export function PointsScene({ kind, className }: { kind: SceneKind; className?: 
     const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting));
     io.observe(el);
 
-    let raf = 0;
-    const t0 = performance.now();
+    // Pas d'interaction : la scène tourne seule, en continu, à vitesse constante.
+    if (kind === "mountain") {
+      group.position.x = 0.95;
+      camera.position.set(0.9, 1.05, 3.3);
+      camera.lookAt(0.15, 0.95, 0);
+    }
+    const clock = new THREE.Clock();
     const frame = () => {
-      raf = requestAnimationFrame(frame);
       if (!visible) return;
-      const t = (performance.now() - t0) / 1000;
-      mouse.x += (mouse.tx - mouse.x) * 0.05;
-      mouse.y += (mouse.ty - mouse.y) * 0.05;
+      const t = clock.getElapsedTime();
       mat.uniforms.uTime.value = t;
-      const r = el.getBoundingClientRect();
-      const prog = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height)));
-      if (kind === "mountain") {
-        group.rotation.y = t * 0.035 + mouse.x * 0.12 + prog * 0.5;
-        const dist = 3.3 - prog * 0.9;
-        camera.position.set(0.9 + mouse.x * 0.15, 1.05 + prog * 0.8 - mouse.y * 0.12, dist);
-        camera.lookAt(0.15, 0.95 + prog * 0.3, 0);
-        group.position.x = 0.95;
-      } else if (kind === "globe") {
-        group.rotation.y = -1.75 + t * 0.06 + mouse.x * 0.2;
-        group.rotation.x = 0.35 + mouse.y * 0.1;
-      } else {
-        group.rotation.y = -1.75 + t * 0.025 + mouse.x * 0.08;
-        camera.position.y = 2.1 - mouse.y * 0.1;
-      }
+      if (kind === "mountain") group.rotation.y = t * 0.11;
+      else if (kind === "globe") {
+        group.rotation.y = -1.75 + t * 0.08;
+        group.rotation.x = 0.35;
+      } else group.rotation.y = -1.75 + t * 0.03;
       renderer.render(scene, camera);
     };
-    if (reduce) {
-      mat.uniforms.uTime.value = 0;
-      if (kind === "mountain") {
-        group.position.x = 0.95;
-        camera.position.set(0.9, 1.05, 3.3);
-        camera.lookAt(0.15, 0.95, 0);
-      }
-      renderer.render(scene, camera);
-    } else frame();
+    if (reduce) renderer.render(scene, camera);
+    else renderer.setAnimationLoop(frame);
 
     return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener("pointermove", onMove);
+      renderer.setAnimationLoop(null);
       ro.disconnect();
       io.disconnect();
       geo.dispose();

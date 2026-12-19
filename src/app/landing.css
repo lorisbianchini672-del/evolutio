@@ -1762,7 +1762,7 @@ html:has(.lx) {
 .ot-kpis span { display: block; font-size: 11px; color: rgba(244,241,234,.55); }
 .ot-kpis b { font-size: 22px; font-weight: 600; color: #f2f4fb; }
 .ot-bars { display: flex; align-items: flex-end; gap: 10px; height: 110px; margin: 18px 0 14px; }
-.ot-bars i { flex: 1; border-radius: 6px 6px 2px 2px; background: linear-gradient(#9cc2ff, #8a6a44); opacity: .9; }
+.ot-bars i { flex: 1; border-radius: 6px 6px 2px 2px; background: linear-gradient(#9cc2ff, #2b5cff); opacity: .9; }
 .ot-dash-l { font-size: 12.5px; color: rgba(244,241,234,.7); margin: 6px 0 0; }
 .ot-phone { right: 0; top: 0; width: 46%; min-width: 240px; padding: 26px 10px 14px; border-radius: 34px; background: #0b141a; transform: translateZ(70px); animation: ot-float 6s ease-in-out -2s infinite; }
 .ot-phone .tt-phone { border: 0; padding: 0; background: none; }

@@ -431,3 +431,27 @@ html body .sx-inner.sx .legal .guide-list strong { color: #fff; font-weight: 500
 html body .sx-inner.sx .legal .guide-list a:hover strong { color: var(--blue2); }
 html body .sx-inner.sx .legal .guide-list span { color: var(--mu); }
 html body .sx-inner.sx .legal .guide-list li { border-color: var(--line); }
+
+/* L'outil sur téléphone : texte aéré, boutons pleine largeur, maquettes empilées à plat (sans 3D ni chevauchement). */
+@media (max-width: 900px) {
+  html body .sx-inner.sx .ot-hero { min-height: 0; padding: 96px 0 56px; }
+  html body .sx-inner.sx .ot-hero-in { gap: 36px; }
+  html body .sx-inner.sx .ot-copy .h-xl { font-size: clamp(36px, 10vw, 52px); margin: 10px 0 16px; }
+  html body .sx-inner.sx .ot-copy .lead { font-size: 16px; line-height: 1.6; margin: 0 0 26px; color: rgba(255,255,255,.82); }
+  html body .sx-inner.sx .ot-copy .cta-row { display: flex; flex-direction: column; align-items: stretch; gap: 10px; }
+  html body .sx-inner.sx .ot-copy .cta-row .btn { width: 100%; }
+  html body .sx-inner.sx .ot-scene { height: auto; perspective: none; }
+  html body .sx-inner.sx .ot-rig { position: static; transform: none !important; display: grid; gap: 14px; }
+  html body .sx-inner.sx :is(.ot-dash, .ot-phone) { position: relative; inset: auto; width: 100%; min-width: 0; transform: none; animation: none; box-shadow: 0 20px 40px rgba(0,0,0,.4); }
+  html body .sx-inner.sx .ot-phone { order: -1; border-radius: 26px; }
+  html body .sx-inner.sx .ot-dash { border-radius: 14px; padding: 18px; }
+  html body .sx-inner.sx .ot-qr { display: none; }
+  html body .sx-inner.sx .ot-steps { padding: 64px 0 24px; }
+  html body .sx-inner.sx .ot-grid { grid-template-columns: 1fr; gap: 12px; }
+  html body .sx-inner.sx .ot-end { padding: 56px 0 40px; }
+  html body .sx-inner.sx .ot-end .cta-row { flex-direction: column; align-items: stretch; gap: 10px; }
+}
+html body .sx-inner.sx .ot-main .wrap { width: min(1240px, 100% - 40px); margin-inline: auto; padding-inline: 0; }
+html body .sx-inner.sx .ot-card { padding: 22px; }
+html body .sx-inner.sx .ot-card h3 { margin: 14px 0 6px; }
+html body .sx-inner.sx .ot-card p { margin: 0; }

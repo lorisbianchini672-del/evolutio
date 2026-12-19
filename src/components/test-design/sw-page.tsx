@@ -480,13 +480,22 @@ function Faq() {
 /* =================== Page =================== */
 
 export function SwPage() {
-  const [prog, setProg] = useState(0);
+  // Barre de progression mise à jour directement (sans faire recalculer toute la page à chaque défilement).
+  const bar = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    const on = () => {
+    let ticking = false;
+    const draw = () => {
+      ticking = false;
       const max = document.documentElement.scrollHeight - innerHeight;
-      setProg(max > 0 ? window.scrollY / max : 0);
+      if (bar.current) bar.current.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
     };
-    on();
+    const on = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(draw);
+      }
+    };
+    draw();
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
   }, []);
@@ -494,7 +503,7 @@ export function SwPage() {
 
   return (
     <div className="sx">
-      <div className="sx-progress" style={{ transform: `scaleX(${prog})` }} aria-hidden="true" />
+      <div ref={bar} className="sx-progress" style={{ transform: "scaleX(0)" }} aria-hidden="true" />
 
       <SxNav home />
 
