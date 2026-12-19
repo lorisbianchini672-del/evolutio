@@ -44,6 +44,9 @@ export function SiteShell({ children, label }: { children: ReactNode; label: str
           <Link href="/audit">Audit gratuit de votre fiche</Link>
           <Link href="/">Accueil</Link>
           <Link href="/mon-espace">Mon espace client</Link>
+          <Link href="/mentions-legales">Mentions légales</Link>
+          <Link href="/cgv">CGV</Link>
+          <Link href="/confidentialite">Confidentialité</Link>
         </nav>
       </footer>
     </div>

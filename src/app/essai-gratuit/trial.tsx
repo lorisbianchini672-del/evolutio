@@ -121,7 +121,7 @@ export function Trial() {
               <p className="ev-hint">C&apos;est là que vous recevrez vos avis et leurs réponses.</p>
             </div>
             <label className="ev-consent">
-              <input type="checkbox" name="consent" defaultChecked /> J&apos;accepte qu&apos;Evolutio m&apos;écrive sur WhatsApp au sujet de mes avis Google.
+              <input type="checkbox" name="consent" defaultChecked /> J&apos;accepte qu&apos;Evolutio m&apos;écrive sur WhatsApp au sujet de mes avis Google, et j&apos;ai lu les <a href="/cgv" target="_blank">conditions générales</a>.
             </label>
             {error ? (
               <p className="ev-error" role="alert">

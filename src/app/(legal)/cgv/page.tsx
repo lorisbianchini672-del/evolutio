@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { APP_NAME, PLAN_IDS, PLANS, TRIAL_DAYS } from "@/lib/config";
+import { APP_NAME, PLAN_IDS, PLANS } from "@/lib/config";
 import { legalInfo } from "@/lib/legal";
 
 export const metadata: Metadata = { title: "Conditions générales de vente" };
@@ -15,20 +15,23 @@ export default function TermsPage() {
       <p>
         Les présentes conditions encadrent l&apos;abonnement au service en ligne {APP_NAME}, édité par {l.name} (« l&apos;éditeur
         »). Le service s&apos;adresse exclusivement aux professionnels : commerçants, artisans, professions libérales et
-        entreprises (« le client »). Créer un compte vaut acceptation de ces conditions.
+        entreprises (« le client »). S&apos;inscrire au service, par le formulaire, l&apos;essai gratuit ou une souscription, vaut acceptation de ces conditions.
       </p>
 
       <h2>2. Le service</h2>
       <p>
-        {APP_NAME} aide le client à gérer les avis Google de ses établissements : lecture des avis, propositions de réponses
-        rédigées automatiquement, publication des réponses avec l&apos;accord du client, demandes d&apos;avis à ses propres
-        clients, analyses et outils de visibilité. Le contenu de chaque fonction dépend de la formule choisie.
+        {APP_NAME} aide le client à gérer les avis Google de ses établissements. Le client ajoute {APP_NAME} comme
+        gestionnaire de sa fiche Google, sans communiquer de mot de passe, et peut retirer cet accès à tout moment. À chaque
+        avis, une réponse est rédigée automatiquement et envoyée au client sur WhatsApp, qui choisit de l&apos;autoriser, de la
+        faire modifier ou de la refuser. Le service comprend aussi le traitement progressif des anciens avis sans réponse, des
+        outils de collecte d&apos;avis (QR code) et une page de suivi privée. Le contenu de chaque fonction dépend de la
+        formule choisie.
       </p>
 
       <h2>3. Essai gratuit</h2>
       <p>
-        Chaque nouveau compte bénéficie d&apos;un essai de {TRIAL_DAYS} jours, sans carte bancaire. À la fin de l&apos;essai,
-        l&apos;accès s&apos;arrête sauf si le client choisit une formule payante. Aucun prélèvement n&apos;a lieu sans cette
+        Chaque nouvel établissement bénéficie du traitement gratuit de 10 avis restés sans réponse, sans carte bancaire et
+        sans engagement. Pour la suite, le client choisit une formule payante. Aucun paiement n&apos;a lieu sans cette
         démarche.
       </p>
 
@@ -42,7 +45,7 @@ export default function TermsPage() {
       </ul>
       <p>
         Les prix s&apos;entendent hors taxes ; la TVA applicable s&apos;ajoute le cas échéant ({l.vat}). L&apos;abonnement est
-        payable chaque mois, d&apos;avance, par carte bancaire via le prestataire de paiement Stripe. L&apos;éditeur ne voit ni
+        payable chaque mois, d&apos;avance, par carte bancaire via le prestataire de paiement Stripe, ou par virement. L&apos;éditeur ne voit ni
         ne conserve les numéros de carte. Une facture est disponible pour chaque paiement. L&apos;éditeur peut faire évoluer
         ses prix ; le client en est informé au moins 30 jours avant leur application, et peut résilier avant cette date.
       </p>
@@ -50,14 +53,14 @@ export default function TermsPage() {
       <h2>5. Durée et résiliation</h2>
       <p>
         L&apos;abonnement est mensuel, sans engagement de durée, et se renouvelle chaque mois. Le client peut le résilier à
-        tout moment depuis son espace (page Abonnement) ; la résiliation prend effet à la fin de la période déjà payée, sans
-        remboursement au prorata. Le client peut aussi supprimer son compte depuis ses réglages : l&apos;abonnement est alors
-        arrêté immédiatement.
+        tout moment, par simple message WhatsApp ou par e-mail ; la résiliation prend effet à la fin de la période déjà payée,
+        sans remboursement au prorata. Le client peut aussi retirer à tout moment l&apos;accès de {APP_NAME} à sa fiche Google
+        depuis son compte Google.
       </p>
 
       <h2>6. Engagements du client</h2>
       <ul>
-        <li>Fournir des informations exactes et garder ses identifiants confidentiels.</li>
+        <li>Fournir des informations exactes et ne pas partager le lien privé de sa page de suivi.</li>
         <li>
           Respecter les règles de Google relatives aux avis : pas de faux avis, pas de récompense contre un avis, pas de tri
           des clients selon leur satisfaction.
@@ -95,7 +98,7 @@ export default function TermsPage() {
 
       <h2>9. Données</h2>
       <p>
-        Le client reste propriétaire de ses données. Il peut les exporter et supprimer son compte à tout moment. Pour les
+        Le client reste propriétaire de ses données. Il peut demander leur export ou leur suppression à tout moment. Pour les
         données des clients du commerçant (adresses e-mail, numéros), l&apos;éditeur agit comme sous-traitant au sens du RGPD.
         Le détail figure dans la <a href="/confidentialite">politique de confidentialité</a>.
       </p>

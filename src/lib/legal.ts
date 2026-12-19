@@ -22,10 +22,10 @@ export function legalInfo() {
     email: (process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "").trim() || env("LEGAL_EMAIL"),
     phone: env("LEGAL_PHONE"),
     /** Hébergeur du site : nom, adresse, téléphone. */
-    host: env("LEGAL_HOST"),
+    host: (process.env.LEGAL_HOST ?? "").trim() || "Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis (vercel.com)",
     /** Ville du tribunal compétent (souvent celle du siège). */
     court: env("LEGAL_COURT"),
-    updated: (process.env.LEGAL_UPDATED ?? "").trim() || "30 novembre 2026",
+    updated: (process.env.LEGAL_UPDATED ?? "").trim() || "19 décembre 2026",
   };
 }
 

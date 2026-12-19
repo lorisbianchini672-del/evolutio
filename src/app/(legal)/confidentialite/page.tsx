@@ -5,12 +5,12 @@ import { legalInfo } from "@/lib/legal";
 export const metadata: Metadata = { title: "Politique de confidentialité" };
 
 const PROVIDERS = [
-  { name: "Supabase", role: "base de données et comptes utilisateurs" },
-  { name: "Stripe", role: "paiement des abonnements" },
+  { name: "Vercel", role: "hébergement du site" },
+  { name: "Hébergeur du service de traitement des avis [à compléter]", role: "stockage des avis, des réponses et des réglages" },
   { name: "Anthropic", role: "rédaction des réponses par intelligence artificielle" },
-  { name: "Resend", role: "envoi des e-mails (alertes, rapports, demandes d'avis)" },
-  { name: "Twilio", role: "envoi des SMS et messages WhatsApp, si l'option est activée" },
+  { name: "Meta (WhatsApp Business)", role: "envoi des avis et des réponses à valider sur WhatsApp" },
   { name: "Google", role: "lecture des avis et publication des réponses sur la fiche d'établissement" },
+  { name: "Stripe", role: "paiement des abonnements" },
 ];
 
 export default function PrivacyPage() {
@@ -28,8 +28,9 @@ export default function PrivacyPage() {
       <h2>Données traitées et pourquoi</h2>
       <ul>
         <li>
-          <strong>Votre compte</strong> (adresse e-mail, nom de l&apos;établissement, réglages) : pour fournir le service.
-          Base légale : exécution du contrat.
+          <strong>Votre inscription</strong> (nom de l&apos;établissement, vos nom et prénom, numéro WhatsApp, e-mail facultatif,
+          façon de répondre à vos clients) : pour fournir le service et vous envoyer les réponses à valider. Base légale :
+          exécution du contrat.
         </li>
         <li>
           <strong>Votre fiche Google</strong> (avis reçus, prénom et nom affichés par leurs auteurs, réponses) : pour proposer
@@ -40,24 +41,20 @@ export default function PrivacyPage() {
           <strong>Facturation</strong> (identifiant client Stripe, formule, statut) : pour gérer l&apos;abonnement et respecter
           nos obligations comptables. Les numéros de carte sont traités par Stripe et ne nous sont jamais transmis.
         </li>
-        <li>
-          <strong>Numéro de téléphone</strong>, si vous activez les alertes par SMS ou WhatsApp : pour vous prévenir des
-          nouveaux avis.
-        </li>
       </ul>
 
       <h2>Les données de vos clients</h2>
       <p>
-        Quand vous envoyez une demande d&apos;avis, vous nous confiez l&apos;adresse e-mail ou le numéro de votre client. Pour
-        ces données, vous êtes responsable du traitement et {APP_NAME} agit comme sous-traitant : nous les utilisons uniquement
-        pour envoyer votre demande, et jamais à d&apos;autres fins.
+        Pour les avis laissés par vos clients sur votre fiche, et pour toute donnée de vos clients que vous nous confiez, vous
+        êtes responsable du traitement et {APP_NAME} agit comme sous-traitant : nous les utilisons uniquement pour vous rendre
+        le service, et jamais à d&apos;autres fins. Le QR code de comptoir renvoie directement vers Google : nous ne collectons
+        pas les coordonnées des clients qui le scannent.
       </p>
 
       <h2>Durée de conservation</h2>
       <p>
-        Les données du compte sont conservées tant que le compte existe. Quand vous supprimez votre compte depuis vos
-        réglages, elles sont effacées sans délai, à l&apos;exception des pièces de facturation, que la loi impose de conserver
-        dix ans.
+        Les données sont conservées pendant toute la durée de l&apos;abonnement, puis effacées dans les 30 jours qui suivent la
+        résiliation, à l&apos;exception des pièces de facturation, que la loi impose de conserver dix ans.
       </p>
 
       <h2>Prestataires</h2>
@@ -77,22 +74,22 @@ export default function PrivacyPage() {
 
       <h2>Cookies</h2>
       <p>
-        Le site n&apos;utilise que les cookies nécessaires à son fonctionnement, notamment pour garder votre session ouverte.
-        Aucun cookie publicitaire ni de mesure d&apos;audience n&apos;est déposé.
+        Le site n&apos;utilise que ce qui est nécessaire à son fonctionnement, notamment un stockage dans votre navigateur pour
+        vous garder connecté à votre espace. Aucun cookie publicitaire ni de mesure d&apos;audience n&apos;est déposé.
       </p>
 
       <h2>Vos droits</h2>
       <p>
         Vous pouvez accéder à vos données, les corriger, les exporter, vous opposer à un traitement ou demander leur
-        effacement. L&apos;export de vos avis et la suppression du compte sont disponibles directement dans vos réglages. Pour
-        toute autre demande : {l.email}. Si vous estimez que vos droits ne sont pas respectés, vous pouvez saisir la CNIL
+        effacement, par e-mail à {l.email} ou par message WhatsApp. Nous répondons sous un mois. Si vous estimez que vos droits ne sont pas respectés, vous pouvez saisir la CNIL
         (cnil.fr).
       </p>
 
       <h2>Sécurité</h2>
       <p>
         Les échanges sont chiffrés (HTTPS). L&apos;accès à votre fiche Google est conservé chiffré et peut être retiré à tout
-        moment depuis vos réglages ou depuis votre compte Google.
+        moment depuis votre compte Google. Votre page de suivi n&apos;est accessible que par votre lien personnel, que nous ne
+        transmettons qu&apos;à vous.
       </p>
     </article>
   );

@@ -93,7 +93,7 @@ export function SignupForm() {
 
       <div className={`ev-field${f.consent ? " has-error" : ""}`}>
         <label className="ev-consent">
-          <input type="checkbox" name="consent" /> J&apos;accepte qu&apos;Evolutio me contacte sur WhatsApp au sujet de mes avis Google. Rien n&apos;est publié sans mon accord.
+          <input type="checkbox" name="consent" /> J&apos;accepte qu&apos;Evolutio me contacte sur WhatsApp au sujet de mes avis Google. Rien n&apos;est publié sans mon accord. J&apos;ai lu les <a href="/cgv" target="_blank">conditions générales</a> et la <a href="/confidentialite" target="_blank">politique de confidentialité</a>.
         </label>
         {f.consent ? <p className="ev-error">{f.consent}</p> : null}
       </div>
