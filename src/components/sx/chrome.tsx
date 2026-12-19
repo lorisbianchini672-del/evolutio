@@ -16,7 +16,8 @@ export function Chev() {
 }
 
 /** Barre du haut, la même sur tout le site public. `solid` : fond plein dès le départ (pages sans héros). */
-export function SxNav({ solid = false, home = false }: { solid?: boolean; home?: boolean }) {
+export function SxNav({ solid = false, home = false, lang = "fr" }: { solid?: boolean; home?: boolean; lang?: "fr" | "en" }) {
+  const en = lang === "en";
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 30);
@@ -27,21 +28,21 @@ export function SxNav({ solid = false, home = false }: { solid?: boolean; home?:
   return (
     <header className={`sx-nav ${solid || scrolled ? "solid" : ""}`}>
       <div className="sx-w row">
-        <Link href="/" className="sx-logo">
+        <Link href={en ? "/en" : "/"} className="sx-logo">
           evolutio
         </Link>
-        <nav aria-label="Navigation principale">
-          <Link href="/outil">L&apos;outil</Link>
-          <Link href="/pour">Pour qui</Link>
-          <Link href={home ? "#tarifs" : "/#tarifs"}>Tarifs</Link>
+        <nav aria-label={en ? "Main navigation" : "Navigation principale"}>
+          <Link href="/outil">{en ? "The tool" : "L\u2019outil"}</Link>
+          <Link href={home ? "#demo" : "/#demo"}>{en ? "Demo" : "Démo"}</Link>
+          <Link href={home ? "#tarifs" : "/#tarifs"}>{en ? "Pricing" : "Tarifs"}</Link>
           <Link href="/guides">Guides</Link>
-          <Link href="/audit">Audit gratuit</Link>
+          <Link href={en ? "/" : "/en"}>{en ? "Français" : "English"}</Link>
         </nav>
         <Link href="/mon-espace" className="sx-login">
-          Connexion
+          {en ? "Log in" : "Connexion"}
         </Link>
         <Link href="/commencer" className="sx-btn blue sm">
-          ESSAI GRATUIT <Chev />
+          {en ? "FREE TRIAL" : "ESSAI GRATUIT"} <Chev />
         </Link>
       </div>
     </header>
@@ -49,7 +50,9 @@ export function SxNav({ solid = false, home = false }: { solid?: boolean; home?:
 }
 
 /** Pied de page commun. `compact` : sans le dégradé bleu d'entrée (pages intérieures). */
-export function SxFooter({ compact = false, home = false }: { compact?: boolean; home?: boolean }) {
+export function SxFooter({ compact = false, home = false, lang = "fr" }: { compact?: boolean; home?: boolean; lang?: "fr" | "en" }) {
+  const en = lang === "en";
+  const TR: Record<string, string> = { restaurants: "Restaurants", boulangeries: "Bakeries", garages: "Garages", coiffeurs: "Hairdressers", "instituts-de-beaute": "Beauty salons", artisans: "Craftsmen" };
   return (
     <footer className={`sx-footer ${compact ? "compact" : ""}`}>
       <div className="sx-w">
@@ -58,44 +61,44 @@ export function SxFooter({ compact = false, home = false }: { compact?: boolean;
             +
           </span>
           <nav aria-label="Produit">
-            <b>Produit</b>
-            <Link href="/outil">L&apos;outil</Link>
-            <Link href="/espace/demo">Espace de démo</Link>
-            <Link href="/essai-gratuit">Essai gratuit</Link>
-            <Link href="/commencer">Inscription</Link>
-            <Link href={home ? "#tarifs" : "/#tarifs"}>Tarifs</Link>
+            <b>{en ? "Product" : "Produit"}</b>
+            <Link href="/outil">{en ? "The tool" : "L\u2019outil"}</Link>
+            <Link href="/espace/demo">{en ? "Demo space" : "Espace de démo"}</Link>
+            <Link href="/essai-gratuit">{en ? "Free trial" : "Essai gratuit"}</Link>
+            <Link href="/commencer">{en ? "Sign up" : "Inscription"}</Link>
+            <Link href={home ? "#tarifs" : "/#tarifs"}>{en ? "Pricing" : "Tarifs"}</Link>
           </nav>
           <nav aria-label="Par métier">
-            <b>Par métier</b>
+            <b>{en ? "By trade" : "Par métier"}</b>
             {METIERS.map((m) => (
               <Link key={m.slug} href={`/pour/${m.slug}`}>
-                {m.name}
+                {en ? (TR[m.slug] ?? m.name) : m.name}
               </Link>
             ))}
           </nav>
           <nav aria-label="Ressources">
-            <b>Ressources</b>
+            <b>{en ? "Resources" : "Ressources"}</b>
             <Link href="/guides">Guides</Link>
-            <Link href="/audit">Audit gratuit</Link>
-            <Link href="/partenaires">Agences et partenaires</Link>
-            <Link href="/en">English</Link>
+            <Link href="/audit">{en ? "Free audit" : "Audit gratuit"}</Link>
+            <Link href="/partenaires">{en ? "Agencies and partners" : "Agences et partenaires"}</Link>
+            <Link href={en ? "/" : "/en"}>{en ? "Français" : "English"}</Link>
           </nav>
           <nav aria-label="Compte et légal">
-            <b>Compte</b>
-            <Link href="/mon-espace">Mon espace client</Link>
-            <b className="mt">Légal</b>
-            <Link href="/mentions-legales">Mentions légales</Link>
-            <Link href="/cgv">CGV</Link>
-            <Link href="/confidentialite">Confidentialité</Link>
+            <b>{en ? "Account" : "Compte"}</b>
+            <Link href="/mon-espace">{en ? "My client space" : "Mon espace client"}</Link>
+            <b className="mt">{en ? "Legal" : "Légal"}</b>
+            <Link href="/mentions-legales">{en ? "Legal notice" : "Mentions légales"}</Link>
+            <Link href="/cgv">{en ? "Terms of sale" : "CGV"}</Link>
+            <Link href="/confidentialite">{en ? "Privacy" : "Confidentialité"}</Link>
           </nav>
         </div>
         <div className="fbar">
-          <span>© 2026 Evolutio · Service indépendant, sans lien avec Google.</span>
+          <span>{en ? "© 2026 Evolutio · Independent service, not affiliated with Google." : "© 2026 Evolutio · Service indépendant, sans lien avec Google."}</span>
           <span className="status">
-            <i /> Tous les services fonctionnent
+            <i /> {en ? "All systems operational" : "Tous les services fonctionnent"}
           </span>
           <a href="#" onClick={(e) => (e.preventDefault(), window.scrollTo({ top: 0, behavior: "smooth" }))}>
-            RETOUR EN HAUT ↑
+            {en ? "BACK TO TOP ↑" : "RETOUR EN HAUT ↑"}
           </a>
         </div>
       </div>

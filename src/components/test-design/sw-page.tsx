@@ -7,6 +7,7 @@ import { Chev, SxFooter, SxNav } from "@/components/sx/chrome";
 import { METIERS } from "@/lib/metiers";
 import { Count, Echo, Rise, Scramble, useInView } from "./fx";
 import { PointsScene } from "./gl";
+import { TryDemo } from "@/components/sx/try-demo";
 
 /* =================== Contenus (tout le texte produit est ici) =================== */
 
@@ -639,6 +640,22 @@ export function SwPage() {
                 OUVRIR LA DÉMO <Chev />
               </Link>
             </div>
+          </div>
+        </section>
+
+        <Hatch />
+
+        {/* Démo utilisable */}
+        <section className="sx-sec sx-trysec" id="demo">
+          <div className="sx-w">
+            <div className="head">
+              <Tag text="ESSAYEZ" />
+              <Echo text="Testez l'outil avec un vrai avis." />
+              <Rise>
+                <p className="sx-p c">Choisissez une note, écrivez ou prenez un exemple d&apos;avis : la réponse arrive comme sur WhatsApp. Rien n&apos;est publié, c&apos;est une démo.</p>
+              </Rise>
+            </div>
+            <TryDemo lang="fr" />
           </div>
         </section>
 

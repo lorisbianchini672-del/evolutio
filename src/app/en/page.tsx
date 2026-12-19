@@ -1,19 +1,17 @@
 import type { Metadata } from "next";
-import { LandingPage } from "@/components/landing/landing-page";
-import "../landing.css";
+import { SwPageEn } from "@/components/test-design/sw-page-en";
 
 export const metadata: Metadata = {
-  title: "Evolutio · Google review replies and collection",
-  description:
-    "Evolutio writes a reply to every Google review in your tone, alerts you when a customer is unhappy and helps you collect new reviews.",
+  title: "Evolutio · Replies to your Google reviews",
+  description: "Evolutio drafts a reply to every Google review in your tone and sends it to you on WhatsApp. One tap to approve, 10 free reviews to start.",
   alternates: { canonical: "/en", languages: { fr: "/", en: "/en" } },
   openGraph: {
     locale: "en_GB",
-    title: "Every review deserves a reply.",
-    description: "Evolutio writes a reply to every Google review, in your tone. 14-day free trial, no credit card.",
+    title: "Replies to your reviews, for every business.",
+    description: "Evolutio drafts a reply to every Google review, in your tone. 10 free reviews, no credit card.",
   },
 };
 
 export default function HomeEn() {
-  return <LandingPage lang="en" />;
+  return <SwPageEn />;
 }
