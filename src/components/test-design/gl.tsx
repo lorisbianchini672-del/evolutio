@@ -46,10 +46,12 @@ function mountainHeight(x: number, z: number) {
   const r = Math.sqrt(x * x + z * z);
   const ang = Math.atan2(z, x);
   const cone = Math.exp(-r * r * 1.15) * 1.55;
-  const crater = Math.exp(-Math.pow((r - 0.34 - 0.07 * Math.sin(ang * 3)) / 0.12, 2)) * 0.28;
+  const crater =
+    Math.exp(-Math.pow((r - 0.34 - 0.07 * Math.sin(ang * 3)) / 0.12, 2)) * 0.28;
   const pit = Math.exp(-r * r * 22) * 0.45;
   const ridges = 0.06 * Math.sin(ang * 7 + r * 6) * Math.exp(-r * 1.2);
-  const noise = 0.035 * Math.sin(x * 9.1 + z * 3.3) * Math.cos(z * 8.7 - x * 2.1);
+  const noise =
+    0.035 * Math.sin(x * 9.1 + z * 3.3) * Math.cos(z * 8.7 - x * 2.1);
   return cone + crater - pit + ridges + noise;
 }
 
@@ -62,8 +64,14 @@ function isLand(x: number, y: number, z: number) {
   }
   const lat = Math.asin(Math.max(-1, Math.min(1, y)));
   const lon = Math.atan2(-z, x);
-  const px = Math.min(LAND_W - 1, Math.floor(((lon + Math.PI) / (2 * Math.PI)) * LAND_W));
-  const py = Math.min(LAND_H - 1, Math.floor(((Math.PI / 2 - lat) / Math.PI) * LAND_H));
+  const px = Math.min(
+    LAND_W - 1,
+    Math.floor(((lon + Math.PI) / (2 * Math.PI)) * LAND_W),
+  );
+  const py = Math.min(
+    LAND_H - 1,
+    Math.floor(((Math.PI / 2 - lat) / Math.PI) * LAND_H),
+  );
   const idx = py * LAND_W + px;
   return (MASK[idx >> 3] >> (idx & 7)) & 1;
 }
@@ -75,16 +83,32 @@ function build(kind: SceneKind, small: boolean) {
   if (kind === "mountain") {
     const N = small ? 320 : 470;
     const S = 3.4;
+    const step = S / (N - 1);
+    // Hauteurs calculées une seule fois sur la grille ; la pente vient des voisins (3 fois moins de calcul).
+    const H = new Float32Array(N * N);
+    for (let i = 0; i < N; i++)
+      for (let j = 0; j < N; j++)
+        H[i * N + j] = mountainHeight(
+          (i / (N - 1) - 0.5) * S,
+          (j / (N - 1) - 0.5) * S,
+        );
     for (let i = 0; i < N; i++) {
       for (let j = 0; j < N; j++) {
+        const y = H[i * N + j];
+        if (y < 0.05 && Math.random() < 0.7) continue;
         const x = (i / (N - 1) - 0.5) * S + (Math.random() - 0.5) * 0.008;
         const z = (j / (N - 1) - 0.5) * S + (Math.random() - 0.5) * 0.008;
-        const y = mountainHeight(x, z);
-        const e = 0.01;
-        const g = Math.hypot(mountainHeight(x + e, z) - y, mountainHeight(x, z + e) - y) / e;
+        const gx = (H[Math.min(N - 1, i + 1) * N + j] - y) / step;
+        const gz = (H[i * N + Math.min(N - 1, j + 1)] - y) / step;
+        const g = Math.hypot(gx, gz);
         const crest = Math.exp(-Math.pow((y - 1.56) / 0.1, 2));
-        const bright = Math.min(1, Math.max(0, (y - 0.3) * 0.4 + Math.max(0, g - 1.1) * 0.25 + crest * 0.9));
-        if (y < 0.05 && Math.random() < 0.7) continue;
+        const bright = Math.min(
+          1,
+          Math.max(
+            0,
+            (y - 0.3) * 0.4 + Math.max(0, g - 1.1) * 0.25 + crest * 0.9,
+          ),
+        );
         pos.push(x, y, z);
         b.push(bright * (0.7 + Math.random() * 0.3));
         seed.push(Math.random());
@@ -113,32 +137,38 @@ function build(kind: SceneKind, small: boolean) {
   return geo;
 }
 
-/**
- * Scène WebGL de points lumineux (three.js) : montagne du héros, globe ou dôme du bas de page.
- * Tourne seule, sans interaction. Rendu seulement quand la scène est visible.
- */
-export function PointsScene({ kind, className }: { kind: SceneKind; className?: string }) {
-  const host = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const el = host.current;
-    if (!el) return;
+function makeStart(kind: SceneKind) {
+  return (el: HTMLDivElement): (() => void) => {
     let renderer: THREE.WebGLRenderer;
     try {
-      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
+      renderer = new THREE.WebGLRenderer({
+        antialias: true,
+        alpha: true,
+        powerPreference: "high-performance",
+      });
     } catch {
-      return;
+      return () => {};
     }
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduce = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
     // Rendu très net : au moins 2 pixels par pixel d'écran (jusqu'à 3 sur les écrans Retina), plafonné vers la 4K.
     const dpr = window.devicePixelRatio || 1;
     const area = Math.max(1, el.clientWidth * el.clientHeight);
-    const pix = Math.max(1, Math.min(Math.max(dpr, 2), 3, Math.sqrt(8_300_000 / area)));
+    const pix = Math.max(
+      1,
+      Math.min(Math.max(dpr, 2), 3, Math.sqrt(8_300_000 / area)),
+    );
     renderer.setPixelRatio(pix);
     el.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(kind === "dome" ? 38 : 42, 1, 0.05, 50);
+    const camera = new THREE.PerspectiveCamera(
+      kind === "dome" ? 38 : 42,
+      1,
+      0.05,
+      50,
+    );
     const small = window.innerWidth < 760;
     const geo = build(kind, small);
     const colors = {
@@ -154,7 +184,16 @@ export function PointsScene({ kind, className }: { kind: SceneKind; className?: 
       blending: THREE.AdditiveBlending,
       uniforms: {
         uTime: { value: 0 },
-        uSize: { value: kind === "mountain" ? (small ? 5 : 4.2) : kind === "globe" ? 4.5 : 9 },
+        uSize: {
+          value:
+            kind === "mountain"
+              ? small
+                ? 5
+                : 4.2
+              : kind === "globe"
+                ? 4.5
+                : 9,
+        },
         uPix: { value: pix },
         uWave: { value: kind === "mountain" ? 0.6 : 0 },
         uLow: { value: colors[0] },
@@ -196,8 +235,42 @@ export function PointsScene({ kind, className }: { kind: SceneKind; className?: 
       camera.lookAt(0.15, 0.95, 0);
     }
     const clock = new THREE.Clock();
-    const frame = () => {
-      if (!visible) return;
+    // Qualité adaptative : si l'ordinateur n'arrive pas à suivre 60 images/s, la finesse baisse un peu
+    // (jamais sous 1 pixel par pixel d'écran) ; elle remonte quand il y a de la marge.
+    let cur = pix;
+    let last = 0;
+    let sum = 0;
+    let n = 0;
+    let good = 0;
+    const setPix = (v: number) => {
+      cur = v;
+      renderer.setPixelRatio(cur);
+      mat.uniforms.uPix.value = cur;
+      resize();
+    };
+    const frame = (now: number) => {
+      if (!visible) {
+        last = 0;
+        return;
+      }
+      if (last) {
+        sum += Math.min(100, now - last);
+        n++;
+      }
+      last = now;
+      if (n >= 40) {
+        const avg = sum / n;
+        sum = n = 0;
+        if (avg > 19 && cur > 1) {
+          good = 0;
+          setPix(Math.max(1, cur * 0.82));
+        } else if (avg < 15.5 && cur < pix) {
+          if (++good >= 3) {
+            good = 0;
+            setPix(Math.min(pix, cur * 1.1));
+          }
+        } else good = 0;
+      }
       const t = clock.getElapsedTime();
       mat.uniforms.uTime.value = t;
       if (kind === "mountain") group.rotation.y = t * 0.11;
@@ -218,6 +291,47 @@ export function PointsScene({ kind, className }: { kind: SceneKind; className?: 
       mat.dispose();
       renderer.dispose();
       renderer.domElement.remove();
+    };
+  };
+}
+
+/**
+ * Scène WebGL de points lumineux (three.js) : montagne du héros, globe ou dôme du bas de page.
+ * Tourne seule, sans interaction. Rendu seulement quand la scène est visible.
+ */
+export function PointsScene({
+  kind,
+  className,
+}: {
+  kind: SceneKind;
+  className?: string;
+}) {
+  const host = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = host.current;
+    if (!el) return;
+    const start = makeStart(kind);
+    let stop: (() => void) | null = null;
+    // La scène n'est construite qu'à l'approche de l'écran : rien ne bloque le chargement de la page.
+    const near = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting || stop) return;
+        near.disconnect();
+        const go = () => {
+          if (!stop) stop = start(el);
+        };
+        if ("requestIdleCallback" in window)
+          window.requestIdleCallback(go, { timeout: 300 });
+        else setTimeout(go, 0);
+      },
+      { rootMargin: "600px 0px" },
+    );
+    near.observe(el);
+    return () => {
+      near.disconnect();
+      stop?.();
+      stop = () => {};
     };
   }, [kind]);
 

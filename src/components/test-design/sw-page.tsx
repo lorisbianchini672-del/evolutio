@@ -112,7 +112,16 @@ function Hatch() {
 /* =================== Blocs animés =================== */
 
 function LiveCard() {
-  const [ref, inView] = useInView<HTMLDivElement>(0.3);
+  const ref = useRef<HTMLDivElement>(null);
+  const [inView, setInView] = useState(false);
+  // L'animation ne tourne que tant que la carte est à l'écran.
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold: 0.2 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
   const [step, setStep] = useState(0);
   useEffect(() => {
     if (!inView) return;

@@ -35,7 +35,7 @@
 .sx-rise.in { opacity: 1; transform: none; }
 
 /* Boutons */
-.sx-btn { display: inline-flex; align-items: center; gap: 12px; height: 46px; padding: 0 18px; font: 600 12px/1 var(--mono); letter-spacing: .1em; border-radius: 4px; transition: transform .25s cubic-bezier(.2,.8,.2,1), background .25s, box-shadow .25s, color .25s; will-change: transform; }
+.sx-btn { display: inline-flex; align-items: center; gap: 12px; height: 46px; padding: 0 18px; font: 600 12px/1 var(--mono); letter-spacing: .1em; border-radius: 4px; transition: transform .25s cubic-bezier(.2,.8,.2,1), background .25s, box-shadow .25s, color .25s; }
 .sx-btn.sm { height: 36px; font-size: 11px; padding: 0 14px; }
 .sx-btn.blue { background: var(--blue); color: #fff; border: 1px solid #6f9bff; }
 .sx-btn.blue:hover { background: #3f6dff; }
@@ -455,3 +455,8 @@ html body .sx-inner.sx .ot-main .wrap { width: min(1240px, 100% - 40px); margin-
 html body .sx-inner.sx .ot-card { padding: 22px; }
 html body .sx-inner.sx .ot-card h3 { margin: 14px 0 6px; }
 html body .sx-inner.sx .ot-card p { margin: 0; }
+
+/* Fluidité : les sections hors de l'écran ne sont dessinées qu'à leur approche. */
+/* (seulement après les tarifs, pour que le lien « Tarifs » tombe pile au bon endroit) */
+.sx #tarifs ~ .sx-sec, .sx .sx-footer { content-visibility: auto; contain-intrinsic-size: auto 900px; }
+.sx-gl canvas { display: block; width: 100% !important; height: 100% !important; }
