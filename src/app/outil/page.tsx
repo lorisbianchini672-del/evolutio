@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Lacquer } from "@/components/landing/lacquer";
 import { LandingMotion } from "@/components/landing/motion";
 import { ToolScene } from "@/components/outil/tool-scene";
 import { TOUR_STEPS } from "@/components/outil/tool-tour";
+import { PointsScene } from "@/components/test-design/gl";
 
 export const metadata: Metadata = {
   title: "L'outil · Evolutio",
@@ -16,8 +16,7 @@ export default function OutilPage() {
     <>
       <LandingMotion />
       <section className="ot-hero">
-        <Lacquer className="lacquer" />
-        <div className="hero-veil" aria-hidden="true" />
+        <PointsScene kind="mountain" className="sx-gl" />
         <div className="wrap ot-hero-in">
           <div className="ot-copy">
             <p className="eyebrow rise">L&apos;outil Evolutio</p>

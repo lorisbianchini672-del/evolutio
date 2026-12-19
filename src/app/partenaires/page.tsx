@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { AmbientField } from "@/components/landing/ambient";
-import { LogoMark } from "@/components/logo-mark";
 import { APP_NAME, CONTACT_EMAIL, PLANS, supportWhatsappUrl } from "@/lib/config";
+import { SxFooter, SxNav } from "@/components/sx/chrome";
 import "../landing.css";
 
 export const metadata: Metadata = {
@@ -15,19 +14,8 @@ export default function PartnersPage() {
     ? `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Partenariat Evolutio")}`
     : supportWhatsappUrl("Bonjour, je souhaite devenir partenaire d'Evolutio.");
   return (
-    <div className="lp lx">
-      <AmbientField />
-      <header className="lp-nav">
-        <div className="wrap row">
-          <Link href="/" className="logo" aria-label={`${APP_NAME}, accueil`}>
-            <LogoMark />
-          </Link>
-          <span style={{ flex: 1 }} />
-          <Link href="/commencer" className="cta">
-            Essai gratuit
-          </Link>
-        </div>
-      </header>
+    <div className="sx lp lx sx-inner">
+      <SxNav solid />
       <main>
         <section className="hero sec-dark" aria-labelledby="titre" style={{ paddingBottom: 48 }}>
           <div className="wrap stack">
@@ -85,14 +73,7 @@ export default function PartnersPage() {
           </div>
         </section>
       </main>
-      <footer>
-        <div className="wrap" style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: 12 }}>
-          <Link href="/">
-            © {new Date().getFullYear()} {APP_NAME}
-          </Link>
-          <span>Service indépendant, sans lien avec Google.</span>
-        </div>
-      </footer>
+      <SxFooter compact />
     </div>
   );
 }

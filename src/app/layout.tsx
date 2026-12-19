@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { APP_NAME, siteUrl } from "@/lib/config";
 import { ensureLocalEnv } from "@/lib/local-env";
 import "./globals.css";
+import "./sx.css";
 
 export const metadata: Metadata = {
   title: `${APP_NAME} · Réponses et collecte d'avis Google`,
@@ -24,7 +25,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#060608",
+  themeColor: "#0b0f20",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

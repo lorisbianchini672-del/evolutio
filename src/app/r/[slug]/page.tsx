@@ -36,7 +36,7 @@ export default async function ReviewPage({
   }
 
   return (
-    <div className="appx">
+    <div className="appx sx sx-inner sx-app">
       <div className="appx-glow" aria-hidden="true" />
       <main className="appx-solo gap-5">
       <div className="text-center">

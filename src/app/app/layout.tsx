@@ -17,7 +17,7 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
   const trialDays = subscription?.status === "trialing" ? daysLeft(subscription.trial_end) : null;
 
   return (
-    <div className="appx">
+    <div className="appx sx sx-inner sx-app">
       <div className="appx-glow" aria-hidden="true" />
 
       <header className="appx-bar">

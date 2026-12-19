@@ -73,7 +73,7 @@ export default async function SetupPage({ searchParams }: { searchParams: Promis
   const ready = supabase.state === "ok";
 
   return (
-    <div className="appx">
+    <div className="appx sx sx-inner sx-app">
       <div className="appx-glow" aria-hidden="true" />
       <main className="mx-auto w-full max-w-3xl flex-1 space-y-6 px-4 py-12">
       <div className="space-y-3">

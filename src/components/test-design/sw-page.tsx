@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { PLANS } from "@/lib/config";
+import { Chev, SxFooter, SxNav } from "@/components/sx/chrome";
 import { METIERS } from "@/lib/metiers";
 import { Count, Echo, Rise, Scramble, useInView } from "./fx";
 import { PointsScene } from "./gl";
@@ -103,15 +104,6 @@ function Tag({ text }: { text: string }) {
   return <Scramble text={text} className="sx-tag" />;
 }
 
-function Chev() {
-  return (
-    <span className="sx-chev" aria-hidden="true">
-      <i>›</i>
-      <i>›</i>
-      <i>›</i>
-    </span>
-  );
-}
 
 function Hatch() {
   return <div className="sx-hatch" aria-hidden="true" />;
@@ -488,11 +480,9 @@ function Faq() {
 /* =================== Page =================== */
 
 export function SwPage() {
-  const [scrolled, setScrolled] = useState(false);
   const [prog, setProg] = useState(0);
   useEffect(() => {
     const on = () => {
-      setScrolled(window.scrollY > 30);
       const max = document.documentElement.scrollHeight - innerHeight;
       setProg(max > 0 ? window.scrollY / max : 0);
     };
@@ -506,26 +496,7 @@ export function SwPage() {
     <div className="sx">
       <div className="sx-progress" style={{ transform: `scaleX(${prog})` }} aria-hidden="true" />
 
-      <header className={`sx-nav ${scrolled ? "solid" : ""}`}>
-        <div className="sx-w row">
-          <Link href="/" className="sx-logo">
-            evolutio
-          </Link>
-          <nav aria-label="Navigation principale">
-            <Link href="/outil">L&apos;outil</Link>
-            <Link href="/pour">Pour qui</Link>
-            <a href="#tarifs">Tarifs</a>
-            <Link href="/guides">Guides</Link>
-            <Link href="/audit">Audit gratuit</Link>
-          </nav>
-          <Link href="/mon-espace" className="sx-login">
-            Connexion
-          </Link>
-          <Link href="/commencer" className="sx-btn blue sm" data-mag>
-            ESSAI GRATUIT <Chev />
-          </Link>
-        </div>
-      </header>
+      <SxNav home />
 
       {/* 1 · Héros */}
       <section className="sx-hero">
@@ -769,58 +740,7 @@ export function SwPage() {
         </div>
         <PointsScene kind="dome" className="sx-dome" />
       </section>
-      <footer className="sx-footer">
-        <div className="sx-w">
-          <div className="cols">
-            <span className="plus" aria-hidden="true">
-              +
-            </span>
-            <nav aria-label="Produit">
-              <b>Produit</b>
-              <Link href="/outil">L&apos;outil</Link>
-              <Link href="/espace/demo">Espace de démo</Link>
-              <Link href="/essai-gratuit">Essai gratuit</Link>
-              <Link href="/commencer">Inscription</Link>
-              <a href="#tarifs">Tarifs</a>
-            </nav>
-            <nav aria-label="Par métier">
-              <b>Par métier</b>
-              {METIERS.map((m) => (
-                <Link key={m.slug} href={`/pour/${m.slug}`}>
-                  {m.name}
-                </Link>
-              ))}
-            </nav>
-            <nav aria-label="Ressources">
-              <b>Ressources</b>
-              <Link href="/guides">Guides</Link>
-              <Link href="/audit">Audit gratuit</Link>
-              <Link href="/partenaires">Agences et partenaires</Link>
-              <Link href="/en">English</Link>
-            </nav>
-            <nav aria-label="Compte et légal">
-              <b>Compte</b>
-              <Link href="/mon-espace">Mon espace client</Link>
-              <b className="mt">Légal</b>
-              <Link href="/mentions-legales">Mentions légales</Link>
-              <Link href="/cgv">CGV</Link>
-              <Link href="/confidentialite">Confidentialité</Link>
-            </nav>
-          </div>
-          <div className="fbar">
-            <span>© 2026 Evolutio · Service indépendant, sans lien avec Google.</span>
-            <span className="status">
-              <i /> Tous les services fonctionnent
-            </span>
-            <a href="#" onClick={(e) => (e.preventDefault(), window.scrollTo({ top: 0, behavior: "smooth" }))}>
-              RETOUR EN HAUT ↑
-            </a>
-          </div>
-        </div>
-        <p className="sx-word" aria-hidden="true">
-          evolutio
-        </p>
-      </footer>
+      <SxFooter home />
     </div>
   );
 }

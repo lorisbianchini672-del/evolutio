@@ -1,12 +1,6 @@
-import type { Metadata } from "next";
-import { SwPage } from "@/components/test-design/sw-page";
-import "./sw.css";
+import { redirect } from "next/navigation";
 
-export const metadata: Metadata = {
-  title: "Test du nouveau design · Evolutio",
-  robots: { index: false, follow: false },
-};
-
+// La page test est devenue l'accueil.
 export default function TestDesignPage() {
-  return <SwPage />;
+  redirect("/");
 }

@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import Link from "next/link";
-import { AmbientField } from "@/components/landing/ambient";
-import { LogoMark } from "@/components/logo-mark";
 import { auditPlace } from "@/lib/audit";
 import { rivalToBeat } from "@/lib/launch";
 import { APP_NAME, TRIAL_DAYS } from "@/lib/config";
 import { nearbySimilar, placeDetails, placesConfigured, searchPlaces } from "@/lib/places";
 import { createLimiter } from "@/lib/rate-limit";
+import { SxFooter, SxNav } from "@/components/sx/chrome";
 import "../landing.css";
 
 export const metadata: Metadata = {
@@ -60,19 +59,8 @@ export default async function AuditPage({ searchParams }: { searchParams: Promis
     m === null ? "" : m < 1000 ? ` à ${Math.max(10, Math.round(m / 10) * 10)} m` : ` à ${(m / 1000).toFixed(1).replace(".", ",")} km`;
 
   return (
-    <div className="lp lx">
-      <AmbientField />
-      <header className="lp-nav">
-        <div className="wrap row">
-          <Link href="/" className="logo" aria-label={`${APP_NAME}, accueil`}>
-            <LogoMark />
-          </Link>
-          <span style={{ flex: 1 }} />
-          <Link href="/commencer" className="cta">
-            Essai gratuit
-          </Link>
-        </div>
-      </header>
+    <div className="sx lp lx sx-inner">
+      <SxNav solid />
 
       <main>
         <section className="hero sec-dark" aria-labelledby="titre" style={{ paddingBottom: 40 }}>
@@ -231,6 +219,7 @@ export default async function AuditPage({ searchParams }: { searchParams: Promis
           </section>
         )}
       </main>
+      <SxFooter compact />
     </div>
   );
 }

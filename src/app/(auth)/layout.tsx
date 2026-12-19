@@ -5,7 +5,7 @@ import { APP_NAME } from "@/lib/config";
 
 export default function AuthLayout({ children }: { children: ReactNode }) {
   return (
-    <div className="appx">
+    <div className="appx sx sx-inner sx-app">
       <div className="appx-glow" aria-hidden="true" />
       <main className="appx-solo">
         <Link href="/" className="appx-solo-logo" aria-label={`${APP_NAME}, accueil`}>

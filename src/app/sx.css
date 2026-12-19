@@ -369,3 +369,65 @@
 @media (max-width: 860px) { .sx-footer .cols { grid-template-columns: repeat(2, minmax(0,1fr)); } .sx-footer .plus { display: none; } .sx-dome { height: 340px; } }
 
 @media (prefers-reduced-motion: reduce) { .sx *, .sx *::before, .sx *::after { animation: none !important; transition: none !important; } .sx-echo .e0, .sx-rise { opacity: 1 !important; transform: none !important; filter: none !important; } }
+
+/* =====================================================================
+   Thème commun : toutes les pages intérieures (inscription, guides, métiers,
+   légal, audit, outil, espace client, application) reprennent l'accueil.
+   Fond uni, accents bleus, boutons carrés en police mono, aucun flou.
+   ===================================================================== */
+html body .sx-inner.sx { background: var(--ink); background-image: none; color: var(--tx); min-height: 100vh; display: flex; flex-direction: column; }
+html body .sx-inner.sx > main { flex: 1; }
+html body .sx-inner.sx main.legal, html body .sx-inner.sx main.wrap { padding-top: 120px; }
+html body .sx-inner.sx * { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+html body .sx-inner.sx :is(.appx-glow, .hero-veil, .lp-ambient, .ambient) { display: none !important; }
+html body .sx-inner.sx ::selection { background: var(--blue); color: #fff; }
+
+/* Titres */
+html body .sx-inner.sx :is(h1, .h-xl, .page-title, .display-2) { font-family: var(--sans); font-weight: 500; letter-spacing: -.04em; color: #fff; line-height: 1.05; }
+html body .sx-inner.sx :is(h2, .lx-h2, .ot-h2) { font-family: var(--sans); font-weight: 500; letter-spacing: -.03em; color: #fff; }
+html body .sx-inner.sx :is(h3) { letter-spacing: -.015em; }
+html body .sx-inner.sx :is(.eyebrow, .ev-kicker, .lx-kicker, .esp-tag) { font: 500 11px/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--blue2); }
+html body .sx-inner.sx :is(.lead, .guide-lead, .lx-sub) { color: var(--mu); }
+
+/* Boutons */
+html body .sx-inner.sx :is(.btn, .cta, .ls-btn) { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; padding: 0 18px; border-radius: 4px; font: 600 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; box-shadow: none; transition: background .2s, border-color .2s, color .2s; }
+html body .sx-inner.sx :is(.btn-primary, .btn-light, .cta, .btn-xl) { background: var(--blue); color: #fff; border: 1px solid #6f9bff; }
+html body .sx-inner.sx :is(.btn-primary, .btn-light, .cta, .btn-xl):hover { background: #3f6dff; color: #fff; }
+html body .sx-inner.sx :is(.btn-secondary, .btn-ghost-dark) { background: #fff; color: #0b0f20; border: 1px solid #fff; }
+html body .sx-inner.sx :is(.btn-secondary, .btn-ghost-dark):hover { background: #dbe6ff; }
+html body .sx-inner.sx .btn-quiet { background: transparent; color: var(--mu); border: 1px solid var(--line2); }
+html body .sx-inner.sx .btn-quiet:hover { color: #fff; border-color: rgba(255,255,255,.35); }
+html body .sx-inner.sx .btn-danger { background: transparent; color: var(--red); border: 1px solid rgba(255,77,94,.5); }
+html body .sx-inner.sx :is(.btn-primary, .btn-light, .cta, .btn-xl, .btn-secondary, .btn-ghost-dark)::after { content: "›››"; letter-spacing: -.12em; font-size: 15px; opacity: .6; margin-top: -2px; }
+html body .sx-inner.sx :is(.btn):disabled { opacity: .45; }
+
+/* Cartes et blocs */
+html body .sx-inner.sx :is(.card, .esp-card, .tr-card, .tr-plan, .ot-card, .audit-card, .ml-saved, .guide-cta) { background: var(--ink2); border: 1px solid var(--line); border-radius: 10px; box-shadow: none; }
+html body .sx-inner.sx .esp-kpis > div { background: var(--ink2); border: 1px solid var(--line); border-radius: 10px; }
+html body .sx-inner.sx .ev-form fieldset { background: var(--ink2); border: 1px solid var(--line); border-radius: 10px; }
+html body .sx-inner.sx .legal-warn { background: rgba(43,92,255,.1); border: 1px solid rgba(77,130,255,.35); border-radius: 6px; color: var(--tx); }
+
+/* Champs */
+html body .sx-inner.sx :is(.input, input[type="text"], input[type="email"], input[type="tel"], input[type="url"], input[type="search"], input[type="password"], select, textarea):not(.sx-faq input) { background: #0b0f20; border: 1px solid var(--line2); border-radius: 6px; color: #fff; box-shadow: none; }
+html body .sx-inner.sx :is(.input, input, select, textarea):focus { border-color: var(--blue2); outline: none; box-shadow: 0 0 0 3px rgba(43,92,255,.25); }
+html body .sx-inner.sx :is(.input, input, textarea)::placeholder { color: rgba(255,255,255,.35); }
+html body .sx-inner.sx :is(.label, label, .ev-label) { color: var(--tx); }
+html body .sx-inner.sx input[type="checkbox"] { accent-color: var(--blue); }
+
+/* Pastilles et liens */
+html body .sx-inner.sx :is(.pill, .tag) { border-radius: 3px; font-family: var(--mono); letter-spacing: .06em; text-transform: uppercase; font-size: 10.5px; }
+html body .sx-inner.sx :is(.link, .legal a, .guide a) { color: #fff; text-decoration: underline; text-decoration-color: var(--blue2); text-underline-offset: 4px; }
+html body .sx-inner.sx .step-n, html body .sx-inner.sx .ot-n { background: var(--blue); color: #fff; border-radius: 4px; font-family: var(--mono); }
+
+/* Pied de page compact des pages intérieures */
+.sx-footer.compact { background: var(--ink); border-top: 1px solid var(--line); margin-top: 80px; padding-top: 60px; }
+.sx-footer.compact .sx-word { font-size: 18vw; opacity: .9; }
+
+/* Outil : héros à points comme l'accueil */
+html body .sx-inner.sx .ot-hero { background: linear-gradient(180deg, #0a0e26 0%, #0d1546 45%, #1338c9 85%, #1d4dff 100%); }
+html body .sx-inner.sx .ot-hero .sx-gl { position: absolute; inset: 0; z-index: 0; opacity: .8; }
+html body .sx-inner.sx .legal .guide-list a { text-decoration: none; display: grid; gap: 6px; padding: 18px 0; }
+html body .sx-inner.sx .legal .guide-list strong { color: #fff; font-weight: 500; font-size: 18px; letter-spacing: -.015em; transition: color .2s; }
+html body .sx-inner.sx .legal .guide-list a:hover strong { color: var(--blue2); }
+html body .sx-inner.sx .legal .guide-list span { color: var(--mu); }
+html body .sx-inner.sx .legal .guide-list li { border-color: var(--line); }

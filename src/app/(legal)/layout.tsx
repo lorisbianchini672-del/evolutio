@@ -1,7 +1,5 @@
-import Link from "next/link";
 import type { ReactNode } from "react";
-import { LogoMark } from "@/components/logo-mark";
-import { APP_NAME } from "@/lib/config";
+import { SxFooter, SxNav } from "@/components/sx/chrome";
 import { legalComplete } from "@/lib/legal";
 import "../landing.css";
 
@@ -10,22 +8,8 @@ export const dynamic = "force-dynamic";
 
 export default function LegalLayout({ children }: { children: ReactNode }) {
   return (
-    <div className="lp lx legal-page">
-      <header className="lp-nav">
-        <div className="wrap row">
-          <Link href="/" className="logo" aria-label={`${APP_NAME}, accueil`}>
-            <LogoMark />
-          </Link>
-          <nav className="links" aria-label="Documents légaux">
-            <Link href="/mentions-legales">Mentions légales</Link>
-            <Link href="/cgv">CGV</Link>
-            <Link href="/confidentialite">Confidentialité</Link>
-          </nav>
-          <Link href="/commencer" className="cta">
-            Essai gratuit
-          </Link>
-        </div>
-      </header>
+    <div className="sx lp lx legal-page sx-inner">
+      <SxNav solid />
       <main className="wrap legal">
         {!legalComplete() && (
           <p className="legal-warn" role="note">
@@ -35,6 +19,7 @@ export default function LegalLayout({ children }: { children: ReactNode }) {
         )}
         {children}
       </main>
+      <SxFooter compact />
     </div>
   );
 }

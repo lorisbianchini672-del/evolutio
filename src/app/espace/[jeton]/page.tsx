@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { AmbientField } from "@/components/landing/ambient";
-import { LogoMark } from "@/components/logo-mark";
 import { fetchClientReport, type ClientReport } from "@/lib/bot";
 import { supportWhatsappUrl } from "@/lib/config";
 import { demoReport } from "@/lib/demo-report";
@@ -78,12 +76,11 @@ export default async function EspacePage({ params }: { params: Promise<{ jeton: 
   const wa = supportWhatsappUrl("Bonjour, j'ai une question sur mon espace Evolutio.");
 
   return (
-    <div className="lp lx legal-page esp">
-      <AmbientField />
-      <header className="lp-nav">
-        <div className="wrap row">
-          <Link href="/" className="logo" aria-label="Evolutio, accueil">
-            <LogoMark />
+    <div className="sx lp lx legal-page esp sx-inner">
+      <header className="sx-nav solid">
+        <div className="sx-w row">
+          <Link href="/" className="sx-logo">
+            evolutio
           </Link>
           <span className="esp-tag">Mon espace</span>
           {!demo && report !== "unavailable" ? <LogoutButton /> : null}
