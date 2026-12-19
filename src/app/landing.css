@@ -1756,3 +1756,40 @@ html:has(.lx) {
 .lp.esp section.tt-intro { padding: 24px; margin-bottom: 24px; }
 .esp-card.tt-intro h2 { font-size: 22px; font-weight: 600; color: #f4f1ea; margin: 0; }
 .tt-again { background: none; border: 1px solid rgba(255,255,255,.16); color: rgba(244,241,234,.8); border-radius: 999px; padding: 6px 14px; font-size: 13px; cursor: pointer; margin-bottom: 16px; }
+.ot-main { position: relative; z-index: 1; }
+.ot-hero { position: relative; overflow: hidden; padding: 120px 0 90px; min-height: 88vh; display: flex; align-items: center; }
+.ot-hero > .lacquer { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
+.ot-hero > .hero-veil { position: absolute; inset: 0; z-index: 1; }
+.ot-hero-in { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.05fr); gap: 48px; align-items: center; }
+@media (max-width: 900px) { .ot-hero-in { grid-template-columns: minmax(0,1fr); } .ot-hero { padding-top: 100px; } }
+.ot-copy .lead { max-width: 560px; }
+.ot-scene { perspective: 1400px; height: 520px; position: relative; --rx: 0deg; --ry: 0deg; }
+.ot-rig { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(calc(8deg + var(--rx))) rotateY(calc(-16deg + var(--ry))); transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+.ot-dash, .ot-phone, .ot-qr { position: absolute; border: 1px solid rgba(255,255,255,.1); box-shadow: 0 40px 80px rgba(0,0,0,.55); }
+.ot-dash { left: 0; top: 40px; width: 72%; padding: 22px; border-radius: 22px; background: rgba(20,19,22,.82); backdrop-filter: blur(16px); transform: translateZ(-40px); animation: ot-float 7s ease-in-out infinite; }
+.ot-dash-k { font-size: 12px; color: rgba(244,241,234,.55); margin: 0 0 14px; }
+.ot-kpis { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; }
+.ot-kpis div { background: rgba(255,255,255,.04); border-radius: 12px; padding: 10px; }
+.ot-kpis span { display: block; font-size: 11px; color: rgba(244,241,234,.55); }
+.ot-kpis b { font-size: 22px; font-weight: 600; color: #f4f1ea; }
+.ot-bars { display: flex; align-items: flex-end; gap: 10px; height: 110px; margin: 18px 0 14px; }
+.ot-bars i { flex: 1; border-radius: 6px 6px 2px 2px; background: linear-gradient(#e8b97a, #8a6a44); opacity: .9; }
+.ot-dash-l { font-size: 12.5px; color: rgba(244,241,234,.7); margin: 6px 0 0; }
+.ot-phone { right: 0; top: 0; width: 46%; min-width: 240px; padding: 26px 10px 14px; border-radius: 34px; background: #0b141a; transform: translateZ(70px); animation: ot-float 6s ease-in-out -2s infinite; }
+.ot-phone .tt-phone { border: 0; padding: 0; background: none; }
+.ot-notch { width: 70px; height: 6px; border-radius: 6px; background: rgba(255,255,255,.14); margin: -14px auto 12px; }
+.ot-qr { left: 8%; bottom: 0; padding: 12px 14px; border-radius: 16px; background: #f4f1ea; color: #1a1816; display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; transform: translateZ(110px); animation: ot-float 5s ease-in-out -1s infinite; }
+.ot-qr-code { width: 44px; height: 44px; border-radius: 6px; background: conic-gradient(#1a1816 25%, transparent 0 50%, #1a1816 0 75%, transparent 0) 0 0/11px 11px; outline: 3px solid #1a1816; outline-offset: -3px; }
+@keyframes ot-float { 0%,100% { translate: 0 0; } 50% { translate: 0 -12px; } }
+@media (prefers-reduced-motion: reduce) { .ot-dash, .ot-phone, .ot-qr { animation: none; } }
+@media (max-width: 560px) { .ot-scene { height: 600px; } .ot-dash { width: 100%; top: 330px; } .ot-phone { left: 6%; right: auto; width: 88%; } .ot-qr { display: none; } }
+.ot-steps { padding: 100px 0 40px; }
+.ot-h2 { font-size: clamp(28px,4vw,44px); font-weight: 600; letter-spacing: -.025em; color: #f4f1ea; margin: 8px 0 36px; }
+.ot-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(230px,1fr)); gap: 16px; }
+.ot-card { border: 1px solid rgba(255,255,255,.08); border-radius: 22px; padding: 24px; background: rgba(17,16,18,.62); }
+.ot-card h3 { font-size: 18px; font-weight: 600; color: #f4f1ea; margin: 16px 0 8px; }
+.ot-card p { font-size: 14.5px; line-height: 1.6; color: rgba(244,241,234,.66); margin: 0; }
+.ot-n { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: rgba(232,185,122,.14); color: #e8b97a; font-weight: 600; }
+.ot-end { padding: 80px 0 110px; text-align: center; }
+.ot-end p { color: rgba(244,241,234,.66); margin: -20px 0 28px; }
+.ot-end .cta-row { justify-content: center; }

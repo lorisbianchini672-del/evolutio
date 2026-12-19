@@ -6,7 +6,7 @@ import { APP_NAME } from "@/lib/config";
 import { METIERS } from "@/lib/metiers";
 
 /** Coque des pages de contenu publiques (guides, pages métier) : même nav, même fond, pied de page avec le maillage interne. */
-export function SiteShell({ children, label }: { children: ReactNode; label: string }) {
+export function SiteShell({ children, label, full = false }: { children: ReactNode; label: string; full?: boolean }) {
   return (
     <div className="lp lx legal-page">
       <AmbientField />
@@ -28,7 +28,7 @@ export function SiteShell({ children, label }: { children: ReactNode; label: str
           </Link>
         </div>
       </header>
-      <main className="wrap legal">{children}</main>
+      {full ? <main className="ot-main">{children}</main> : <main className="wrap legal">{children}</main>}
       <footer className="wrap seo-foot">
         <nav aria-label="Evolutio par métier">
           <p>Par métier</p>

@@ -3,5 +3,5 @@ import { SiteShell } from "@/components/seo/site-shell";
 import "../landing.css";
 
 export default function OutilLayout({ children }: { children: ReactNode }) {
-  return <SiteShell label="L'outil Evolutio">{children}</SiteShell>;
+  return <SiteShell full label="L'outil Evolutio">{children}</SiteShell>;
 }
