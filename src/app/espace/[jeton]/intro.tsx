@@ -35,7 +35,7 @@ export function EspaceIntro() {
     );
   }
   return (
-    <section className="tt tt-intro card">
+    <section className="tt tt-intro esp-card">
       <p className="ev-kicker">Bienvenue</p>
       <h2>Voici comment fonctionne Evolutio</h2>
       <div className="tt-grid">
