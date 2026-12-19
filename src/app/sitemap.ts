@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ["/en", 0.8],
     ["/pour", 0.8],
     ["/commencer", 0.9],
+    ["/outil", 0.8],
     ["/audit", 0.8],
     ["/guides", 0.7],
     ["/partenaires", 0.5],

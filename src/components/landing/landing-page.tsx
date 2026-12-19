@@ -512,6 +512,7 @@ export function LandingPage({ lang = "fr" }: { lang?: Lang }) {
               <Link href="/audit">{c.foot.audit}</Link>
               <Link href="/guides">Guides</Link>
               {lang === "fr" && <Link href="/pour">Par métier</Link>}
+              <Link href="/outil">{lang === "en" ? "The tool" : "L'outil"}</Link>
               <Link href="/mon-espace">{lang === "en" ? "Client area" : "Mon espace client"}</Link>
               <Link href="/partenaires">{c.foot.partners}</Link>
               {supportWhatsappUrl() && (

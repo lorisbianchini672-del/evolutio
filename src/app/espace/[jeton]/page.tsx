@@ -6,6 +6,7 @@ import { LogoMark } from "@/components/logo-mark";
 import { fetchClientReport, type ClientReport } from "@/lib/bot";
 import { supportWhatsappUrl } from "@/lib/config";
 import { demoReport } from "@/lib/demo-report";
+import { EspaceIntro } from "./intro";
 import { LogoutButton, RememberDevice } from "./remember-device";
 import "../../landing.css";
 
@@ -103,6 +104,7 @@ export default async function EspacePage({ params }: { params: Promise<{ jeton: 
           <>
             {!demo ? <RememberDevice token={jeton} /> : null}
             {demo ? <p className="esp-demo">Exemple de démonstration : établissement et avis fictifs.</p> : null}
+            <EspaceIntro />
             <section className="esp-head">
               <p className="ev-kicker">Suivi depuis le {fmtDate(report.establishment.since)}</p>
               <h1>{report.establishment.name}</h1>

@@ -1737,3 +1737,22 @@ html:has(.lx) {
 .tr-plan .btn { align-self: stretch; justify-content: center; text-decoration: none !important; }
 .tr-foot { margin-top: 22px !important; }
 .lp .tr section { padding: 0; }
+.tt-grid { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,1fr); gap: 32px; margin: 28px 0; align-items: start; }
+@media (max-width: 760px) { .tt-grid { grid-template-columns: minmax(0,1fr); } }
+.tt-steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 18px; }
+.tt-steps li { display: flex; gap: 14px; }
+.tt-n { flex: 0 0 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-size: 14px; font-weight: 600; background: rgba(255,255,255,.08); color: #f4f1ea; }
+.tt-steps h3 { font-size: 16px; font-weight: 600; color: #f4f1ea; margin: 3px 0 4px; }
+.tt-steps p { font-size: 14px; line-height: 1.6; color: rgba(244,241,234,.68); margin: 0; }
+.tt-phone { background: #0b141a; border: 1px solid rgba(255,255,255,.08); border-radius: 22px; padding: 18px 14px; display: grid; gap: 10px; }
+.tt-bubble { background: #1f2c34; color: #e9edef; border-radius: 12px; padding: 12px; font-size: 13.5px; line-height: 1.5; max-width: 92%; }
+.tt-bubble p { margin: 0 0 6px; }
+.tt-meta { font-size: 12px; font-weight: 600; color: #8696a0; }
+.tt-quote { font-style: italic; color: #c9d1d5; }
+.tt-btns { display: grid; gap: 6px; margin-top: 10px; }
+.tt-btns span { display: block; text-align: center; padding: 8px; border-radius: 8px; background: rgba(255,255,255,.06); color: #53bdeb; font-weight: 500; }
+.tt-me { background: #005c4b; justify-self: end; }
+.tt-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+.lp.esp section.tt-intro { padding: 24px; margin-bottom: 24px; }
+.tt-intro h2 { font-size: 22px; font-weight: 600; color: #f4f1ea; margin: 0; }
+.tt-again { background: none; border: 1px solid rgba(255,255,255,.16); color: rgba(244,241,234,.8); border-radius: 999px; padding: 6px 14px; font-size: 13px; cursor: pointer; margin-bottom: 16px; }
