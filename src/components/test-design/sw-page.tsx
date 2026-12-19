@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { PLANS } from "@/lib/config";
 import { METIERS } from "@/lib/metiers";
-import { Count, Echo, Rise, Scramble, useInView, useMagnet } from "./fx";
+import { Count, Echo, Rise, Scramble, useInView } from "./fx";
 import { PointsScene } from "./gl";
 
 /* =================== Contenus (tout le texte produit est ici) =================== */
@@ -16,18 +16,6 @@ const STEPS_LIVE = [
   { t: "Autorisée et publiée", d: "Fiche Google à jour" },
 ];
 
-const LOG_POOL = [
-  "avis 5★ reçu · Le Comptoir · restaurant",
-  "réponse rédigée · ton tu · 212 caractères",
-  "whatsapp envoyé · 3 boutons",
-  "patron : « ajoute qu'on offre le café »",
-  "nouvelle proposition envoyée",
-  "autorisé · réponse publiée sur Google",
-  "avis 2★ reçu · Garage Martin",
-  "contact proposé au client mécontent",
-  "rattrapage historique · 7/10 aujourd'hui",
-  "QR code scanné · nouvel avis 5★",
-];
 
 const PILLARS = [
   { k: "RÉDIGER", d: "Chaque avis reçoit une réponse écrite comme vous parlez, avec votre signature." },
@@ -52,7 +40,6 @@ const FEATURES = [
   { k: "04 · COLLECTE", t: "Plus d'avis, sans tricher", d: "Un QR code au comptoir mène tout client vers votre fiche, sans filtre." },
 ];
 
-const SIDEBAR = ["Vue d'ensemble", "Avis", "File WhatsApp", "Réponses publiées", "QR code", "Fiche de style", "Réglages"];
 
 const INTEG = [
   { n: "Google", d: "Accès gestionnaire à la fiche : lecture des avis et publication des réponses.", on: true },
@@ -69,8 +56,7 @@ const RULES = [
   { t: "Le patron valide chaque réponse", d: "Rien ne part sur Google sans un « Autoriser » sur WhatsApp.", line: 2 },
   { t: "10 réponses par jour au maximum", d: "L'historique est rattrapé sans inonder le téléphone.", line: 5 },
   { t: "Le ton du commerce, toujours", d: "Tutoiement, signature et formules viennent de la fiche de style.", line: 8 },
-  { t: "Les avis négatifs ont une porte de sortie", d: "Un contact est proposé au client mécontent.", line: 10 },
-  { t: "L'accès Google se retire à tout moment", d: "Le rôle de gestionnaire est révocable par le commerçant.", line: 13 },
+  { t: "L'accès Google se retire à tout moment", d: "Le rôle de gestionnaire est révocable par le commerçant.", line: 11 },
 ];
 
 const CONFIG = `# ce qu'Evolutio fait seul, et ce qui attend le patron
@@ -83,8 +69,6 @@ rattrapage:
 ton:
   tutoiement: false
   signature: "Karim"
-avis_negatifs:
-  proposer_contact: "06 •• •• •• ••"
 acces_google:
   role: gestionnaire   # révocable
   mot_de_passe: jamais`;
@@ -102,9 +86,7 @@ const FAQ = [
   { c: "Produit", q: "Que fait Evolutio tout seul ?", a: "Il lit vos nouveaux avis et rédige une réponse dans votre ton. La publication attend toujours votre accord sur WhatsApp." },
   { c: "Produit", q: "Puis-je modifier une réponse ?", a: "Oui. Touchez « Modifier le message » et écrivez ce que vous voulez changer : une nouvelle proposition arrive." },
   { c: "Mise en route", q: "Faut-il installer quelque chose ?", a: "Non. Vous nous ajoutez comme gestionnaire de votre fiche Google et vous donnez un numéro WhatsApp." },
-  { c: "Mise en route", q: "Combien de temps pour démarrer ?", a: "Deux minutes pour l'inscription, puis l'ajout du gestionnaire depuis votre téléphone." },
   { c: "Sécurité", q: "Avez-vous mon mot de passe Google ?", a: "Non. Le rôle de gestionnaire ne donne pas accès à votre compte et se retire quand vous voulez." },
-  { c: "Sécurité", q: "Triez-vous les clients ?", a: "Non. Google l'interdit : chaque client reçoit le même lien vers votre fiche." },
   { c: "Tarifs", q: "L'essai est-il gratuit ?", a: "Oui : vos 10 premiers avis sans réponse sont traités gratuitement, sans carte bancaire." },
   { c: "Tarifs", q: "Puis-je arrêter quand je veux ?", a: "Oui, sans engagement : un message WhatsApp ou un e-mail suffit." },
 ];
@@ -167,46 +149,15 @@ function LiveCard() {
   );
 }
 
-function LogCard() {
-  const [lines, setLines] = useState<{ t: string; m: string; k: number }[]>([]);
-  useEffect(() => {
-    let k = 0;
-    const push = () => {
-      const d = new Date();
-      const t = d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-      setLines((l) => [{ t, m: LOG_POOL[k % LOG_POOL.length], k: k++ }, ...l].slice(0, 5));
-    };
-    push();
-    const id = setInterval(push, 1700);
-    return () => clearInterval(id);
-  }, []);
-  return (
-    <div className="sx-glass sx-log">
-      <div className="sx-ch">
-        <b>Flux d&apos;événements</b>
-        <span className="sx-mono">TOUS LES COMMERCES</span>
-      </div>
-      <ul>
-        {lines.map((l) => (
-          <li key={l.k}>
-            <span>{l.t}</span>
-            {l.m}
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
 function DotChart() {
   const [range, setRange] = useState<Range>("Mois");
   const [hover, setHover] = useState<number | null>(null);
   const [ref, inView] = useInView<HTMLDivElement>(0.3);
   const n = RANGES[range];
-  const cols = range === "Mois" ? 30 : range === "Année" ? 24 : 14;
-  const done = useMemo(() => series(cols, n, 4, 11), [cols, n]);
-  const wait = useMemo(() => series(cols, n + 2, 0, 3), [cols, n]);
-  const ROWS = 16;
+  const cols = range === "Mois" ? 15 : range === "Année" ? 12 : 7;
+  const done = useMemo(() => series(cols, n, 3, 6), [cols, n]);
+  const wait = useMemo(() => series(cols, n + 2, 0, 2), [cols, n]);
+  const ROWS = 10;
   const total = done.reduce((a, b) => a + b, 0) * (range === "Année" ? 40 : range === "Mois" ? 3 : 1);
   return (
     <div ref={ref} className={`sx-card sx-dotchart ${inView ? "in" : ""}`}>
@@ -247,7 +198,7 @@ function DotChart() {
             {hover === c ? (
               <div className="tip">
                 <b>
-                  {range === "Semaine" ? ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"][c % 7] : range === "Mois" ? `${c + 1} déc.` : `Période ${c + 1}`}
+                  {range === "Semaine" ? ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"][c % 7] : range === "Mois" ? `${c * 2 + 1} déc.` : ["Janv.", "Févr.", "Mars", "Avr.", "Mai", "Juin", "Juil.", "Août", "Sept.", "Oct.", "Nov.", "Déc."][c]}
                 </b>
                 <span>
                   <i className="b" /> Publiées {h}
@@ -260,161 +211,19 @@ function DotChart() {
           </div>
         ))}
       </div>
-      <p className="sx-cap">Chaque carré correspond à une réponse. Bleu : publiée, gris : en attente de validation. Données de démonstration.</p>
+      <p className="sx-cap">Chaque carré = une réponse. Exemple de démonstration.</p>
     </div>
-  );
-}
-
-function ValidChart() {
-  const [range, setRange] = useState<"Semaine" | "Mois" | "Année">("Semaine");
-  const [ref, inView] = useInView<HTMLDivElement>(0.3);
-  const n = range === "Semaine" ? 28 : range === "Mois" ? 30 : 36;
-  const a = useMemo(() => series(n, n * 0.3, 4, 14), [n]);
-  const m = useMemo(() => series(n, n * 0.7 + 1, 1, 6), [n]);
-  const mx = Math.max(...a.map((v, i) => v + m[i]));
-  return (
-    <div ref={ref} className={`sx-card sx-valid ${inView ? "in" : ""}`}>
-      <div className="sx-ch">
-        <b>Validations</b>
-      </div>
-      <div className="sx-seg wide" role="tablist" aria-label="Période">
-        {(["Semaine", "Mois", "Année"] as const).map((r) => (
-          <button key={r} role="tab" aria-selected={range === r} className={range === r ? "on" : ""} onClick={() => setRange(r)}>
-            {r}
-          </button>
-        ))}
-      </div>
-      <div className="sx-two">
-        <div>
-          <span className="sx-sub">
-            <i className="b" /> Autorisées
-          </span>
-          <strong>
-            <Count key={`a${range}`} to={a.reduce((x, y) => x + y, 0)} />
-          </strong>
-        </div>
-        <div>
-          <span className="sx-sub">
-            <i className="r" /> Modifiées
-          </span>
-          <strong>
-            <Count key={`m${range}`} to={m.reduce((x, y) => x + y, 0)} />
-          </strong>
-        </div>
-      </div>
-      <div className="sx-stack">
-        {a.map((v, i) => (
-          <div key={`${range}-${i}`} className="c" style={{ transitionDelay: `${i * 0.02}s` }}>
-            <i className="r" style={{ height: `${(m[i] / mx) * 100}%` }} />
-            <i className="b" style={{ height: `${(v / mx) * 100}%` }} />
-          </div>
-        ))}
-      </div>
-      <div className="sx-insight">
-        <b>À retenir</b>
-        <span>Les modifications demandées baissent quand la fiche de style s&apos;affine.</span>
-      </div>
-    </div>
-  );
-}
-
-function Barcode() {
-  const [ref, inView] = useInView<HTMLDivElement>(0.3);
-  const bars = useMemo(
-    () =>
-      Array.from({ length: 150 }, (_, i) => {
-        const h = 30 + 60 * Math.abs(Math.sin(i * 0.37) * Math.cos(i * 0.11)) + (i % 17 === 0 ? 30 : 0);
-        const tone = i > 62 && i < 104 ? "r" : "b";
-        return { h: Math.min(100, h), tone };
-      }),
-    [],
-  );
-  return (
-    <div ref={ref} className={`sx-barcode ${inView ? "in" : ""}`}>
-      {bars.map((b, i) => (
-        <i key={i} className={b.tone} style={{ height: `${b.h}%`, transitionDelay: `${i * 0.006}s` }} />
-      ))}
-      <span className="mk" style={{ left: "41%" }}>
-        À traiter
-      </span>
-    </div>
-  );
-}
-
-function Gauge({ value, max }: { value: number; max: number }) {
-  const [ref, inView] = useInView<HTMLDivElement>(0.4);
-  const L = Math.PI * 70;
-  return (
-    <div ref={ref} className="sx-gauge">
-      <svg viewBox="0 0 180 100" aria-hidden="true">
-        <path d="M20 90 A70 70 0 0 1 160 90" className="bg" />
-        <path d="M20 90 A70 70 0 0 1 160 90" className="fg" style={{ strokeDasharray: L, strokeDashoffset: inView ? L * (1 - value / max) : L }} />
-      </svg>
-      <b>
-        {value}/{max}
-      </b>
-    </div>
-  );
-}
-
-function Graph() {
-  const nodes = [
-    { x: 20, y: 30, t: "Avis 1★" },
-    { x: 150, y: 30, t: "Brouillon" },
-    { x: 280, y: 30, t: "WhatsApp" },
-    { x: 20, y: 100, t: "Avis 4★" },
-    { x: 150, y: 100, t: "Brouillon" },
-    { x: 280, y: 100, t: "Modifier" },
-    { x: 410, y: 65, t: "Publié" },
-    { x: 20, y: 170, t: "QR code" },
-    { x: 150, y: 170, t: "Avis 5★" },
-    { x: 280, y: 170, t: "Autoriser" },
-  ];
-  const links = [
-    [0, 1],
-    [1, 2],
-    [2, 6],
-    [3, 4],
-    [4, 5],
-    [5, 4],
-    [5, 6],
-    [7, 8],
-    [8, 9],
-    [9, 6],
-  ];
-  return (
-    <svg className="sx-graph" viewBox="0 0 520 210" aria-label="Chemin des avis jusqu'à la publication">
-      {links.map(([a, b], i) => {
-        const A = nodes[a];
-        const B = nodes[b];
-        const x1 = A.x + 90;
-        const y1 = A.y + 13;
-        const x2 = B.x;
-        const y2 = B.y + 13;
-        const mx = (x1 + x2) / 2;
-        const d = a === 5 && b === 4 ? `M${A.x} ${A.y + 26} C ${A.x - 20} ${A.y + 50}, ${B.x + 110} ${B.y + 50}, ${B.x + 90} ${B.y + 26}` : `M${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}`;
-        return (
-          <g key={i}>
-            <path d={d} className="ln" />
-            <path d={d} className="fl" style={{ animationDelay: `${i * 0.35}s` }} />
-          </g>
-        );
-      })}
-      {nodes.map((n, i) => (
-        <g key={i} transform={`translate(${n.x} ${n.y})`} className={n.t === "Publié" ? "nd end" : "nd"}>
-          <rect width="90" height="26" rx="6" />
-          <circle cx="12" cy="13" r="3" />
-          <text x="22" y="17">
-            {n.t}
-          </text>
-        </g>
-      ))}
-    </svg>
   );
 }
 
 function AppFrame() {
   const [side, setSide] = useState(0);
+  const items = ["Vue d'ensemble", "Avis", "WhatsApp", "QR code"];
+  const reviews = [
+    { s: 2, n: "Julie M.", t: "Coupe correcte, mais attente trop longue.", st: "À valider", tone: "warn" },
+    { s: 5, n: "Thomas", t: "Toujours aussi bien, merci Karim !", st: "Publiée", tone: "ok" },
+    { s: 4, n: "Nadia", t: "Très bon accueil, un peu cher.", st: "Publiée", tone: "ok" },
+  ];
   return (
     <div className="sx-app">
       <aside>
@@ -425,42 +234,26 @@ function AppFrame() {
             <span>Villeurbanne</span>
           </div>
         </div>
-        {SIDEBAR.map((s, i) => (
+        {items.map((s, i) => (
           <button key={s} className={side === i ? "on" : ""} onClick={() => setSide(i)}>
             <i />
             {s}
-            {i === 2 ? <em>2</em> : null}
+            {i === 2 ? <em>1</em> : null}
           </button>
         ))}
-        <div className="agents">
-          <span className="sx-mono">ÉTAT</span>
-          <p>
-            <i className="ok" /> Google connecté
-          </p>
-          <p>
-            <i className="ok" /> WhatsApp actif
-          </p>
-          <p>
-            <i className="warn" /> 2 réponses en attente
-          </p>
-        </div>
       </aside>
       <div className="main">
-        <div className="top">
-          <span>Mon espace · {SIDEBAR[side]}</span>
-          <div className="search">Rechercher un avis…</div>
-        </div>
-        <h4>Votre fiche</h4>
+        <h4>Votre fiche Google</h4>
         <div className="kpi3">
           {[
-            { k: "Avis répondus", v: 184, p: 100, tone: "b" },
-            { k: "Note Google", v: 4.6, p: 92, tone: "b", d: 1 },
-            { k: "À valider", v: 2, p: 18, tone: "r" },
+            { k: "Note Google", v: 4.6, d: 1, p: 92, tone: "b" },
+            { k: "Avis répondus", v: 100, suf: " %", p: 100, tone: "b" },
+            { k: "À valider sur WhatsApp", v: 1, p: 10, tone: "r" },
           ].map((k) => (
             <div key={k.k}>
               <span className="sx-sub">{k.k}</span>
               <strong>
-                <Count to={k.v} decimals={k.d ?? 0} />
+                <Count to={k.v} decimals={k.d ?? 0} suffix={k.suf ?? ""} />
               </strong>
               <div className={`kbar ${k.tone}`}>
                 <i style={{ width: `${k.p}%` }} />
@@ -470,32 +263,20 @@ function AppFrame() {
         </div>
         <div className="panel">
           <div className="ph">
-            <span>Avis des 150 derniers jours</span>
-            <span className="sx-mono">BLEU · RÉPONDU   ROUGE · À TRAITER</span>
+            <span>Derniers avis</span>
           </div>
-          <Barcode />
-        </div>
-        <div className="row2">
-          <div className="panel">
-            <div className="ph">
-              <span>Mise en route</span>
-            </div>
-            <Gauge value={3} max={5} />
-            <ul className="todo">
-              <li className="ok">Inscription</li>
-              <li className="ok">Accès gestionnaire</li>
-              <li className="ok">WhatsApp vérifié</li>
-              <li>Fiche de style relue</li>
-              <li>QR code imprimé</li>
-            </ul>
-          </div>
-          <div className="panel">
-            <div className="ph">
-              <span>Chemin des avis</span>
-              <span className="sx-mono">EN DIRECT</span>
-            </div>
-            <Graph />
-          </div>
+          <ul className="rv">
+            {reviews.map((r) => (
+              <li key={r.n}>
+                <span className="stars">{"★".repeat(r.s)}<span>{"★".repeat(5 - r.s)}</span></span>
+                <div>
+                  <b>{r.n}</b>
+                  <span>{r.t}</span>
+                </div>
+                <em className={r.tone}>{r.st}</em>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </div>
@@ -503,65 +284,20 @@ function AppFrame() {
 }
 
 function Integrations() {
-  const COLS = 11;
-  const ROWS = 3;
-  const cells = useMemo(() => {
-    const out: { n: string; d: string; on: boolean }[] = [];
-    const total = COLS * ROWS;
-    const start = COLS + Math.floor((COLS - INTEG.length) / 2);
-    for (let i = 0; i < total; i++) {
-      const k = i - start;
-      out.push(k >= 0 && k < INTEG.length ? INTEG[k] : { n: "", d: "", on: false });
-    }
-    return out;
-  }, []);
-  const first = COLS + Math.floor((COLS - INTEG.length) / 2);
-  const [focus, setFocus] = useState(first + 1);
-  const gridRef = useRef<HTMLDivElement>(null);
-  const onMove = (e: React.PointerEvent) => {
-    const g = gridRef.current;
-    if (!g) return;
-    const r = g.getBoundingClientRect();
-    const col = Math.min(COLS - 2, Math.max(1, Math.floor(((e.clientX - r.left) / r.width) * COLS)));
-    const row = Math.min(ROWS - 1, Math.max(0, Math.floor(((e.clientY - r.top) / r.height) * ROWS)));
-    setFocus(row * COLS + col);
-  };
-  const fRow = Math.floor(focus / COLS);
-  const fCol = focus % COLS;
-  const cur = cells[focus];
+  const [focus, setFocus] = useState(1);
+  const cur = INTEG[focus];
   return (
     <div className="sx-int-wrap">
-      <span className="sx-pillb">
-        <i /> {INTEG.length} briques connectées
-      </span>
-      <div className="sx-int" ref={gridRef} onPointerMove={onMove} style={{ gridTemplateColumns: `repeat(${COLS}, 1fr)` }}>
-        {cells.map((c, i) => {
-          const r = Math.floor(i / COLS);
-          const inLens = r === fRow && Math.abs((i % COLS) - fCol) <= 1;
-          return (
-            <button
-              key={i}
-              className={`ic ${c.n ? "real" : ""} ${inLens ? "lens" : ""} ${i === focus ? "center" : ""}`}
-              onFocus={() => setFocus(Math.min(Math.max(i, r * COLS + 1), r * COLS + COLS - 2))}
-              aria-label={c.n || "Bientôt"}
-              tabIndex={c.n ? 0 : -1}
-            >
-              <span>{c.n ? c.n.slice(0, 2) : "·"}</span>
-              {c.n && inLens ? <em>{c.n}</em> : null}
-              {c.on ? <b className="st" /> : null}
-            </button>
-          );
-        })}
-        <div className="glass" style={{ left: `${((fCol - 1) / COLS) * 100}%`, top: `${(fRow / ROWS) * 100}%`, width: `${(3 / COLS) * 100}%`, height: `${100 / ROWS}%` }} />
+      <div className="sx-int" style={{ gridTemplateColumns: `repeat(${INTEG.length}, 1fr)` }} onMouseLeave={() => undefined}>
+        {INTEG.map((c, i) => (
+          <button key={c.n} className={`ic ${i === focus ? "center" : ""}`} onMouseEnter={() => setFocus(i)} onFocus={() => setFocus(i)} onClick={() => setFocus(i)} aria-pressed={i === focus}>
+            <span>{c.n}</span>
+            <b className="st" />
+          </button>
+        ))}
       </div>
       <p className="sx-int-cap" aria-live="polite">
-        {cur.n ? (
-          <>
-            <b>{cur.n}</b> · <span className="ok">Connecté</span> · {cur.d}
-          </>
-        ) : (
-          <>Survolez une brique pour voir ce qu&apos;Evolutio en fait.</>
-        )}
+        <b>{cur.n}</b> · <span className="ok">Connecté</span> · {cur.d}
       </p>
     </div>
   );
@@ -569,39 +305,22 @@ function Integrations() {
 
 function Guardrails() {
   const [active, setActive] = useState(0);
-  const [typed, setTyped] = useState(0);
-  const [ref, inView] = useInView<HTMLDivElement>(0.3);
   const [copied, setCopied] = useState(false);
-  const [paused, setPaused] = useState(false);
-  useEffect(() => {
-    if (!inView) return;
-    const id = setInterval(() => setTyped((t) => (t >= CONFIG.length ? t : t + 7)), 16);
-    return () => clearInterval(id);
-  }, [inView]);
-  useEffect(() => {
-    if (!inView || paused) return;
-    const id = setInterval(() => setActive((a) => (a + 1) % RULES.length), 3600);
-    return () => clearInterval(id);
-  }, [inView, paused]);
-  const shown = CONFIG.slice(0, typed).split("\n");
+  const shown = CONFIG.split("\n");
   return (
-    <div ref={ref} className="sx-guard">
+    <div className="sx-guard">
       <ol>
         {RULES.map((r, i) => (
           <li key={r.t}>
             <button
               className={active === i ? "on" : ""}
-              onClick={() => {
-                setActive(i);
-                setPaused(true);
-              }}
+              onClick={() => setActive(i)}
             >
               <span className="n">{String(i + 1).padStart(2, "0")}</span>
               <span>
                 <b>{r.t}</b>
                 <span>{r.d}</span>
               </span>
-              {active === i && !paused ? <i className="prog" /> : null}
             </button>
           </li>
         ))}
@@ -627,7 +346,6 @@ function Guardrails() {
             <span key={i} className={i === RULES[active].line || i === RULES[active].line + 1 ? "hl" : ""}>
               <em>{i + 1}</em>
               {l}
-              {i === shown.length - 1 && typed < CONFIG.length ? <u /> : null}
               {"\n"}
             </span>
           ))}
@@ -639,16 +357,9 @@ function Guardrails() {
 
 function Cases() {
   const [i, setI] = useState(0);
-  const [ref, inView] = useInView<HTMLDivElement>(0.3);
-  const [stop, setStop] = useState(false);
-  useEffect(() => {
-    if (!inView || stop) return;
-    const id = setInterval(() => setI((x) => (x + 1) % CASES.length), 5000);
-    return () => clearInterval(id);
-  }, [inView, stop]);
   const c = CASES[i];
   return (
-    <div ref={ref} className="sx-cases">
+    <div className="sx-cases">
       <div className="sel" role="tablist" aria-label="Métier">
         {CASES.map((x, k) => (
           <button
@@ -656,14 +367,10 @@ function Cases() {
             role="tab"
             aria-selected={k === i}
             className={k === i ? "on" : ""}
-            onClick={() => {
-              setI(k);
-              setStop(true);
-            }}
+            onClick={() => setI(k)}
           >
             <span className="lg">{x.n.slice(0, 1)}</span>
             {x.n}
-            {k === i && !stop && inView ? <i className="prog" key={i} /> : null}
           </button>
         ))}
       </div>
@@ -682,7 +389,7 @@ function Cases() {
           <span className="sx-mono">AVIS CLIENT</span>
           <p className="q">« {c.q} »</p>
           <span className="sx-mono">RÉPONSE PROPOSÉE SUR WHATSAPP</span>
-          <Echo as="p" text={c.r} className="r" />
+          <p className="r">{c.r}</p>
         </blockquote>
       </div>
       <p className="sx-cap">Exemples illustratifs par métier, pas des témoignages clients.</p>
@@ -781,7 +488,6 @@ function Faq() {
 /* =================== Page =================== */
 
 export function SwPage() {
-  useMagnet();
   const [scrolled, setScrolled] = useState(false);
   const [prog, setProg] = useState(0);
   useEffect(() => {
@@ -799,7 +505,6 @@ export function SwPage() {
   return (
     <div className="sx">
       <div className="sx-progress" style={{ transform: `scaleX(${prog})` }} aria-hidden="true" />
-      <div className="sx-spot" aria-hidden="true" />
 
       <header className={`sx-nav ${scrolled ? "solid" : ""}`}>
         <div className="sx-w row">
@@ -884,9 +589,6 @@ export function SwPage() {
               <Rise delay={0.1} className="float a">
                 <LiveCard />
               </Rise>
-              <Rise delay={0.3} className="float b">
-                <LogCard />
-              </Rise>
             </div>
           </div>
         </section>
@@ -912,29 +614,17 @@ export function SwPage() {
                 </Rise>
               </div>
               <div className="cell chart">
-                <span className="sx-node">Rédiger</span>
-                <i className="sx-wire" />
                 <DotChart />
               </div>
             </div>
             <div className="grid-b">
-              <div className="cell">
-                <span className="sx-node">Valider</span>
-                <i className="sx-wire" />
-                <ValidChart />
-              </div>
-              <div className="cell glow">
-                <div className="aurora" aria-hidden="true" />
-              </div>
-              <div className="feat">
-                {FEATURES.map((f, i) => (
-                  <Rise key={f.k} delay={i * 0.08} className="f">
-                    <Scramble text={f.k} className="sx-mono blue" />
-                    <Echo as="h3" text={f.t} />
-                    <p>{f.d}</p>
-                  </Rise>
-                ))}
-              </div>
+              {FEATURES.map((f, i) => (
+                <Rise key={f.k} delay={i * 0.06} className="f">
+                  <span className="sx-mono blue">{f.k}</span>
+                  <h3>{f.t}</h3>
+                  <p>{f.d}</p>
+                </Rise>
+              ))}
             </div>
           </div>
         </section>

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
+import { LAND_BITS, LAND_H, LAND_W } from "./land-mask";
 
 export type SceneKind = "mountain" | "globe" | "dome";
 
@@ -20,10 +21,9 @@ void main(){
   p.y += sin(p.z*3.1 - uTime*0.7) * 0.01 * uWave;
   vec4 mv = modelViewMatrix * vec4(p,1.0);
   gl_Position = projectionMatrix * mv;
-  float tw = 0.65 + 0.35*sin(uTime*2.0 + aSeed*40.0);
-  vTw = tw;
+  vTw = 0.9 + 0.1*sin(uTime*1.5 + aSeed*40.0);
   vB = aB;
-  gl_PointSize = uSize * uPix * (0.55 + aB*1.6) * (0.85 + 0.3*tw) / -mv.z;
+  gl_PointSize = max(1.0, uSize * uPix * (0.6 + aB*0.9) / -mv.z);
 }`;
 
 const FRAG = `
@@ -37,9 +37,9 @@ void main(){
   vec2 c = gl_PointCoord - 0.5;
   float d = length(c);
   if(d > 0.5) discard;
-  float a = smoothstep(0.5, 0.0, d);
+  float a = 1.0 - smoothstep(0.32, 0.5, d);
   vec3 col = mix(uLow, uHigh, clamp(vB,0.0,1.0));
-  gl_FragColor = vec4(col * (0.35 + vB*1.4) * vTw, a * uAlpha * (0.25 + vB));
+  gl_FragColor = vec4(col * (0.55 + vB*0.9) * vTw, a * uAlpha * (0.18 + vB*0.9));
 }`;
 
 function mountainHeight(x: number, z: number) {
@@ -53,12 +53,27 @@ function mountainHeight(x: number, z: number) {
   return cone + crater - pit + ridges + noise;
 }
 
+let MASK: Uint8Array | null = null;
+function isLand(x: number, y: number, z: number) {
+  if (!MASK) {
+    const bin = atob(LAND_BITS);
+    MASK = new Uint8Array(bin.length);
+    for (let k = 0; k < bin.length; k++) MASK[k] = bin.charCodeAt(k);
+  }
+  const lat = Math.asin(Math.max(-1, Math.min(1, y)));
+  const lon = Math.atan2(-z, x);
+  const px = Math.min(LAND_W - 1, Math.floor(((lon + Math.PI) / (2 * Math.PI)) * LAND_W));
+  const py = Math.min(LAND_H - 1, Math.floor(((Math.PI / 2 - lat) / Math.PI) * LAND_H));
+  const idx = py * LAND_W + px;
+  return (MASK[idx >> 3] >> (idx & 7)) & 1;
+}
+
 function build(kind: SceneKind) {
   const pos: number[] = [];
   const b: number[] = [];
   const seed: number[] = [];
   if (kind === "mountain") {
-    const N = 260;
+    const N = 330;
     const S = 3.4;
     for (let i = 0; i < N; i++) {
       for (let j = 0; j < N; j++) {
@@ -69,32 +84,25 @@ function build(kind: SceneKind) {
         const g = Math.hypot(mountainHeight(x + e, z) - y, mountainHeight(x, z + e) - y) / e;
         const crest = Math.exp(-Math.pow((y - 1.56) / 0.1, 2));
         const bright = Math.min(1, Math.max(0, (y - 0.3) * 0.4 + Math.max(0, g - 1.1) * 0.25 + crest * 0.9));
-        if (y < 0.03 && Math.random() < 0.55) continue;
+        if (y < 0.05 && Math.random() < 0.7) continue;
         pos.push(x, y, z);
         b.push(bright * (0.7 + Math.random() * 0.3));
         seed.push(Math.random());
       }
     }
-  } else if (kind === "globe") {
-    const N = 9000;
-    for (let i = 0; i < N; i++) {
-      const y = 1 - (i / (N - 1)) * 2;
-      const r = Math.sqrt(1 - y * y);
-      const th = i * 2.399963;
-      pos.push(Math.cos(th) * r, y, Math.sin(th) * r);
-      const land = Math.sin(th * 3.0 + y * 4.0) * Math.cos(y * 5.0 - th) > 0.15 ? 1 : 0;
-      b.push(land ? 0.55 + Math.random() * 0.45 : 0.12 + Math.random() * 0.12);
-      seed.push(Math.random());
-    }
   } else {
-    const N = 16000;
+    const N = kind === "globe" ? 40000 : 120000;
+    const top = kind === "dome";
     for (let i = 0; i < N; i++) {
-      const y = 1 - (i / (N - 1));
-      const r = Math.sqrt(1 - y * y);
+      const y = top ? 1 - i / (N - 1) : 1 - (i / (N - 1)) * 2;
+      const r = Math.sqrt(Math.max(0, 1 - y * y));
       const th = i * 2.399963;
-      pos.push(Math.cos(th) * r, y, Math.sin(th) * r);
-      const speck = Math.random() < 0.06 ? 0.85 + Math.random() * 0.15 : 0.12 + Math.random() * 0.18;
-      b.push(speck);
+      const x = Math.cos(th) * r;
+      const z = Math.sin(th) * r;
+      const onLand = isLand(x, y, z) === 1;
+      if (!onLand && i % 4 !== 0) continue;
+      pos.push(x, y, z);
+      b.push(onLand ? 0.75 + Math.random() * 0.25 : 0.06);
       seed.push(Math.random());
     }
   }
@@ -117,12 +125,12 @@ export function PointsScene({ kind, className }: { kind: SceneKind; className?: 
     if (!el) return;
     let renderer: THREE.WebGLRenderer;
     try {
-      renderer = new THREE.WebGLRenderer({ antialias: false, alpha: true, powerPreference: "high-performance" });
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
     } catch {
       return;
     }
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const pix = Math.min(window.devicePixelRatio || 1, 2);
+    const pix = Math.min(Math.max(window.devicePixelRatio || 1, 1.5), 2);
     renderer.setPixelRatio(pix);
     el.appendChild(renderer.domElement);
 
@@ -130,9 +138,9 @@ export function PointsScene({ kind, className }: { kind: SceneKind; className?: 
     const camera = new THREE.PerspectiveCamera(kind === "dome" ? 38 : 42, 1, 0.05, 50);
     const geo = build(kind);
     const colors = {
-      mountain: [new THREE.Color("#1a46ff"), new THREE.Color("#8fc0ff")],
-      globe: [new THREE.Color("#4a3b7a"), new THREE.Color("#ffd9ee")],
-      dome: [new THREE.Color("#1b3fd6"), new THREE.Color("#cfe6ff")],
+      mountain: [new THREE.Color("#2050ff"), new THREE.Color("#a9d0ff")],
+      globe: [new THREE.Color("#3a5bd0"), new THREE.Color("#dbe9ff")],
+      dome: [new THREE.Color("#5c86ff"), new THREE.Color("#ffffff")],
     }[kind];
     const mat = new THREE.ShaderMaterial({
       vertexShader: VERT,
@@ -142,9 +150,9 @@ export function PointsScene({ kind, className }: { kind: SceneKind; className?: 
       blending: THREE.AdditiveBlending,
       uniforms: {
         uTime: { value: 0 },
-        uSize: { value: kind === "mountain" ? 9 : kind === "globe" ? 7 : 16 },
+        uSize: { value: kind === "mountain" ? 6 : kind === "globe" ? 4.5 : 9 },
         uPix: { value: pix },
-        uWave: { value: kind === "mountain" ? 1 : 0.3 },
+        uWave: { value: kind === "mountain" ? 0.6 : 0 },
         uLow: { value: colors[0] },
         uHigh: { value: colors[1] },
         uAlpha: { value: 1 },
@@ -197,16 +205,16 @@ export function PointsScene({ kind, className }: { kind: SceneKind; className?: 
       const r = el.getBoundingClientRect();
       const prog = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height)));
       if (kind === "mountain") {
-        group.rotation.y = t * 0.06 + mouse.x * 0.25 + prog * 0.8;
+        group.rotation.y = t * 0.035 + mouse.x * 0.12 + prog * 0.5;
         const dist = 3.3 - prog * 0.9;
         camera.position.set(0.9 + mouse.x * 0.15, 1.05 + prog * 0.8 - mouse.y * 0.12, dist);
         camera.lookAt(0.15, 0.95 + prog * 0.3, 0);
         group.position.x = 0.95;
       } else if (kind === "globe") {
-        group.rotation.y = t * 0.15 + mouse.x * 0.4;
-        group.rotation.x = 0.25 + mouse.y * 0.2;
+        group.rotation.y = -1.75 + t * 0.06 + mouse.x * 0.2;
+        group.rotation.x = 0.35 + mouse.y * 0.1;
       } else {
-        group.rotation.y = t * 0.035 + mouse.x * 0.12;
+        group.rotation.y = -1.75 + t * 0.025 + mouse.x * 0.08;
         camera.position.y = 2.1 - mouse.y * 0.1;
       }
       renderer.render(scene, camera);

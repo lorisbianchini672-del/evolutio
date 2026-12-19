@@ -24,53 +24,16 @@ export function useInView<T extends HTMLElement>(threshold = 0.25) {
   return [ref, inView] as const;
 }
 
-/** Titre avec échos : deux copies fantômes décalées qui se fondent dans le texte à l'apparition. */
+/** Titre qui apparaît en montant doucement, sans flou. */
 export function Echo({ as = "h2", text, className = "" }: { as?: "h1" | "h2" | "h3" | "p"; text: string; className?: string }) {
   const [ref, inView] = useInView<HTMLElement>(0.3);
-  return createElement(
-    as,
-    { ref, className: `sx-echo ${inView ? "in" : ""} ${className}`, "aria-label": text },
-    <>
-      <span className="e0" aria-hidden="true">
-        {text}
-      </span>
-      <span className="e1" aria-hidden="true">
-        {text}
-      </span>
-      <span className="e2" aria-hidden="true">
-        {text}
-      </span>
-    </>,
-  );
+  return createElement(as, { ref, className: `sx-echo ${inView ? "in" : ""} ${className}` }, text);
 }
 
-const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#/·";
 
-/** Étiquette en police machine dont les lettres défilent avant de se poser. */
+/** Étiquette en police machine. */
 export function Scramble({ text, className = "" }: { text: string; className?: string }) {
-  const [ref, inView] = useInView<HTMLSpanElement>(0.5);
-  const [out, setOut] = useState(text);
-  useEffect(() => {
-    if (!inView || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let frame = 0;
-    const total = 18;
-    const id = setInterval(() => {
-      frame++;
-      setOut(
-        text
-          .split("")
-          .map((c, i) => (c === " " || i < (frame / total) * text.length ? c : GLYPHS[Math.floor(Math.random() * GLYPHS.length)]))
-          .join(""),
-      );
-      if (frame >= total) clearInterval(id);
-    }, 40);
-    return () => clearInterval(id);
-  }, [inView, text]);
-  return (
-    <span ref={ref} className={className} aria-label={text}>
-      <span aria-hidden="true">{out}</span>
-    </span>
-  );
+  return <span className={className}>{text}</span>;
 }
 
 /** Nombre qui compte jusqu'à sa valeur quand il apparaît. */
