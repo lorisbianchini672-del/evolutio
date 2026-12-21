@@ -41,8 +41,8 @@ export type Plan = {
 export const PLANS: Record<PlanId, Plan> = {
   essentiel: {
     id: "essentiel",
-    name: "Essentiel",
-    priceEur: 19,
+    name: "Evolutio",
+    priceEur: 12,
     priceEnv: "STRIPE_PRICE_ESSENTIEL",
     maxLocations: 1,
     emailRequestsPerMonth: 30,
@@ -84,6 +84,10 @@ export const PLANS: Record<PlanId, Plan> = {
 };
 
 export const PLAN_IDS = Object.keys(PLANS) as PlanId[];
+
+/** Offre publique : un seul tarif. Pro et Multi restent en interne (anciens abonnements). */
+export const PUBLIC_PLAN_IDS: PlanId[] = ["essentiel"];
+export const PUBLIC_PLAN = PLANS.essentiel;
 
 export function isPlanId(value: unknown): value is PlanId {
   return typeof value === "string" && value in PLANS;

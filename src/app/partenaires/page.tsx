@@ -37,8 +37,8 @@ export default function PartnersPage() {
               <div>
                 <b>Plusieurs établissements, un seul compte</b>
                 <p>
-                  La formule {PLANS.multi.name} regroupe les fiches, les avis et les analyses de plusieurs établissements, avec
-                  un comparatif entre eux.
+                  Chaque établissement a son abonnement à {PLANS.essentiel.priceEur} € HT par mois, et toutes les fiches se suivent
+                  depuis le même compte.
                 </p>
               </div>
               <div>

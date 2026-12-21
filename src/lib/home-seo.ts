@@ -1,4 +1,4 @@
-import { APP_NAME, PLAN_IDS, PLANS, siteUrl } from "@/lib/config";
+import { APP_NAME, PLANS, PUBLIC_PLAN_IDS, siteUrl } from "@/lib/config";
 
 // FAQ de l'accueil (affichée sur la page et reprise dans les données structurées pour Google).
 export const FAQ_FR = [
@@ -33,7 +33,7 @@ export function homeJsonLd(lang: "fr" | "en"): string {
       operatingSystem: "Web",
       inLanguage: lang,
       url: lang === "en" ? `${base}/en` : base,
-      offers: PLAN_IDS.map((id) => ({ "@type": "Offer", name: PLANS[id].name, price: String(PLANS[id].priceEur), priceCurrency: "EUR" })),
+      offers: PUBLIC_PLAN_IDS.map((id) => ({ "@type": "Offer", name: PLANS[id].name, price: String(PLANS[id].priceEur), priceCurrency: "EUR" })),
     },
     {
       "@context": "https://schema.org",

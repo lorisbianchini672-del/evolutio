@@ -171,10 +171,10 @@ export default async function SetupPage({ searchParams }: { searchParams: Promis
             {stripe.keyPresent && (
               <form action={stripeCatalogAction} className="space-y-2">
                 <SubmitButton className={stripe.catalogReady ? "btn btn-secondary" : "btn btn-primary"}>
-                  {stripe.catalogReady ? "Revérifier les formules dans Stripe" : "Créer les 3 formules dans Stripe"}
+                  {stripe.catalogReady ? "Revérifier les formules dans Stripe" : "Créer la formule dans Stripe"}
                 </SubmitButton>
                 <p className="hint">
-                  Crée Essentiel (19 €), Pro (39 €), Multi (79 €) et la page de gestion d&apos;abonnement. Rien n&apos;est
+                  Crée la formule Evolutio (12 €) et la page de gestion d&apos;abonnement. Rien n&apos;est
                   créé deux fois.
                 </p>
               </form>

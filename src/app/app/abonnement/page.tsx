@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import { Notice } from "@/components/notice";
 import { SubmitButton } from "@/components/submit-button";
-import { billingEnabled, PLAN_IDS, PLANS, TRIAL_DAYS } from "@/lib/config";
+import { billingEnabled, PLANS, PUBLIC_PLAN_IDS, TRIAL_DAYS } from "@/lib/config";
 import { statusLabel } from "@/lib/entitlement";
 import { requireAccount } from "@/lib/session";
 import { getStripe, syncSubscription } from "@/lib/stripe";
@@ -79,8 +79,8 @@ export default async function BillingPage({
           </section>
 
           {!hasSubscription && (
-            <div className="grid gap-4 md:grid-cols-3">
-              {PLAN_IDS.map((id) => {
+            <div className="grid max-w-md gap-4">
+              {PUBLIC_PLAN_IDS.map((id) => {
                 const plan = PLANS[id];
                 return (
                   <form key={id} action={checkoutAction} className="card flex flex-col gap-4">

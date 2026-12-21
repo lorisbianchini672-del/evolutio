@@ -238,7 +238,7 @@ export const METIERS: Metier[] = [
     faq: [
       { q: "Je n'ai pas de local, ça marche quand même ?", a: "Oui, dès que vous avez une fiche Google, même sans adresse affichée." },
       { q: "Et pour plusieurs métiers sur la même fiche ?", a: "Une fiche, un réglage : la réponse s'adapte à ce que dit chaque avis." },
-      { q: "Combien ça coûte ?", a: "À partir de 19 € HT par mois, avec 14 jours d'essai sans carte bancaire." },
+      { q: "Combien ça coûte ?", a: "12 € HT par mois, tout compris, avec 14 jours d'essai sans carte bancaire." },
     ],
   },
 ];

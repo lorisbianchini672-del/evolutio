@@ -7,7 +7,7 @@ import { LandingMotion } from "@/components/landing/motion";
 import { LiveDemo } from "@/components/landing/live-demo";
 import { Story } from "@/components/landing/story";
 import { LogoMark } from "@/components/logo-mark";
-import { APP_NAME, PLAN_IDS, PLANS, siteUrl, supportWhatsappUrl, TRIAL_DAYS, type PlanId } from "@/lib/config";
+import { APP_NAME, PLANS, PUBLIC_PLAN_IDS, siteUrl, supportWhatsappUrl, TRIAL_DAYS, type PlanId } from "@/lib/config";
 import { TESTIMONIALS } from "@/lib/testimonials";
 
 export type Lang = "fr" | "en";
@@ -212,7 +212,7 @@ function homeJsonLd(lang: Lang, faq: { q: string; a: string }[]): string {
       operatingSystem: "Web, iOS, Android",
       inLanguage: lang,
       url: lang === "en" ? `${base}/en` : base,
-      offers: PLAN_IDS.map((id) => ({
+      offers: PUBLIC_PLAN_IDS.map((id) => ({
         "@type": "Offer",
         name: PLANS[id].name,
         price: String(PLANS[id].priceEur),
@@ -431,7 +431,7 @@ export function LandingPage({ lang = "fr" }: { lang?: Lang }) {
               <p className="lx-sub">{c.priceSub}</p>
             </header>
             <div className="lx-plans">
-              {PLAN_IDS.map((id, i) => {
+              {PUBLIC_PLAN_IDS.map((id, i) => {
                 const plan = PLANS[id];
                 const hot = id === "pro";
                 const features = (c.planFeatures?.[id] ?? plan.features).slice(0, 4);

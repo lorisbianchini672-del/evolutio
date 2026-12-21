@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { APP_NAME, PLAN_IDS, PLANS } from "@/lib/config";
+import { APP_NAME, PLANS, PUBLIC_PLAN_IDS } from "@/lib/config";
 import { legalInfo } from "@/lib/legal";
 
 export const metadata: Metadata = { title: "Conditions générales de vente" };
@@ -37,7 +37,7 @@ export default function TermsPage() {
 
       <h2>4. Prix et paiement</h2>
       <ul>
-        {PLAN_IDS.map((id) => (
+        {PUBLIC_PLAN_IDS.map((id) => (
           <li key={id}>
             {PLANS[id].name} : {PLANS[id].priceEur} € HT par mois
           </li>

@@ -114,7 +114,7 @@ export default async function MetierPage({ params }: { params: Promise<{ metier:
 
       <aside className="guide-cta">
         <p>
-          <strong>À partir de {PLANS.essentiel.priceEur} € HT par mois.</strong> {TRIAL_DAYS} jours d&apos;essai sans carte bancaire, sans
+          <strong>{PLANS.essentiel.priceEur} € HT par mois, tout compris.</strong> {TRIAL_DAYS} jours d&apos;essai sans carte bancaire, sans
           engagement.
         </p>
         <Link href="/commencer" className="btn btn-light">

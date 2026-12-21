@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { PLANS, PLAN_IDS, supportWhatsappUrl } from "@/lib/config";
+import { PLANS, PUBLIC_PLAN_IDS, supportWhatsappUrl } from "@/lib/config";
 
 /*
   Parcours d'essai gratuit, interface seule (pas encore relié au bot) :
@@ -238,7 +238,7 @@ export function Trial() {
             Pour la suite de vos avis sans réponse et pour chaque nouvel avis qui arrive sur votre fiche Google, choisissez votre abonnement. Sans engagement, résiliable à tout moment.
           </p>
           <div className="tr-plans">
-            {PLAN_IDS.map((id) => {
+            {PUBLIC_PLAN_IDS.map((id) => {
               const plan = PLANS[id];
               const wa = supportWhatsappUrl(`Bonjour, je souhaite souscrire à l'offre ${plan.name} d'Evolutio${state.business ? ` pour ${state.business}` : ""}.`);
               return (

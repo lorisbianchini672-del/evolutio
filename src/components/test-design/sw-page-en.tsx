@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { PLANS } from "@/lib/config";
+import { PUBLIC_PLAN } from "@/lib/config";
 import { Chev, SxFooter, SxNav } from "@/components/sx/chrome";
 import { METIERS } from "@/lib/metiers";
 import { Count, Echo, Rise, Scramble, useInView } from "./fx";
@@ -88,12 +88,6 @@ const CASES = [
 ];
 
 const FAQ = FAQ_EN;
-
-const PLAN_LINES: Record<string, string[]> = {
-  essentiel: ["1 location", "Replies in your tone", "WhatsApp approval", "Review QR code", "Tracking space"],
-  pro: ["Everything in Essential", "Backlog catch-up", "Monthly review goal", "Priority support"],
-  multi: ["Everything in Pro", "Up to 5 locations", "One WhatsApp number per team", "Grouped tracking"],
-};
 
 /* =================== Petits éléments =================== */
 
@@ -395,49 +389,6 @@ function Cases() {
   );
 }
 
-function PriceRamp() {
-  const ref = useRef<HTMLCanvasElement>(null);
-  const [wrap, inView] = useInView<HTMLDivElement>(0.3);
-  useEffect(() => {
-    const c = ref.current;
-    if (!c || !inView) return;
-    const ctx = c.getContext("2d");
-    if (!ctx) return;
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
-    const w = c.clientWidth;
-    const h = c.clientHeight;
-    c.width = w * dpr;
-    c.height = h * dpr;
-    ctx.scale(dpr, dpr);
-    const S = 5;
-    let raf = 0;
-    const t0 = performance.now();
-    const draw = (t: number) => {
-      const k = Math.min(1, (t - t0) / 1600);
-      ctx.clearRect(0, 0, w, h);
-      for (let x = 0; x < w; x += S) {
-        const u = x / w;
-        const curve = 0.12 + Math.pow(u, 2.1) * 0.88;
-        const top = h - curve * h * Math.min(1, k * 1.3 - u * 0.3 + 0.3);
-        for (let y = h - S; y >= Math.max(0, top); y -= S) {
-          const third = u < 1 / 3 ? 0 : u < 2 / 3 ? 1 : 2;
-          const a = 0.35 + 0.65 * ((h - y) / h);
-          ctx.fillStyle = third === 0 ? `rgba(150,160,190,${a * 0.55})` : third === 1 ? `rgba(40,100,255,${a})` : `rgba(235,240,255,${a})`;
-          ctx.fillRect(x, y, S - 1.6, S - 1.6);
-        }
-      }
-      if (k < 1) raf = requestAnimationFrame(draw);
-    };
-    raf = requestAnimationFrame(draw);
-    return () => cancelAnimationFrame(raf);
-  }, [inView]);
-  return (
-    <div ref={wrap} className="sx-ramp">
-      <canvas ref={ref} aria-hidden="true" />
-    </div>
-  );
-}
-
 function Faq() {
   const cats = ["All", "Product", "Getting started", "Security", "Pricing"];
   const [cat, setCat] = useState("All");
@@ -505,7 +456,6 @@ export function SwPageEn() {
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
   }, []);
-  const plans = Object.values(PLANS);
 
   return (
     <div className="sx">
@@ -715,33 +665,30 @@ export function SwPageEn() {
                 <Echo text="Pay for replies, not promises." />
               </div>
               <Rise>
-                <p className="sx-p">One subscription per location, no commitment. Your first 10 unanswered reviews are free, no credit card needed.</p>
+                <p className="sx-p">One price, everything included: €12 excl. VAT per month per location, no commitment. Your first 10 unanswered reviews are free, no credit card needed.</p>
               </Rise>
             </div>
-            <PriceRamp />
-            <div className="plans">
-              {plans.map((p, i) => (
-                <Rise key={p.id} delay={i * 0.1} className={`pl ${p.id === "pro" ? "hot" : ""}`}>
-                  <div className="pt">
-                    <h3>{p.id === "essentiel" ? "Essential" : p.name}</h3>
-                    {p.id === "pro" ? <span className="sx-mono badge">RECOMMENDED</span> : null}
-                  </div>
-                  <span className="sx-sub">{p.maxLocations > 1 ? `Up to ${p.maxLocations} locations` : "For one location"}</span>
+            <div className="plans solo">
+              <Rise className="pl hot">
+                <div className="solo-l">
+                  <span className="sx-mono badge">ONE PLAN</span>
+                  <h3>Evolutio</h3>
+                  <span className="sx-sub">Per location, everything included</span>
                   <strong className="pr">
-                    €<Count to={p.priceEur} /><small> excl. VAT / month</small>
+                    €<Count to={PUBLIC_PLAN.priceEur} /><small> excl. VAT / month</small>
                   </strong>
-                  <Link href="/commencer" className={`sx-btn ${p.id === "pro" ? "blue" : "white"}`} data-mag>
+                  <Link href="/commencer" className="sx-btn blue" data-mag>
                     GET STARTED <Chev />
                   </Link>
-                  <ul>
-                    {(PLAN_LINES[p.id] ?? []).map((f) => (
-                      <li key={f}>{f}</li>
-                    ))}
-                  </ul>
-                </Rise>
-              ))}
+                </div>
+                <ul>
+                  {["Unlimited replies in your tone", "WhatsApp approval: approve, edit, decline", "Your 10 oldest unanswered reviews handled for free", "Review QR code and collection page", "Tracking space with all your reviews", "No commitment, cancel by message"].map((f) => (
+                    <li key={f}>{f}</li>
+                  ))}
+                </ul>
+              </Rise>
             </div>
-            <p className="sx-foot-line sx-mono">ALL PLANS · 10 FREE REVIEWS · WHATSAPP APPROVAL · CANCEL BY MESSAGE</p>
+            <p className="sx-foot-line sx-mono">€12 / MONTH · 10 FREE REVIEWS · WHATSAPP APPROVAL · CANCEL BY MESSAGE</p>
           </div>
         </section>
 

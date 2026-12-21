@@ -528,3 +528,11 @@ html body .sx-inner.sx :is(.ot-dash, .ot-phone, .ot-qr) { will-change: translate
   .sx-fd-story .sx-btn { justify-content: center; }
 }
 .sx-fd-cta { margin-top: 28px; display: flex; justify-content: center; }
+
+/* Tarif unique */
+.sx-price .plans.solo { grid-template-columns: 1fr; border-radius: 10px; }
+.sx-price .plans.solo .pl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 40px; align-items: center; padding: 44px; }
+.sx-price .solo-l { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+.sx-price .plans.solo h3 { font-size: 34px; }
+.sx-price .plans.solo ul { margin: 0; }
+@media (max-width: 900px) { .sx-price .plans.solo .pl { grid-template-columns: 1fr; padding: 28px; gap: 24px; } }
