@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { homeJsonLd } from "@/lib/home-seo";
 import { SwPageEn } from "@/components/test-design/sw-page-en";
 
 export const metadata: Metadata = {
@@ -13,5 +14,10 @@ export const metadata: Metadata = {
 };
 
 export default function HomeEn() {
-  return <SwPageEn />;
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: homeJsonLd("en") }} />
+      <SwPageEn />
+    </>
+  );
 }

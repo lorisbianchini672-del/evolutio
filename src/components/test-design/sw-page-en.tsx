@@ -7,6 +7,7 @@ import { Chev, SxFooter, SxNav } from "@/components/sx/chrome";
 import { METIERS } from "@/lib/metiers";
 import { Count, Echo, Rise, Scramble, useInView } from "./fx";
 import { PointsScene } from "./gl";
+import { FAQ_EN } from "@/lib/home-seo";
 import { TryDemo } from "@/components/sx/try-demo";
 
 const TRADE_EN: Record<string, string> = { restaurants: "Restaurants", boulangeries: "Bakeries", garages: "Garages", coiffeurs: "Hairdressers", "instituts-de-beaute": "Beauty salons", artisans: "Craftsmen" };
@@ -86,14 +87,7 @@ const CASES = [
   { n: "Craftsman", m: 5, u: "min", l: "between the review and the suggested reply", q: "Clean worksite and on schedule.", r: "Thanks for the feedback, a clean worksite matters a lot to us. See you soon." },
 ];
 
-const FAQ = [
-  { c: "Product", q: "What does Evolutio do on its own?", a: "It reads your new reviews and drafts a reply in your tone. Publishing always waits for your approval on WhatsApp." },
-  { c: "Product", q: "Can I edit a reply?", a: "Yes. Tap \"Edit\" and write what you want to change: a new suggestion arrives." },
-  { c: "Getting started", q: "Do I need to install anything?", a: "No. You add us as a manager of your Google profile and give us a WhatsApp number." },
-  { c: "Security", q: "Do you get my Google password?", a: "No. The manager role gives no access to your account and can be removed whenever you want." },
-  { c: "Pricing", q: "Is the trial free?", a: "Yes: your first 10 unanswered reviews are handled for free, no credit card needed." },
-  { c: "Pricing", q: "Can I stop whenever I want?", a: "Yes, no commitment: one WhatsApp message or email is enough." },
-];
+const FAQ = FAQ_EN;
 
 const PLAN_LINES: Record<string, string[]> = {
   essentiel: ["1 location", "Replies in your tone", "WhatsApp approval", "Review QR code", "Tracking space"],

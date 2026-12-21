@@ -7,6 +7,7 @@ import { Chev, SxFooter, SxNav } from "@/components/sx/chrome";
 import { METIERS } from "@/lib/metiers";
 import { Count, Echo, Rise, Scramble, useInView } from "./fx";
 import { PointsScene } from "./gl";
+import { FAQ_FR } from "@/lib/home-seo";
 import { TryDemo } from "@/components/sx/try-demo";
 
 /* =================== Contenus (tout le texte produit est ici) =================== */
@@ -84,14 +85,7 @@ const CASES = [
   { n: "Artisan", m: 5, u: "min", l: "entre l'avis et la réponse proposée", q: "Chantier propre et dans les temps.", r: "Merci pour ce retour, la propreté du chantier compte beaucoup pour nous. À bientôt." },
 ];
 
-const FAQ = [
-  { c: "Produit", q: "Que fait Evolutio tout seul ?", a: "Il lit vos nouveaux avis et rédige une réponse dans votre ton. La publication attend toujours votre accord sur WhatsApp." },
-  { c: "Produit", q: "Puis-je modifier une réponse ?", a: "Oui. Touchez « Modifier le message » et écrivez ce que vous voulez changer : une nouvelle proposition arrive." },
-  { c: "Mise en route", q: "Faut-il installer quelque chose ?", a: "Non. Vous nous ajoutez comme gestionnaire de votre fiche Google et vous donnez un numéro WhatsApp." },
-  { c: "Sécurité", q: "Avez-vous mon mot de passe Google ?", a: "Non. Le rôle de gestionnaire ne donne pas accès à votre compte et se retire quand vous voulez." },
-  { c: "Tarifs", q: "L'essai est-il gratuit ?", a: "Oui : vos 10 premiers avis sans réponse sont traités gratuitement, sans carte bancaire." },
-  { c: "Tarifs", q: "Puis-je arrêter quand je veux ?", a: "Oui, sans engagement : un message WhatsApp ou un e-mail suffit." },
-];
+const FAQ = FAQ_FR;
 
 const PLAN_LINES: Record<string, string[]> = {
   essentiel: ["1 établissement", "Réponses dans votre ton", "Validation sur WhatsApp", "QR code de collecte", "Espace de suivi"],
