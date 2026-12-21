@@ -516,8 +516,8 @@ export function SwPage() {
         <PointsScene kind="mountain" className="sx-gl" />
         <div className="sx-w hero-in">
           <div className="sx-new">
-            <span>NOUVEAU</span>
-            <b>10 avis offerts pour démarrer</b>
+            <span>PROGRAMME FONDATEURS</span>
+            <b>20 commerces par ville, pas plus</b>
           </div>
           <h1 className="sx-h1">
             <span className="ln">
@@ -532,7 +532,7 @@ export function SwPage() {
           </p>
           <div className="ctas">
             <Link href="/commencer" className="sx-btn blue" data-mag>
-              TRAITER MES 10 AVIS <Chev />
+              DEMANDER MON ACCÈS <Chev />
             </Link>
             <Link href="/outil" className="sx-btn white" data-mag>
               VOIR L&apos;OUTIL
@@ -545,6 +545,28 @@ export function SwPage() {
       </section>
 
       <main className="sx-frame">
+        {/* Manifeste */}
+        <section className="sx-sec sx-manif">
+          <div className="sx-w">
+            <Tag text="MANIFESTE" />
+            <Rise>
+              <p className="sx-manif-q">
+                Vous faites votre métier.
+                <br />
+                <span>On s&apos;occupe de ce qu&apos;on dit de vous.</span>
+              </p>
+              <p className="sx-p">
+                Le boulanger se lève à 4 h, la coiffeuse enchaîne quinze clientes, le garagiste a les mains dans le moteur. Une réputation ne devrait pas dépendre du temps passé derrière un écran. Le patron reste le patron : rien ne part sans son accord.
+              </p>
+              <Link href="/manifeste" className="sx-link-arrow">
+                Lire le manifeste <Chev />
+              </Link>
+            </Rise>
+          </div>
+        </section>
+
+        <Hatch />
+
         {/* 2 · Mission + télémétrie */}
         <section className="sx-sec sx-about">
           <div className="sx-w two">
@@ -704,6 +726,51 @@ export function SwPage() {
 
         <Hatch />
 
+        {/* Programme fondateurs */}
+        <section className="sx-sec sx-founders" id="fondateurs">
+          <div className="sx-w">
+            <div className="head">
+              <Tag text="PROGRAMME FONDATEURS" />
+              <Echo text="Vingt commerces par ville. Pas un de plus." />
+              <Rise>
+                <p className="sx-p c">
+                  Evolutio ouvre ville par ville. Nous limitons chaque ville à 20 commerces pour suivre chacun de près et écrire des réponses dignes de votre maison.
+                </p>
+              </Rise>
+            </div>
+            <div className="sx-fd-grid">
+              <Rise className="sx-fd">
+                <span className="sx-mono blue">01 · SUR DOSSIER</span>
+                <h3>Une demande, pas une inscription</h3>
+                <p>Vous nous dites qui vous êtes et où vous en êtes sur Google. Nous revenons vers vous sous 48 h.</p>
+              </Rise>
+              <Rise delay={0.08} className="sx-fd">
+                <span className="sx-mono blue">02 · EN DIRECT</span>
+                <h3>Suivi par les fondateurs</h3>
+                <p>Pas de standard : Loris et Arthur règlent votre ton et vos premières réponses avec vous, sur WhatsApp.</p>
+              </Rise>
+              <Rise delay={0.16} className="sx-fd">
+                <span className="sx-mono blue">03 · CO-CONSTRUIT</span>
+                <h3>Votre avis façonne l&apos;outil</h3>
+                <p>Les premiers commerces orientent les prochaines fonctions. Vous êtes là depuis le début, et ça compte.</p>
+              </Rise>
+            </div>
+            <Rise className="sx-fd-story">
+              <div>
+                <span className="sx-mono">FONDÉ À LYON</span>
+                <p>
+                  Deux étudiants lyonnais, Loris et Arthur, qui ont vu les commerces de leur quartier se faire noter sur Google sans jamais avoir le temps de répondre. Evolutio est né de là.
+                </p>
+              </div>
+              <Link href="/commencer" className="sx-btn blue" data-mag>
+                DEMANDER MON ACCÈS <Chev />
+              </Link>
+            </Rise>
+          </div>
+        </section>
+
+        <Hatch />
+
         {/* 8 · Tarifs */}
         <section className="sx-sec sx-price" id="tarifs">
           <div className="sx-w">
@@ -760,7 +827,7 @@ export function SwPage() {
           <Echo text="Mettez Evolutio sur vos avis Google." />
           <div className="ctas">
             <Link href="/commencer" className="sx-btn blue" data-mag>
-              TRAITER MES 10 AVIS <Chev />
+              DEMANDER MON ACCÈS <Chev />
             </Link>
             <Link href="/audit" className="sx-btn white" data-mag>
               AUDITER MA FICHE

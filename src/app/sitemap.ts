@@ -14,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ["/audit", 0.8],
     ["/blog", 0.8],
     ["/avis-google-whatsapp", 0.9],
+    ["/manifeste", 0.6],
     ["/partenaires", 0.5],
     ["/mentions-legales", 0.2],
     ["/cgv", 0.2],

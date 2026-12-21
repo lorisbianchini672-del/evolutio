@@ -80,6 +80,7 @@ export function SxFooter({ compact = false, home = false, lang = "fr" }: { compa
           <nav aria-label="Ressources">
             <b>{en ? "Resources" : "Ressources"}</b>
             <Link href="/blog">Blog</Link>
+            {en ? null : <Link href="/manifeste">Manifeste</Link>}
             <Link href="/audit">{en ? "Free audit" : "Audit gratuit"}</Link>
             <Link href="/partenaires">{en ? "Agencies and partners" : "Agences et partenaires"}</Link>
             <Link href={en ? "/" : "/en"}>{en ? "Français" : "English"}</Link>

@@ -509,3 +509,21 @@ html body .sx-inner.sx :is(.ot-dash, .ot-phone, .ot-qr) { will-change: translate
 .sx-try .msg.sys.ok { color: #5fd3a5; }
 .sx-try .again { align-self: center; background: none; border: 1px solid var(--line2); color: var(--tx); border-radius: 4px; padding: 8px 14px; font: 500 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; cursor: pointer; }
 @media (max-width: 860px) { .sx-try { grid-template-columns: 1fr; } .sx-try .row2 { grid-template-columns: 1fr; } }
+
+/* Manifeste + programme fondateurs */
+.sx-manif-q { font-size: clamp(36px, 5.6vw, 76px); line-height: 1.04; font-weight: 600; letter-spacing: -0.045em; color: #fff; margin: 0 0 28px; max-width: 1000px; }
+.sx-manif-q span { color: #6f9bff; }
+.sx-manif .sx-p { max-width: 640px; font-size: 18px; }
+.sx-link-arrow { display: inline-flex; align-items: center; gap: 8px; color: #9bbcff; font: 600 12px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; margin-top: 10px; }
+.sx-link-arrow:hover { color: #fff; }
+.sx-fd-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.sx-fd { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 12px; }
+.sx-fd h3 { margin: 0; color: #fff; font-size: 20px; font-weight: 600; letter-spacing: -0.02em; }
+.sx-fd p { margin: 0; color: var(--mu); font-size: 15px; line-height: 1.6; }
+.sx-fd-story { margin-top: 16px; display: flex; gap: 32px; align-items: center; justify-content: space-between; border: 1px solid var(--line2); border-radius: 14px; padding: 28px 32px; }
+.sx-fd-story p { margin: 10px 0 0; color: var(--tx); font-size: 17px; line-height: 1.6; max-width: 680px; }
+@media (max-width: 900px) {
+  .sx-fd-grid { grid-template-columns: 1fr; }
+  .sx-fd-story { flex-direction: column; align-items: stretch; }
+  .sx-fd-story .sx-btn { justify-content: center; }
+}
