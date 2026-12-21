@@ -13,7 +13,7 @@ const BELIEFS = [
   { k: "NOTRE CAMP", t: "Les indépendants", d: "Commerces, artisans, cabinets, agences, services : toutes les entreprises qui vivent de leur réputation locale sans avoir de service communication." },
   { k: "NOTRE ENNEMI", t: "L'avis sans réponse", d: "Un avis sans réponse, c'est un client qui parle seul. Et tous les suivants le lisent avant de pousser la porte." },
   { k: "NOTRE PRINCIPE", t: "Le patron reste le patron", d: "L'IA écrit, l'humain décide. Rien n'est publié sans votre accord, et chaque réponse garde votre ton." },
-  { k: "NOTRE EXIGENCE", t: "Peu de clients, bien servis", d: "Vingt entreprises par ville au plus, pour connaître chacun et écrire des réponses dignes de sa maison." },
+  { k: "NOTRE EXIGENCE", t: "Pour tout le monde", d: "Une seule entreprise ou un réseau, petite ou grande : chaque avis mérite une réponse soignée, sans y passer vos journées." },
 ];
 
 export default function ManifestePage() {
@@ -50,7 +50,7 @@ export default function ManifestePage() {
             </div>
             <div className="sx-fd-cta">
               <Link href="/commencer" className="sx-btn blue">
-                DEMANDER MON ACCÈS
+                TRAITER MES 10 AVIS
               </Link>
             </div>
           </div>

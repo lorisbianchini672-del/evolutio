@@ -516,8 +516,8 @@ export function SwPage() {
         <PointsScene kind="mountain" className="sx-gl" />
         <div className="sx-w hero-in">
           <div className="sx-new">
-            <span>PROGRAMME FONDATEURS</span>
-            <b>20 entreprises par ville, pas plus</b>
+            <span>NOUVEAU</span>
+            <b>10 avis offerts pour démarrer</b>
           </div>
           <h1 className="sx-h1">
             <span className="ln">
@@ -532,7 +532,7 @@ export function SwPage() {
           </p>
           <div className="ctas">
             <Link href="/commencer" className="sx-btn blue" data-mag>
-              DEMANDER MON ACCÈS <Chev />
+              TRAITER MES 10 AVIS <Chev />
             </Link>
             <Link href="/outil" className="sx-btn white" data-mag>
               VOIR L&apos;OUTIL
@@ -726,45 +726,6 @@ export function SwPage() {
 
         <Hatch />
 
-        {/* Programme fondateurs */}
-        <section className="sx-sec sx-founders" id="fondateurs">
-          <div className="sx-w">
-            <div className="head">
-              <Tag text="PROGRAMME FONDATEURS" />
-              <Echo text="Vingt entreprises par ville. Pas une de plus." />
-              <Rise>
-                <p className="sx-p c">
-                  Evolutio ouvre ville par ville. Tous secteurs confondus, nous limitons chaque ville à 20 entreprises pour suivre chacun de près et écrire des réponses dignes de votre maison.
-                </p>
-              </Rise>
-            </div>
-            <div className="sx-fd-grid">
-              <Rise className="sx-fd">
-                <span className="sx-mono blue">01 · SUR DOSSIER</span>
-                <h3>Une demande, pas une inscription</h3>
-                <p>Vous nous dites qui vous êtes et où vous en êtes sur Google. Nous revenons vers vous sous 48 h.</p>
-              </Rise>
-              <Rise delay={0.08} className="sx-fd">
-                <span className="sx-mono blue">02 · EN DIRECT</span>
-                <h3>Suivi par les fondateurs</h3>
-                <p>Pas de standard : Loris et Arthur règlent votre ton et vos premières réponses avec vous, sur WhatsApp.</p>
-              </Rise>
-              <Rise delay={0.16} className="sx-fd">
-                <span className="sx-mono blue">03 · CO-CONSTRUIT</span>
-                <h3>Votre avis façonne l&apos;outil</h3>
-                <p>Les premières entreprises orientent les prochaines fonctions. Vous êtes là depuis le début, et ça compte.</p>
-              </Rise>
-            </div>
-            <div className="sx-fd-cta">
-              <Link href="/commencer" className="sx-btn blue" data-mag>
-                DEMANDER MON ACCÈS <Chev />
-              </Link>
-            </div>
-          </div>
-        </section>
-
-        <Hatch />
-
         {/* 8 · Tarifs */}
         <section className="sx-sec sx-price" id="tarifs">
           <div className="sx-w">
@@ -821,7 +782,7 @@ export function SwPage() {
           <Echo text="Mettez Evolutio sur vos avis Google." />
           <div className="ctas">
             <Link href="/commencer" className="sx-btn blue" data-mag>
-              DEMANDER MON ACCÈS <Chev />
+              TRAITER MES 10 AVIS <Chev />
             </Link>
             <Link href="/audit" className="sx-btn white" data-mag>
               AUDITER MA FICHE
