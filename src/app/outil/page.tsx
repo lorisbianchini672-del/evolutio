@@ -6,7 +6,7 @@ import { TOUR_STEPS } from "@/components/outil/tool-tour";
 import { PointsScene } from "@/components/test-design/gl";
 
 export const metadata: Metadata = {
-  title: "L'outil · Evolutio",
+  title: "Réponse automatique aux avis Google, validée sur WhatsApp · Evolutio",
   description: "Comment fonctionne Evolutio : vos avis Google reçoivent une réponse dans votre ton, que vous validez sur WhatsApp en un geste, et vous suivez vos progrès dans votre espace.",
   alternates: { canonical: "/outil" },
 };

@@ -12,6 +12,7 @@ import "../landing.css";
 export const metadata: Metadata = {
   title: `Audit gratuit de votre fiche Google · ${APP_NAME}`,
   description: "Votre note, vos avis, vos photos, vos concurrents : le diagnostic de votre fiche Google en 10 secondes, gratuit.",
+  alternates: { canonical: "/audit" },
 };
 
 // Audit gratuit, sans compte : la porte d'entrée commerciale. Limité pour maîtriser le coût de l'API Places.

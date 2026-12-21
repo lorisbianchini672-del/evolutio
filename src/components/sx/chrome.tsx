@@ -35,7 +35,7 @@ export function SxNav({ solid = false, home = false, lang = "fr" }: { solid?: bo
           <Link href="/outil">{en ? "The tool" : "L\u2019outil"}</Link>
           <Link href={home ? "#demo" : "/#demo"}>{en ? "Demo" : "Démo"}</Link>
           <Link href={home ? "#tarifs" : "/#tarifs"}>{en ? "Pricing" : "Tarifs"}</Link>
-          <Link href="/guides">Guides</Link>
+          <Link href="/blog">Blog</Link>
           <Link href={en ? "/" : "/en"}>{en ? "Français" : "English"}</Link>
         </nav>
         <Link href="/mon-espace" className="sx-login">
@@ -63,6 +63,7 @@ export function SxFooter({ compact = false, home = false, lang = "fr" }: { compa
           <nav aria-label="Produit">
             <b>{en ? "Product" : "Produit"}</b>
             <Link href="/outil">{en ? "The tool" : "L\u2019outil"}</Link>
+            <Link href="/avis-google-whatsapp">{en ? "Google reviews on WhatsApp" : "Avis Google sur WhatsApp"}</Link>
             <Link href="/espace/demo">{en ? "Demo space" : "Espace de démo"}</Link>
             <Link href="/essai-gratuit">{en ? "Free trial" : "Essai gratuit"}</Link>
             <Link href="/commencer">{en ? "Sign up" : "Inscription"}</Link>
@@ -78,7 +79,7 @@ export function SxFooter({ compact = false, home = false, lang = "fr" }: { compa
           </nav>
           <nav aria-label="Ressources">
             <b>{en ? "Resources" : "Ressources"}</b>
-            <Link href="/guides">Guides</Link>
+            <Link href="/blog">Blog</Link>
             <Link href="/audit">{en ? "Free audit" : "Audit gratuit"}</Link>
             <Link href="/partenaires">{en ? "Agencies and partners" : "Agences et partenaires"}</Link>
             <Link href={en ? "/" : "/en"}>{en ? "Français" : "English"}</Link>

@@ -510,7 +510,7 @@ export function LandingPage({ lang = "fr" }: { lang?: Lang }) {
               <a href="#fonctionnement">{c.nav.how}</a>
               <a href="#tarifs">{c.nav.pricing}</a>
               <Link href="/audit">{c.foot.audit}</Link>
-              <Link href="/guides">Guides</Link>
+              <Link href="/blog">Blog</Link>
               {lang === "fr" && <Link href="/pour">Par métier</Link>}
               <Link href="/outil">{lang === "en" ? "The tool" : "L'outil"}</Link>
               <Link href="/mon-espace">{lang === "en" ? "Client area" : "Mon espace client"}</Link>

@@ -6,17 +6,17 @@ import "./globals.css";
 import "./sx.css";
 
 export const metadata: Metadata = {
-  title: `${APP_NAME} · Réponses et collecte d'avis Google`,
+  title: `Logiciel de réponse aux avis Google par IA et WhatsApp · ${APP_NAME}`,
   description:
-    "Evolutio rédige la réponse à chaque avis Google dans votre ton, vous alerte quand un client est déçu et vous aide à récolter de nouveaux avis.",
+    "Répondez à vos avis Google sans y passer de temps : l'IA rédige chaque réponse dans votre ton, vous la validez sur WhatsApp. 10 avis offerts.",
   appleWebApp: { capable: true, title: APP_NAME, statusBarStyle: "black-translucent" },
   metadataBase: new URL(siteUrl()),
   openGraph: {
     type: "website",
     siteName: APP_NAME,
     locale: "fr_FR",
-    title: "Chaque avis mérite une réponse.",
-    description: "Evolutio rédige la réponse à chaque avis Google, dans votre ton. Essai de 14 jours, sans carte bancaire.",
+    title: "Répondez à vos avis Google depuis WhatsApp",
+    description: "Evolutio rédige la réponse à chaque avis Google dans votre ton et vous l'envoie sur WhatsApp. 10 avis offerts, sans carte bancaire.",
   },
   twitter: { card: "summary_large_image" },
 };

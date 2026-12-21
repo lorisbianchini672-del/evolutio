@@ -1,10 +1,23 @@
-// Guides publics (référencement) : conseils concrets, sans chiffres inventés.
+// Articles du blog (référencement) : conseils concrets, sans chiffres inventés.
+
+export const AUTHOR = { name: "Loris Bianchini", role: "cofondateur d'Evolutio" };
+
+export const PILLARS = {
+  1: { name: "Répondre aux avis Google", lead: "Que dire, à qui, et comment le faire vite, avis par avis." },
+  2: { name: "Obtenir plus d'avis", lead: "Récolter plus d'avis, sans enfreindre les règles de Google." },
+  3: { name: "Protéger sa note", lead: "Faux avis, suppression, diffamation : ce qui est possible et ce qui ne l'est pas." },
+} as const;
 
 export type Guide = {
   slug: string;
   title: string;
   description: string;
   updated: string;
+  /** Dates ISO pour Google (données structurées). */
+  published: string;
+  modified: string;
+  /** Pilier du blog : 1 répondre aux avis, 2 obtenir plus d'avis, 3 protéger sa note. */
+  pillar: 1 | 2 | 3;
   sections: { h: string; p: string[] }[];
 };
 
@@ -13,38 +26,76 @@ export const GUIDES: Guide[] = [
     slug: "repondre-avis-negatif-google",
     title: "Comment répondre à un avis négatif sur Google",
     description:
-      "La méthode en cinq étapes pour répondre à un avis négatif sans aggraver la situation, avec ce qu'il ne faut jamais écrire.",
-    updated: "30 novembre 2026",
+      "Comment répondre à un avis négatif sur Google : la méthode en cinq étapes, quatre exemples de réponses selon la situation et les erreurs à éviter.",
+    updated: "21 décembre 2026",
+    published: "2026-11-30",
+    modified: "2026-12-21",
+    pillar: 1,
     sections: [
+      {
+        h: "La réponse courte",
+        p: [
+          "Répondez dans les 48 heures, calmement, en reprenant le problème précis que décrit le client, sans vous justifier longuement et en proposant de continuer en privé. Votre réponse ne sert pas à gagner la discussion : elle sert à rassurer les prochains clients qui la liront.",
+        ],
+      },
       {
         h: "Pourquoi répondre, même quand l'avis est injuste",
         p: [
-          "Votre réponse ne s'adresse pas seulement au client mécontent. Elle est lue par tous ceux qui hésitent à venir chez vous. Un avis négatif sans réponse laisse penser que personne n'écoute ; un avis négatif suivi d'une réponse calme montre un établissement sérieux.",
-          "Répondre ne fait pas disparaître l'avis, et ce n'est pas le but : le but est que le prochain lecteur vous fasse confiance.",
+          "Un avis négatif est lu par bien plus de monde que son auteur. Toute personne qui hésite à venir chez vous regarde votre note, puis lit les avis les plus durs pour voir comment vous réagissez. Un avis négatif sans réponse laisse penser que personne n'écoute. Le même avis suivi d'une réponse posée montre un établissement sérieux, qui assume et corrige.",
+          "Répondre ne fait pas disparaître l'avis, et ce n'est pas le but. Le but est que le prochain lecteur se dise : « ils ont eu un problème ce jour-là, mais ils s'en occupent ». C'est souvent ce qui fait la différence entre deux établissements qui ont la même note.",
+          "Google le dit lui-même dans son aide : répondre aux avis montre que vous accordez de l'importance à vos clients. Une fiche active, où les avis reçoivent une réponse, envoie aussi un bon signal pour votre visibilité locale.",
         ],
       },
       {
         h: "Les cinq étapes d'une bonne réponse",
         p: [
-          "1. Attendez d'être calme. Une réponse écrite à chaud se relit mal, et elle reste en ligne.",
-          "2. Remerciez la personne d'avoir pris le temps d'écrire, en l'appelant par son prénom si elle l'affiche.",
-          "3. Reprenez le problème précis qu'elle décrit (l'attente, le prix, l'accueil) : cela montre que vous avez lu, et pas copié une réponse type.",
-          "4. Expliquez sans vous justifier longuement. Une phrase sur ce qui s'est passé ou sur ce que vous changez suffit.",
-          "5. Proposez de continuer en privé, avec une adresse e-mail ou un moyen de contact, pour régler la situation hors de la vue de tous.",
+          "1. Attendez d'être calme. Une réponse écrite à chaud se relit mal, et elle reste en ligne des années. Laissez passer quelques heures, mais ne dépassez pas deux jours : au-delà, le client a l'impression d'être ignoré.",
+          "2. Remerciez la personne d'avoir pris le temps d'écrire, en l'appelant par son prénom si elle l'affiche. Ce n'est pas de la politesse creuse : vous montrez que vous lisez chaque avis, y compris ceux qui font mal.",
+          "3. Reprenez le problème précis qu'elle décrit : l'attente, le prix, l'accueil, une erreur de commande. C'est ce qui distingue une vraie réponse d'un message copié-collé, et c'est ce que les lecteurs remarquent en premier.",
+          "4. Expliquez sans vous justifier longuement. Une phrase sur ce qui s'est passé ou sur ce que vous changez suffit. Plus la réponse est longue, plus elle ressemble à une défense.",
+          "5. Proposez de continuer en privé, avec une adresse e-mail ou un numéro, pour régler la situation loin des regards. Signez avec un prénom : un humain qui répond désamorce beaucoup plus qu'une « Direction ».",
+        ],
+      },
+      {
+        h: "Quatre exemples de réponses selon la situation",
+        p: [
+          "Le client a raison (attente trop longue) : « Bonjour Thomas, merci pour votre retour, et désolés pour ces 40 minutes d'attente samedi : ce n'est pas ce que nous voulons vous offrir. Nous renforçons l'équipe en cuisine le week-end. Si vous nous laissez une seconde chance, écrivez-nous à contact@exemple.fr, nous vous accueillerons nous-mêmes. Karim »",
+          "Le client a en partie raison (prix jugé trop élevé) : « Bonjour Julie, merci d'avoir pris le temps d'écrire. Nos prix suivent le coût de produits frais et locaux, mais nous comprenons que l'addition vous ait surprise. Notre menu du midi à 16 € est peut-être plus adapté : au plaisir de vous revoir. Sophie »",
+          "L'avis est vague (une étoile sans commentaire) : « Bonjour, merci pour votre note. Nous aimerions comprendre ce qui ne vous a pas plu pour nous améliorer : n'hésitez pas à nous écrire à contact@exemple.fr. L'équipe du salon »",
+          "L'avis vous semble faux (personne inconnue, faits impossibles) : « Bonjour, nous ne retrouvons aucune trace de votre passage à la date indiquée. Si vous êtes bien venu chez nous, contactez-nous à contact@exemple.fr pour que nous en parlions. » Répondez avec la même courtoisie, puis signalez l'avis à Google depuis votre fiche.",
         ],
       },
       {
         h: "Ce qu'il ne faut jamais écrire",
         p: [
-          "N'accusez pas le client de mentir, même si vous en êtes sûr. Si l'avis vous semble faux, signalez-le à Google, mais répondez avec la même courtoisie.",
-          "Ne donnez aucune information personnelle sur le client (date de passage, achat, dossier). Pour les professions soumises au secret (santé, droit, comptabilité), ne confirmez même pas qu'il s'agit d'un client.",
-          "Ne proposez jamais de geste commercial en échange de la modification ou de la suppression de l'avis : c'est contraire aux règles de Google.",
+          "N'accusez pas le client de mentir, même si vous en êtes sûr. Les lecteurs ne connaissent pas l'histoire : ils voient seulement un commerçant agressif.",
+          "Ne donnez aucune information personnelle sur le client : date de passage, achat, dossier. Pour les professions soumises au secret (santé, droit, comptabilité), ne confirmez même pas qu'il s'agit d'un client.",
+          "Ne proposez jamais de geste commercial en échange de la modification ou de la suppression de l'avis : c'est contraire aux règles de Google, et cela peut faire supprimer vos autres avis.",
+          "Évitez les réponses identiques sous chaque avis. Un même paragraphe répété dix fois se repère immédiatement et donne l'impression que personne ne lit.",
+          "Ne faites pas de publicité dans la réponse. Google rappelle que la réponse est une conversation avec un client, pas un espace pour vos promotions.",
         ],
       },
       {
-        h: "Exemple",
+        h: "Et après la réponse ?",
         p: [
-          "« Bonjour Thomas, merci d'avoir pris le temps de nous écrire, et désolés pour cette attente samedi : ce n'est pas l'accueil que nous voulons vous offrir. Écrivez-nous à contact@exemple.fr, nous aimerions en parler avec vous. L'équipe. »",
+          "Le client reçoit une notification quand vous répondez, et il peut modifier son avis. Une réponse sincère suivie d'un vrai geste en privé (un échange, une correction, une invitation à revenir) amène parfois le client à ajouter un mot ou à relever sa note. Ne le demandez pas : laissez-le faire.",
+          "Notez aussi ce que disent les avis négatifs sur plusieurs semaines. Si trois clients parlent de l'attente, le problème n'est pas l'avis, c'est l'attente. Les avis sont la seule étude de satisfaction gratuite que vous recevez chaque semaine.",
+        ],
+      },
+      {
+        h: "Gagner du temps sans bâcler",
+        p: [
+          "Répondre bien prend 5 à 10 minutes par avis, et c'est souvent ce qui manque. Vous pouvez vous préparer quelques trames (merci, reprise du problème, solution, contact) et les adapter à chaque avis, sans jamais copier-coller tel quel.",
+          "C'est exactement ce que fait Evolutio : pour chaque nouvel avis, une réponse est rédigée dans votre ton et vous arrive sur WhatsApp. Vous touchez « Autoriser », « Modifier le message » ou « Refuser » : rien n'est publié sans votre accord.",
+        ],
+      },
+      {
+        h: "Questions fréquentes",
+        p: [
+          "Faut-il répondre à tous les avis négatifs ? Oui, à tous ceux qui ont un texte. Pour une étoile sans commentaire, une réponse courte qui invite à préciser suffit.",
+          "Peut-on supprimer un avis négatif ? Seulement s'il enfreint les règles de Google (faux avis, insultes, conflit d'intérêts). Un avis désagréable mais sincère reste en ligne : la réponse est votre seul levier.",
+          "Combien de temps pour répondre ? Idéalement sous 48 heures. Google examine ensuite la réponse avant de la publier, ce qui prend en général quelques minutes.",
+          "Peut-on répondre avec l'intelligence artificielle ? Oui, à condition de relire et de valider chaque réponse : une réponse générée sans contrôle peut se tromper de ton ou inventer un détail.",
         ],
       },
     ],
@@ -55,6 +106,9 @@ export const GUIDES: Guide[] = [
     description:
       "Les méthodes autorisées pour récolter des avis Google régulièrement, et les pratiques qui peuvent faire retirer vos avis.",
     updated: "30 novembre 2026",
+    published: "2026-11-30",
+    modified: "2026-11-30",
+    pillar: 2,
     sections: [
       {
         h: "La règle d'or : demander à tout le monde, de la même façon",
@@ -86,6 +140,9 @@ export const GUIDES: Guide[] = [
     description:
       "Comment reconnaître un avis qui enfreint les règles, le signaler à Google, et quoi faire en cas d'attaque ou de chantage.",
     updated: "30 novembre 2026",
+    published: "2026-11-30",
+    modified: "2026-11-30",
+    pillar: 3,
     sections: [
       {
         h: "Négatif ne veut pas dire faux",
@@ -116,6 +173,9 @@ export const GUIDES: Guide[] = [
     description:
       "Des modèles de réponse à adapter pour les avis positifs, mitigés, négatifs et sans commentaire, avec la règle pour qu'ils ne sonnent jamais copiés-collés.",
     updated: "16 décembre 2026",
+    published: "2026-12-16",
+    modified: "2026-12-16",
+    pillar: 1,
     sections: [
       {
         h: "La règle d'or : un modèle est un point de départ",
@@ -160,6 +220,9 @@ export const GUIDES: Guide[] = [
     description:
       "Ce que vous pouvez faire (et ne pas faire) face à un avis Google qui vous semble injuste : signalement, réponse, et les cas où un avis peut être retiré.",
     updated: "16 décembre 2026",
+    published: "2026-12-16",
+    modified: "2026-12-16",
+    pillar: 3,
     sections: [
       {
         h: "Non, vous ne pouvez pas supprimer un avis vous-même",
@@ -196,6 +259,9 @@ export const GUIDES: Guide[] = [
     description:
       "Oui, et voici pourquoi : ce que votre réponse apporte au client, aux futurs clients et à votre fiche, avec des exemples qui ne sonnent pas copiés-collés.",
     updated: "16 décembre 2026",
+    published: "2026-12-16",
+    modified: "2026-12-16",
+    pillar: 1,
     sections: [
       {
         h: "Pourquoi répondre à un client déjà content",

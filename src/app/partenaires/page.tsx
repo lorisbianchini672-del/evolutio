@@ -7,6 +7,7 @@ import "../landing.css";
 export const metadata: Metadata = {
   title: `Agences et partenaires · ${APP_NAME}`,
   description: "Agences web, consultants, réseaux de commerçants : proposez Evolutio à vos clients.",
+  alternates: { canonical: "/partenaires" },
 };
 
 export default function PartnersPage() {

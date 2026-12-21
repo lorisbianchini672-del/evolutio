@@ -521,10 +521,10 @@ export function SwPage() {
           </div>
           <h1 className="sx-h1">
             <span className="ln">
-              <span>Des réponses à vos avis</span>
+              <span>Répondez à vos avis Google</span>
             </span>
             <span className="ln">
-              <span>Pour chaque commerce</span>
+              <span>Depuis WhatsApp</span>
             </span>
           </h1>
           <p className="sx-hl">

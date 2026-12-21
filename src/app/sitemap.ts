@@ -12,7 +12,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ["/commencer", 0.9],
     ["/outil", 0.8],
     ["/audit", 0.8],
-    ["/guides", 0.7],
+    ["/blog", 0.8],
+    ["/avis-google-whatsapp", 0.9],
     ["/partenaires", 0.5],
     ["/mentions-legales", 0.2],
     ["/cgv", 0.2],
@@ -21,6 +22,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...pages.map(([p, priority]) => ({ url: `${base}${p}`, changeFrequency: "monthly" as const, priority })),
     ...METIERS.map((m) => ({ url: `${base}/pour/${m.slug}`, changeFrequency: "monthly" as const, priority: 0.8 })),
-    ...GUIDES.map((g) => ({ url: `${base}/guides/${g.slug}`, changeFrequency: "monthly" as const, priority: 0.7 })),
+    ...GUIDES.map((g) => ({ url: `${base}/blog/${g.slug}`, lastModified: g.modified, changeFrequency: "monthly" as const, priority: 0.7 })),
   ];
 }

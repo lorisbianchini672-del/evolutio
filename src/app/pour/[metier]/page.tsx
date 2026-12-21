@@ -134,7 +134,7 @@ export default async function MetierPage({ params }: { params: Promise<{ metier:
       <ul>
         {GUIDES.slice(0, 4).map((g) => (
           <li key={g.slug}>
-            <Link href={`/guides/${g.slug}`}>{g.title}</Link>
+            <Link href={`/blog/${g.slug}`}>{g.title}</Link>
           </li>
         ))}
       </ul>
