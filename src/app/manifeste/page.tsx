@@ -10,10 +10,10 @@ export const metadata: Metadata = {
 };
 
 const BELIEFS = [
-  { k: "NOTRE CAMP", t: "Les indépendants", d: "Boutiques, artisans, restaurants, salons. Ceux qui font vivre un quartier et qui n'ont pas de service communication." },
+  { k: "NOTRE CAMP", t: "Les indépendants", d: "Commerces, artisans, cabinets, agences, services : toutes les entreprises qui vivent de leur réputation locale sans avoir de service communication." },
   { k: "NOTRE ENNEMI", t: "L'avis sans réponse", d: "Un avis sans réponse, c'est un client qui parle seul. Et tous les suivants le lisent avant de pousser la porte." },
   { k: "NOTRE PRINCIPE", t: "Le patron reste le patron", d: "L'IA écrit, l'humain décide. Rien n'est publié sans votre accord, et chaque réponse garde votre ton." },
-  { k: "NOTRE EXIGENCE", t: "Peu de clients, bien servis", d: "Vingt commerces par ville au plus, pour connaître chacun et écrire des réponses dignes de sa maison." },
+  { k: "NOTRE EXIGENCE", t: "Peu de clients, bien servis", d: "Vingt entreprises par ville au plus, pour connaître chacun et écrire des réponses dignes de sa maison." },
 ];
 
 export default function ManifestePage() {
@@ -30,7 +30,7 @@ export default function ManifestePage() {
               <span>On s&apos;occupe de ce qu&apos;on dit de vous.</span>
             </h1>
             <p className="sx-p">
-              Le boulanger se lève à 4 h. La coiffeuse enchaîne quinze clientes. Le garagiste a les mains dans le moteur. Ils font bien leur travail, et pourtant, sur Google, ce sont souvent les enseignes avec un service communication qui paraissent les plus attentives.
+              Quel que soit votre métier, vos journées se passent avec vos clients, pas devant Google. Vous faites bien votre travail, et pourtant, sur Google, ce sont souvent les enseignes avec un service communication qui paraissent les plus attentives.
             </p>
             <p className="sx-p">
               Nous croyons qu&apos;une réputation ne devrait pas dépendre du temps passé derrière un écran. Alors nous écrivons la réponse à chaque avis, dans votre ton, et nous vous l&apos;envoyons là où vous êtes déjà : sur WhatsApp. Un geste, et c&apos;est publié.

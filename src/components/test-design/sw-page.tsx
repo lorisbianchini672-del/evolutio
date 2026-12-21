@@ -517,7 +517,7 @@ export function SwPage() {
         <div className="sx-w hero-in">
           <div className="sx-new">
             <span>PROGRAMME FONDATEURS</span>
-            <b>20 commerces par ville, pas plus</b>
+            <b>20 entreprises par ville, pas plus</b>
           </div>
           <h1 className="sx-h1">
             <span className="ln">
@@ -556,7 +556,7 @@ export function SwPage() {
                 <span>On s&apos;occupe de ce qu&apos;on dit de vous.</span>
               </p>
               <p className="sx-p">
-                Le boulanger se lève à 4 h, la coiffeuse enchaîne quinze clientes, le garagiste a les mains dans le moteur. Une réputation ne devrait pas dépendre du temps passé derrière un écran. Le patron reste le patron : rien ne part sans son accord.
+                Vous êtes sur le terrain, avec vos clients, pas derrière un écran. Une réputation ne devrait pas dépendre du temps passé derrière un écran. Le patron reste le patron : rien ne part sans son accord.
               </p>
               <Link href="/manifeste" className="sx-link-arrow">
                 Lire le manifeste <Chev />
@@ -715,9 +715,9 @@ export function SwPage() {
           <div className="sx-w">
             <div className="head">
               <Tag text="EXEMPLES" />
-              <Echo text="Six métiers, et la réponse que chacun reçoit" />
+              <Echo text="Quel que soit votre secteur, une réponse juste" />
               <Rise>
-                <p className="sx-p c">Choisissez un métier pour voir un avis type et la réponse proposée.</p>
+                <p className="sx-p c">Quelques exemples parmi tous les secteurs : choisissez-en un pour voir un avis type et la réponse proposée.</p>
               </Rise>
             </div>
             <Cases />
@@ -731,10 +731,10 @@ export function SwPage() {
           <div className="sx-w">
             <div className="head">
               <Tag text="PROGRAMME FONDATEURS" />
-              <Echo text="Vingt commerces par ville. Pas un de plus." />
+              <Echo text="Vingt entreprises par ville. Pas une de plus." />
               <Rise>
                 <p className="sx-p c">
-                  Evolutio ouvre ville par ville. Nous limitons chaque ville à 20 commerces pour suivre chacun de près et écrire des réponses dignes de votre maison.
+                  Evolutio ouvre ville par ville. Tous secteurs confondus, nous limitons chaque ville à 20 entreprises pour suivre chacun de près et écrire des réponses dignes de votre maison.
                 </p>
               </Rise>
             </div>
@@ -752,7 +752,7 @@ export function SwPage() {
               <Rise delay={0.16} className="sx-fd">
                 <span className="sx-mono blue">03 · CO-CONSTRUIT</span>
                 <h3>Votre avis façonne l&apos;outil</h3>
-                <p>Les premiers commerces orientent les prochaines fonctions. Vous êtes là depuis le début, et ça compte.</p>
+                <p>Les premières entreprises orientent les prochaines fonctions. Vous êtes là depuis le début, et ça compte.</p>
               </Rise>
             </div>
             <div className="sx-fd-cta">
