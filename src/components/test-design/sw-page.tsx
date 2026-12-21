@@ -755,17 +755,11 @@ export function SwPage() {
                 <p>Les premiers commerces orientent les prochaines fonctions. Vous êtes là depuis le début, et ça compte.</p>
               </Rise>
             </div>
-            <Rise className="sx-fd-story">
-              <div>
-                <span className="sx-mono">FONDÉ À LYON</span>
-                <p>
-                  Deux étudiants lyonnais, Loris et Arthur, qui ont vu les commerces de leur quartier se faire noter sur Google sans jamais avoir le temps de répondre. Evolutio est né de là.
-                </p>
-              </div>
+            <div className="sx-fd-cta">
               <Link href="/commencer" className="sx-btn blue" data-mag>
                 DEMANDER MON ACCÈS <Chev />
               </Link>
-            </Rise>
+            </div>
           </div>
         </section>
 

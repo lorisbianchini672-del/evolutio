@@ -48,11 +48,7 @@ export default function ManifestePage() {
                 </div>
               ))}
             </div>
-            <div className="sx-fd-story">
-              <div>
-                <span className="sx-mono">FONDÉ À LYON</span>
-                <p>Evolutio est né de deux étudiants lyonnais, Loris et Arthur, qui voyaient les commerces de leur quartier se faire noter sans jamais avoir le temps de répondre.</p>
-              </div>
+            <div className="sx-fd-cta">
               <Link href="/commencer" className="sx-btn blue">
                 DEMANDER MON ACCÈS
               </Link>

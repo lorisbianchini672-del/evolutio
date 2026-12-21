@@ -527,3 +527,4 @@ html body .sx-inner.sx :is(.ot-dash, .ot-phone, .ot-qr) { will-change: translate
   .sx-fd-story { flex-direction: column; align-items: stretch; }
   .sx-fd-story .sx-btn { justify-content: center; }
 }
+.sx-fd-cta { margin-top: 28px; display: flex; justify-content: center; }
