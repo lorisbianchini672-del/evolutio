@@ -6,6 +6,10 @@ const nextConfig: NextConfig = {
   // Produit aussi un serveur autonome (.next/standalone) qui se lance sans npm install.
   output: "standalone",
   // Anciennes adresses : /guides devient /blog, l'adresse vercel.app renvoie vers le vrai domaine.
+  async headers() {
+    const fresh = [{ key: "Cache-Control", value: "no-cache, must-revalidate" }];
+    return ["/favicon.ico", "/icon.png", "/apple-icon.png", "/icons/:file*"].map((source) => ({ source, headers: fresh }));
+  },
   async redirects() {
     return [
       { source: "/guides", destination: "/blog", permanent: true },
