@@ -19,7 +19,7 @@ const T = {
     reviewPh: "Collez ou écrivez un avis…",
     samples: ["Plat excellent mais 40 minutes d'attente.", "Coupe top, mais retard au rendez-vous.", "Réparation rapide, devis respecté. Merci !"],
     sample: "Exemple",
-    go: "RECEVOIR LA RÉPONSE",
+    go: "Recevoir la réponse",
     wa: "Evolutio",
     online: "en ligne",
     newReview: "Nouvel avis",
@@ -51,7 +51,7 @@ const T = {
     reviewPh: "Paste or write a review…",
     samples: ["Excellent food but a 40-minute wait.", "Great cut, but my appointment ran late.", "Quick repair, quote respected. Thanks!"],
     sample: "Example",
-    go: "GET THE REPLY",
+    go: "Get the reply",
     wa: "Evolutio",
     online: "online",
     newReview: "New review",
@@ -168,7 +168,7 @@ export function TryDemo({ lang = "fr" }: { lang?: Lang }) {
         </div>
         {error ? <p className="err">{error}</p> : null}
         <button type="button" className="sx-btn blue" onClick={go} disabled={phase === "loading"}>
-          {t.go} <span className="sx-chev" aria-hidden="true"><i>›</i><i>›</i><i>›</i></span>
+          {t.go}
         </button>
       </div>
 

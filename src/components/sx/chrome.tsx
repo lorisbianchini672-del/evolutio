@@ -6,13 +6,7 @@ import { METIERS } from "@/lib/metiers";
 
 /** Les trois chevrons des boutons. */
 export function Chev() {
-  return (
-    <span className="sx-chev" aria-hidden="true">
-      <i>›</i>
-      <i>›</i>
-      <i>›</i>
-    </span>
-  );
+  return null;
 }
 
 /** Barre du haut, la même sur tout le site public. `solid` : fond plein dès le départ (pages sans héros). */
@@ -42,7 +36,7 @@ export function SxNav({ solid = false, home = false, lang = "fr" }: { solid?: bo
           {en ? "Log in" : "Connexion"}
         </Link>
         <Link href="/commencer" className="sx-btn blue sm">
-          {en ? "FREE TRIAL" : "ESSAI GRATUIT"} <Chev />
+          {en ? "Free trial" : "Essai gratuit"}
         </Link>
       </div>
     </header>

@@ -536,3 +536,78 @@ html body .sx-inner.sx :is(.ot-dash, .ot-phone, .ot-qr) { will-change: translate
 .sx-price .plans.solo h3 { font-size: 34px; }
 .sx-price .plans.solo ul { margin: 0; }
 @media (max-width: 900px) { .sx-price .plans.solo .pl { grid-template-columns: 1fr; padding: 28px; gap: 24px; } }
+
+/* =========================================================
+   Refonte douce : sans lignes ni carrés, plus fluide, plus coloré
+   ========================================================= */
+html { scroll-behavior: smooth; }
+.sx { --line: rgba(255,255,255,.06); --line2: rgba(255,255,255,.1); --violet: #8b7cff; --sky: #5ec8ff; }
+
+/* plus de cadre ni de hachures */
+.sx-frame::before, .sx-frame::after { display: none; }
+.sx-hatch { display: none; }
+.sx-word { display: none; }
+
+/* fonds colorés et doux, section par section */
+.sx-sec { padding: 120px 0; }
+.sx-frame > .sx-sec:nth-of-type(odd) { background: radial-gradient(60% 50% at 12% 20%, rgba(43,92,255,.14), transparent 70%), radial-gradient(50% 45% at 90% 85%, rgba(139,124,255,.10), transparent 70%); }
+.sx-frame > .sx-sec:nth-of-type(even) { background: radial-gradient(55% 50% at 88% 15%, rgba(94,200,255,.09), transparent 70%), radial-gradient(60% 50% at 10% 90%, rgba(43,92,255,.12), transparent 70%); }
+
+/* surtitres : pastille douce, en minuscules */
+.sx .sx-tag { font: 600 13px/1 var(--sans); letter-spacing: 0; text-transform: none; padding: 8px 14px; border-radius: 999px; background: linear-gradient(90deg, rgba(77,130,255,.18), rgba(139,124,255,.18)); color: #b9ccff; border: 1px solid rgba(140,170,255,.22); }
+
+/* petites étiquettes : typo du site, plus de police « code » */
+.sx .sx-mono { font-family: var(--sans); font-weight: 600; font-size: 11.5px; letter-spacing: .06em; }
+
+/* boutons : pilules, texte normal */
+.sx .sx-btn, html body .sx-inner.sx .sx-btn { font: 600 15px/1 var(--sans); letter-spacing: 0; text-transform: none; border-radius: 999px; height: 50px; padding: 0 26px; gap: 8px; }
+.sx .sx-btn.sm { height: 40px; font-size: 14px; padding: 0 18px; }
+.sx .sx-btn.blue, html body .sx-inner.sx .sx-btn.blue { background: linear-gradient(135deg, #3f6dff, #6a5cff); border: 0; box-shadow: 0 10px 30px -10px rgba(80,100,255,.7); }
+.sx .sx-btn.blue:hover { transform: translateY(-2px); box-shadow: 0 16px 40px -12px rgba(80,100,255,.85); }
+.sx .sx-btn.white { border-radius: 999px; }
+.sx .sx-btn.white:hover { transform: translateY(-2px); }
+html body .sx-inner.sx .sx-btn::after, html body .sx-inner.sx .btn-primary::after, html body .sx-inner.sx .cta::after { content: none !important; }
+
+/* cartes arrondies, sans grille de traits */
+.sx .sx-glass { border-radius: 22px; border-color: rgba(255,255,255,.08); background: linear-gradient(180deg, rgba(30,38,70,.9), rgba(22,28,52,.9)); }
+.sx .sx-fd, .sx-price .plans, .sx-price .pl { border-radius: 22px; }
+.sx-pillars, .sx-plat .grid-a, .sx-plat .grid-b { border: 0 !important; gap: 14px; border-radius: 0; }
+.sx-plat .grid-b { margin-top: 14px; }
+.sx-pillars > div, .sx-plat .grid-a > .cell, .sx-plat .grid-b .f { border: 1px solid rgba(255,255,255,.07) !important; border-radius: 20px; background: rgba(255,255,255,.035); }
+.sx-pillars > div { padding: 18px; }
+.sx-metiers a { font-family: var(--sans); font-size: 13px; letter-spacing: 0; border-radius: 999px; padding: 8px 14px; }
+
+/* garde-fous : plus de panneau de code */
+.sx-code { display: none !important; }
+.sx-guard { grid-template-columns: 1fr !important; max-width: 760px; margin: 0 auto; }
+
+/* titres plus fluides */
+.sx h1, .sx h2 { text-wrap: balance; }
+
+/* téléphone */
+@media (max-width: 760px) {
+  .sx-sec { padding: 76px 0; }
+  .sx-w { width: min(1240px, 100% - 36px); }
+  .sx .sx-btn { height: 52px; width: 100%; justify-content: center; }
+  .sx .ctas { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+  .sx .sx-tag { margin-bottom: 16px; }
+}
+
+/* plus de police « code » nulle part sur l'accueil */
+.sx { --mono: var(--sans); }
+.sx-new { border-radius: 999px; padding: 5px 16px 5px 5px; }
+.sx-new span { border-radius: 999px; padding: 5px 10px; letter-spacing: .04em; }
+.sx-link-arrow { letter-spacing: .02em; text-transform: none; font-size: 15px; }
+.sx-matrix .col i { border-radius: 999px !important; }
+.sx-matrix .col i.b { background: linear-gradient(180deg, #7aa2ff, #6a5cff); }
+.sx-cases .sel, .sx-cases .body { border: 0; border-radius: 0; gap: 8px; }
+.sx-cases .sel { background: transparent; overflow: visible; }
+.sx-cases .sel button { border: 1px solid rgba(255,255,255,.08) !important; border-radius: 999px; padding: 12px 8px; }
+.sx-cases .body { margin-top: 14px; border: 1px solid rgba(255,255,255,.08); border-radius: 22px; background: rgba(255,255,255,.035); overflow: hidden; }
+.sx-try .form, .sx-try .phone, .sx-try > * { border-radius: 22px; }
+.sx-try button, .sx-try .chip { border-radius: 999px !important; }
+@media (max-width: 760px) {
+  .sx-cases .sel { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sx-cases .body { grid-template-columns: 1fr; }
+}
+.sx-price .badge { border-radius: 999px; padding: 6px 12px; letter-spacing: .04em; }

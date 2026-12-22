@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { PUBLIC_PLAN } from "@/lib/config";
-import { Chev, SxFooter, SxNav } from "@/components/sx/chrome";
+import { SxFooter, SxNav } from "@/components/sx/chrome";
 import { METIERS } from "@/lib/metiers";
 import { Count, Echo, Rise, Scramble, useInView } from "./fx";
 import { PointsScene } from "./gl";
@@ -46,16 +46,6 @@ const FEATURES = [
 ];
 
 
-const INTEG = [
-  { n: "Google", d: "Manager access to the profile: reads reviews and publishes replies.", on: true },
-  { n: "WhatsApp", d: "Every reply arrives with Approve, Edit and Decline.", on: true },
-  { n: "Claude", d: "Writes replies in the business's style, from its style sheet.", on: true },
-  { n: "Stripe", d: "Subscription paid by card, or bank transfer on request.", on: true },
-  { n: "Maps", d: "The Google Maps link given at sign-up is used to find the profile.", on: true },
-  { n: "QR", d: "Review page and printable QR code for the counter.", on: true },
-  { n: "Gmail", d: "Support and contact when WhatsApp is not available.", on: true },
-  { n: "Vercel", d: "Hosts the website and the client space.", on: true },
-];
 
 const RULES = [
   { t: "The owner approves every reply", d: "Nothing goes to Google without an \"Approve\" on WhatsApp.", line: 2 },
@@ -92,12 +82,13 @@ const FAQ = FAQ_EN;
 /* =================== Petits éléments =================== */
 
 function Tag({ text }: { text: string }) {
-  return <Scramble text={text} className="sx-tag" />;
+  const t = text === "FAQ" ? text : text.charAt(0) + text.slice(1).toLowerCase();
+  return <span className="sx-tag">{t.replace(/whatsapp/gi, "WhatsApp").replace(/evolutio/gi, "Evolutio").replace(/google/gi, "Google")}</span>;
 }
 
 
 function Hatch() {
-  return <div className="sx-hatch" aria-hidden="true" />;
+  return null;
 }
 
 /* =================== Blocs animés =================== */
@@ -271,26 +262,6 @@ function AppFrame() {
           </ul>
         </div>
       </div>
-    </div>
-  );
-}
-
-function Integrations() {
-  const [focus, setFocus] = useState(1);
-  const cur = INTEG[focus];
-  return (
-    <div className="sx-int-wrap">
-      <div className="sx-int" style={{ gridTemplateColumns: `repeat(${INTEG.length}, 1fr)` }} onMouseLeave={() => undefined}>
-        {INTEG.map((c, i) => (
-          <button key={c.n} className={`ic ${i === focus ? "center" : ""}`} onMouseEnter={() => setFocus(i)} onFocus={() => setFocus(i)} onClick={() => setFocus(i)} aria-pressed={i === focus}>
-            <span>{c.n}</span>
-            <b className="st" />
-          </button>
-        ))}
-      </div>
-      <p className="sx-int-cap" aria-live="polite">
-        <b>{cur.n}</b> · <span className="ok">Connected</span> · {cur.d}
-      </p>
     </div>
   );
 }
@@ -484,10 +455,10 @@ export function SwPageEn() {
           </p>
           <div className="ctas">
             <Link href="/commencer" className="sx-btn blue" data-mag>
-              HANDLE MY 10 REVIEWS <Chev />
+              Handle my 10 reviews
             </Link>
             <Link href="/outil" className="sx-btn white" data-mag>
-              SEE THE TOOL
+              See the tool
             </Link>
           </div>
         </div>
@@ -583,7 +554,7 @@ export function SwPageEn() {
             <div className="sx-ctabar">
               <span>See your own profile sorted from the very first week.</span>
               <Link href="/espace/demo" className="sx-btn blue" data-mag>
-                OPEN THE DEMO <Chev />
+                Open the demo
               </Link>
             </div>
           </div>
@@ -602,23 +573,6 @@ export function SwPageEn() {
               </Rise>
             </div>
             <TryDemo lang="en" />
-          </div>
-        </section>
-
-        <Hatch />
-
-        {/* 5 · Intégrations */}
-        <section className="sx-sec sx-integ">
-          <div className="sx-w c">
-            <Tag text="INTEGRATIONS" />
-            <Echo text="Plugged into what you already use." />
-            <Rise>
-              <p className="sx-p c">Evolutio reads your Google reviews and talks to you on WhatsApp, within the limits you set. Hover over a block to see what it does with it.</p>
-            </Rise>
-            <Integrations />
-            <Link href="/commencer" className="sx-btn blue" data-mag>
-              CONNECT MY PROFILE <Chev />
-            </Link>
           </div>
         </section>
 
@@ -678,7 +632,7 @@ export function SwPageEn() {
                     €<Count to={PUBLIC_PLAN.priceEur} /><small> excl. VAT / month</small>
                   </strong>
                   <Link href="/commencer" className="sx-btn blue" data-mag>
-                    GET STARTED <Chev />
+                    Get started
                   </Link>
                 </div>
                 <ul>
@@ -709,10 +663,10 @@ export function SwPageEn() {
           <Echo text="Put Evolutio on your Google reviews." />
           <div className="ctas">
             <Link href="/commencer" className="sx-btn blue" data-mag>
-              HANDLE MY 10 REVIEWS <Chev />
+              Handle my 10 reviews
             </Link>
             <Link href="/audit" className="sx-btn white" data-mag>
-              AUDIT MY PROFILE
+              Audit my profile
             </Link>
           </div>
         </div>

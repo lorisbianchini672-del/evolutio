@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { PUBLIC_PLAN } from "@/lib/config";
-import { Chev, SxFooter, SxNav } from "@/components/sx/chrome";
+import { SxFooter, SxNav } from "@/components/sx/chrome";
 import { METIERS } from "@/lib/metiers";
 import { Count, Echo, Rise, Scramble, useInView } from "./fx";
 import { PointsScene } from "./gl";
@@ -44,16 +44,6 @@ const FEATURES = [
 ];
 
 
-const INTEG = [
-  { n: "Google", d: "Accès gestionnaire à la fiche : lecture des avis et publication des réponses.", on: true },
-  { n: "WhatsApp", d: "Chaque réponse arrive avec Autoriser, Modifier le message et Refuser.", on: true },
-  { n: "Claude", d: "Rédige les réponses dans le style du commerce à partir de sa fiche de style.", on: true },
-  { n: "Stripe", d: "Paiement de l'abonnement par carte, ou virement sur demande.", on: true },
-  { n: "Maps", d: "Le lien Google Maps donné à l'inscription sert à retrouver la fiche.", on: true },
-  { n: "QR", d: "Page de collecte et QR code à imprimer pour le comptoir.", on: true },
-  { n: "Gmail", d: "Support et contact quand WhatsApp n'est pas disponible.", on: true },
-  { n: "Vercel", d: "Héberge le site et l'espace client.", on: true },
-];
 
 const RULES = [
   { t: "Le patron valide chaque réponse", d: "Rien ne part sur Google sans un « Autoriser » sur WhatsApp.", line: 2 },
@@ -90,12 +80,13 @@ const FAQ = FAQ_FR;
 /* =================== Petits éléments =================== */
 
 function Tag({ text }: { text: string }) {
-  return <Scramble text={text} className="sx-tag" />;
+  const t = text === "FAQ" ? text : text.charAt(0) + text.slice(1).toLowerCase();
+  return <span className="sx-tag">{t.replace(/whatsapp/gi, "WhatsApp").replace(/evolutio/gi, "Evolutio").replace(/google/gi, "Google")}</span>;
 }
 
 
 function Hatch() {
-  return <div className="sx-hatch" aria-hidden="true" />;
+  return null;
 }
 
 /* =================== Blocs animés =================== */
@@ -269,26 +260,6 @@ function AppFrame() {
           </ul>
         </div>
       </div>
-    </div>
-  );
-}
-
-function Integrations() {
-  const [focus, setFocus] = useState(1);
-  const cur = INTEG[focus];
-  return (
-    <div className="sx-int-wrap">
-      <div className="sx-int" style={{ gridTemplateColumns: `repeat(${INTEG.length}, 1fr)` }} onMouseLeave={() => undefined}>
-        {INTEG.map((c, i) => (
-          <button key={c.n} className={`ic ${i === focus ? "center" : ""}`} onMouseEnter={() => setFocus(i)} onFocus={() => setFocus(i)} onClick={() => setFocus(i)} aria-pressed={i === focus}>
-            <span>{c.n}</span>
-            <b className="st" />
-          </button>
-        ))}
-      </div>
-      <p className="sx-int-cap" aria-live="polite">
-        <b>{cur.n}</b> · <span className="ok">Connecté</span> · {cur.d}
-      </p>
     </div>
   );
 }
@@ -482,10 +453,10 @@ export function SwPage() {
           </p>
           <div className="ctas">
             <Link href="/commencer" className="sx-btn blue" data-mag>
-              TRAITER MES 10 AVIS <Chev />
+              Traiter mes 10 avis
             </Link>
             <Link href="/outil" className="sx-btn white" data-mag>
-              VOIR L&apos;OUTIL
+              Voir l&apos;outil
             </Link>
           </div>
         </div>
@@ -509,7 +480,7 @@ export function SwPage() {
                 Vous êtes sur le terrain, avec vos clients, pas derrière un écran. Une réputation ne devrait pas dépendre du temps passé derrière un écran. Le patron reste le patron : rien ne part sans son accord.
               </p>
               <Link href="/manifeste" className="sx-link-arrow">
-                Lire le manifeste <Chev />
+                Lire le manifeste
               </Link>
             </Rise>
           </div>
@@ -603,7 +574,7 @@ export function SwPage() {
             <div className="sx-ctabar">
               <span>Voyez votre propre fiche classée dès la première semaine.</span>
               <Link href="/espace/demo" className="sx-btn blue" data-mag>
-                OUVRIR LA DÉMO <Chev />
+                Ouvrir la démo
               </Link>
             </div>
           </div>
@@ -622,23 +593,6 @@ export function SwPage() {
               </Rise>
             </div>
             <TryDemo lang="fr" />
-          </div>
-        </section>
-
-        <Hatch />
-
-        {/* 5 · Intégrations */}
-        <section className="sx-sec sx-integ">
-          <div className="sx-w c">
-            <Tag text="INTÉGRATIONS" />
-            <Echo text="Branché sur ce que vous utilisez déjà." />
-            <Rise>
-              <p className="sx-p c">Evolutio lit vos avis Google et vous parle sur WhatsApp, dans les limites que vous fixez. Survolez une brique pour voir ce qu&apos;il en fait.</p>
-            </Rise>
-            <Integrations />
-            <Link href="/commencer" className="sx-btn blue" data-mag>
-              CONNECTER MA FICHE <Chev />
-            </Link>
           </div>
         </section>
 
@@ -698,7 +652,7 @@ export function SwPage() {
                     <Count to={PUBLIC_PLAN.priceEur} /> €<small> HT / mois</small>
                   </strong>
                   <Link href="/commencer" className="sx-btn blue" data-mag>
-                    COMMENCER <Chev />
+                    Commencer
                   </Link>
                 </div>
                 <ul>
@@ -729,10 +683,10 @@ export function SwPage() {
           <Echo text="Mettez Evolutio sur vos avis Google." />
           <div className="ctas">
             <Link href="/commencer" className="sx-btn blue" data-mag>
-              TRAITER MES 10 AVIS <Chev />
+              Traiter mes 10 avis
             </Link>
             <Link href="/audit" className="sx-btn white" data-mag>
-              AUDITER MA FICHE
+              Auditer ma fiche
             </Link>
           </div>
         </div>
