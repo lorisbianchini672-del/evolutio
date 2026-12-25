@@ -1,19 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import localFont from "next/font/local";
 import type { ReactNode } from "react";
 import { APP_NAME, siteUrl } from "@/lib/config";
 import { ensureLocalEnv } from "@/lib/local-env";
 import "./globals.css";
 import "./sx.css";
-import "./site.css";
-
-const host = localFont({ src: "./fonts/host-grotesk.woff2", variable: "--font-host", weight: "300 800", display: "swap" });
 
 export const metadata: Metadata = {
   title: `Logiciel de réponse aux avis Google par IA et WhatsApp · ${APP_NAME}`,
   description:
     "Répondez à vos avis Google sans y passer de temps : l'IA rédige chaque réponse dans votre ton, vous la validez sur WhatsApp. 10 avis offerts.",
-  appleWebApp: { capable: true, title: APP_NAME, statusBarStyle: "default" },
+  appleWebApp: { capable: true, title: APP_NAME, statusBarStyle: "black-translucent" },
   metadataBase: new URL(siteUrl()),
   openGraph: {
     type: "website",
@@ -29,13 +25,21 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#060a1b",
+  themeColor: "#0b0f20",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   ensureLocalEnv();
   return (
-    <html lang="fr" className={`h-full ${host.variable}`}>
+    <html lang="fr" className="h-full">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" />
+        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&family=Geist+Mono:wght@400;500&display=swap" />
+      </head>
       <body className="flex min-h-full flex-col">{children}</body>
     </html>
   );

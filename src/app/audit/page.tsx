@@ -7,6 +7,7 @@ import { APP_NAME } from "@/lib/config";
 import { nearbySimilar, placeDetails, placesConfigured, searchPlaces } from "@/lib/places";
 import { createLimiter } from "@/lib/rate-limit";
 import { SxFooter, SxNav } from "@/components/sx/chrome";
+import "../landing.css";
 
 export const metadata: Metadata = {
   title: `Audit gratuit de votre fiche Google · ${APP_NAME}`,
@@ -59,28 +60,31 @@ export default async function AuditPage({ searchParams }: { searchParams: Promis
     m === null ? "" : m < 1000 ? ` à ${Math.max(10, Math.round(m / 10) * 10)} m` : ` à ${(m / 1000).toFixed(1).replace(".", ",")} km`;
 
   return (
-    <div className="ev ev-in">
-      <SxNav />
+    <div className="sx lp lx sx-inner">
+      <SxNav solid />
 
       <main>
-        <section className="st-page" aria-labelledby="titre">
-          <div className="st-w">
-            <h1 id="titre">
-              Votre fiche Google, notée sur 100.
+        <section className="hero sec-dark" aria-labelledby="titre" style={{ paddingBottom: 40 }}>
+          <div className="wrap stack">
+            <p className="eyebrow">Audit gratuit · sans inscription</p>
+            <h1 id="titre" className="h-xl">
+              Votre fiche Google, <br />
+              <span className="serif shine">notée sur 100.</span>
             </h1>
-            <p className="lead">
-              Note, avis, photos, horaires, et votre place face aux établissements du même type autour de vous. Gratuit et sans inscription.
+            <p className="lead" style={{ maxWidth: 560 }}>
+              Note, avis, photos, horaires, et votre place face aux établissements du même type autour de vous.
             </p>
             {enabled ? (
               <form method="get" className="audit-form">
                 <input
+                  className="live-input"
                   name="q"
                   defaultValue={q}
                   placeholder="Nom de l'établissement et ville"
                   aria-label="Nom de l'établissement et ville"
                   required
                 />
-                <button type="submit" className="st-btn">
+                <button type="submit" className="btn btn-light btn-lg">
                   Lancer l&apos;audit
                 </button>
               </form>
@@ -91,19 +95,19 @@ export default async function AuditPage({ searchParams }: { searchParams: Promis
         </section>
 
         {(error || results.length > 0 || report) && (
-          <section aria-live="polite">
-            <div className="st-w"><div className="audit-res">
+          <section className="sec-dark" style={{ paddingTop: 0 }} aria-live="polite">
+            <div className="wrap" style={{ display: "flex", flexDirection: "column", gap: 24 }}>
               {error && <p className="live-error">{error}</p>}
 
               {results.length > 0 && (
                 <div className="audit-pick">
-                  <p className="audit-k">Quelle est votre fiche ?</p>
+                  <p className="eyebrow">Quelle est votre fiche ?</p>
                   {results.map((p) => (
                     <Link key={p.id} href={`/audit?fiche=${encodeURIComponent(p.id)}`} className="trade-link">
                       <span>
                         <strong>{p.name}</strong>
                         <br />
-                        <small>{p.address}</small>
+                        <small style={{ color: "#a8a398" }}>{p.address}</small>
                       </span>
                       <span aria-hidden="true">→</span>
                     </Link>
@@ -119,8 +123,8 @@ export default async function AuditPage({ searchParams }: { searchParams: Promis
                       <span>/100</span>
                     </div>
                     <div>
-                      <h2 className="">{report.details.name}</h2>
-                      <p>{report.details.address}</p>
+                      <h2 className="h-md">{report.details.name}</h2>
+                      <p style={{ color: "#a8a398" }}>{report.details.address}</p>
                       {report.audit.rank && (
                         <p style={{ marginTop: 8 }}>
                           <strong className="gold">
@@ -134,7 +138,7 @@ export default async function AuditPage({ searchParams }: { searchParams: Promis
                   </div>
                   {gap ? (
                     <div className="audit-rival">
-                      <p className="audit-k">Le voisin à rattraper</p>
+                      <p className="eyebrow">Le voisin à rattraper</p>
                       <div className="audit-duel">
                         <div>
                           <span>Vous</span>
@@ -163,7 +167,7 @@ export default async function AuditPage({ searchParams }: { searchParams: Promis
                     </div>
                   ) : report.rivals.length > 0 ? (
                     <div className="audit-rival">
-                      <p className="audit-k">Autour de vous</p>
+                      <p className="eyebrow">Autour de vous</p>
                       <p>Vous êtes devant tous les établissements du même type à proximité. L&apos;enjeu maintenant : y rester.</p>
                     </div>
                   ) : null}
@@ -183,7 +187,7 @@ export default async function AuditPage({ searchParams }: { searchParams: Promis
                   </ul>
                   {report.rivals.length > 0 && (
                     <div className="audit-rivals">
-                      <p className="audit-k">Autour de vous</p>
+                      <p className="eyebrow">Autour de vous</p>
                       {[{ id: report.details.id, name: `${report.details.name} (vous)`, rating: report.details.rating, reviewCount: report.details.reviewCount }, ...report.rivals]
                         .sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0) || b.reviewCount - a.reviewCount)
                         .map((p) => (
@@ -202,7 +206,7 @@ export default async function AuditPage({ searchParams }: { searchParams: Promis
                         ? `${weak.length} point${weak.length > 1 ? "s" : ""} à corriger. ${APP_NAME} s'occupe des avis : réponses prêtes, demandes d'avis, suivi des concurrents.`
                         : `Belle fiche. ${APP_NAME} vous aide à rester devant : réponses prêtes et suivi des concurrents.`}
                     </p>
-                    <Link href="/commencer" className="st-btn">
+                    <Link href="/commencer" className="btn btn-light btn-lg">
                       Traiter mes 10 premiers avis
                     </Link>
                     <p className="fine">Sans carte bancaire. Sans engagement.</p>
@@ -212,11 +216,11 @@ export default async function AuditPage({ searchParams }: { searchParams: Promis
                   </p>
                 </div>
               )}
-            </div></div>
+            </div>
           </section>
         )}
       </main>
-      <SxFooter />
+      <SxFooter compact />
     </div>
   );
 }

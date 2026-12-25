@@ -4,9 +4,9 @@ import { notFound } from "next/navigation";
 import { fetchClientReport, type ClientReport } from "@/lib/bot";
 import { supportWhatsappUrl } from "@/lib/config";
 import { demoReport } from "@/lib/demo-report";
-import { Wordmark } from "@/components/sx/chrome";
 import { EspaceIntro } from "./intro";
 import { LogoutButton, RememberDevice } from "./remember-device";
+import "../../landing.css";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
@@ -76,15 +76,17 @@ export default async function EspacePage({ params }: { params: Promise<{ jeton: 
   const wa = supportWhatsappUrl("Bonjour, j'ai une question sur mon espace Evolutio.");
 
   return (
-    <div className="ev esp">
-      <header className="st-nav">
-        <div className="st-w row">
-          <Wordmark />
+    <div className="sx lp lx legal-page esp sx-inner">
+      <header className="sx-nav solid">
+        <div className="sx-w row">
+          <Link href="/" className="sx-logo">
+            evolutio
+          </Link>
           <span className="esp-tag">Mon espace</span>
           {!demo && report !== "unavailable" ? <LogoutButton /> : null}
         </div>
       </header>
-      <main className="esp-main">
+      <main className="wrap esp-main">
         {report === "unavailable" ? (
           <section className="esp-empty">
             <h1>Votre espace revient dans un instant.</h1>

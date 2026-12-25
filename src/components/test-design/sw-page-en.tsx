@@ -665,9 +665,9 @@ export function SwPageEn() {
             <Link href="/commencer" className="sx-btn blue" data-mag>
               Handle my 10 reviews
             </Link>
-            <Link href="/audit" className="sx-btn white" data-mag>
-              Audit my profile
-            </Link>
+            <a href="#demo" className="sx-btn white" data-mag>
+              Try the demo
+            </a>
           </div>
         </div>
         <PointsScene kind="dome" className="sx-dome" />

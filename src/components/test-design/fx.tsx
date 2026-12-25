@@ -39,7 +39,8 @@ export function Scramble({ text, className = "" }: { text: string; className?: s
 /** Nombre qui compte jusqu'à sa valeur quand il apparaît. */
 export function Count({ to, decimals = 0, suffix = "" }: { to: number; decimals?: number; suffix?: string }) {
   const [ref, inView] = useInView<HTMLSpanElement>(0.4);
-  const [v, setV] = useState(0);
+  // La valeur finale est écrite dans la page (Google et les aperçus la lisent), l'animation part de 0 seulement à l'écran.
+  const [v, setV] = useState(to);
   useEffect(() => {
     if (!inView) return;
     const dur = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 1 : 1400;

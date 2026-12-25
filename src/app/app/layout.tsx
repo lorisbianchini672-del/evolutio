@@ -1,4 +1,3 @@
-import { AppFonts } from "@/components/site/app-fonts";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { signOutAction } from "@/app/(auth)/actions";
@@ -19,7 +18,6 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
 
   return (
     <div className="appx sx sx-inner sx-app">
-      <AppFonts />
       <div className="appx-glow" aria-hidden="true" />
 
       <header className="appx-bar">

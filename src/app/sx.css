@@ -611,3 +611,28 @@ html body .sx-inner.sx .sx-btn::after, html body .sx-inner.sx .btn-primary::afte
   .sx-cases .body { grid-template-columns: 1fr; }
 }
 .sx-price .badge { border-radius: 999px; padding: 6px 12px; letter-spacing: .04em; }
+
+/* =========================================================
+   Nouvelle 3D : globe plus grand, Terre qui se fond en bas, fenêtre qui se redresse, et plus aucune ligne
+   ========================================================= */
+.sx-globe { left: -2%; top: -10%; width: 112%; height: 112%; }
+.sx-dome { height: min(46vw, 640px); margin-bottom: 0; -webkit-mask-image: linear-gradient(180deg, #000 45%, transparent 92%); mask-image: linear-gradient(180deg, #000 45%, transparent 92%); }
+/* les lueurs s'éteignent avant le bord des sections : sinon leur coupure dessine une ligne */
+.sx-frame > .sx-sec:nth-of-type(odd) { background: radial-gradient(46% 42% at 24% 48%, rgba(43,92,255,.15), transparent 100%); }
+.sx-frame > .sx-sec:nth-of-type(even) { background: radial-gradient(46% 42% at 78% 50%, rgba(43,92,255,.13), transparent 100%); }
+.sx-guard li button { border-left: 0; border-radius: 16px; opacity: .6; } .sx-guard li button.on { background: rgba(43,92,255,.16); }
+.sx-app .rv li { border-top: 0; } .sx-app aside { border-right: 0; } .sx-ctabar { border: 0; background: none; }
+.sx-app, .sx-app .kpi3 > div, .sx-app .panel, .sx-card, .sx .sx-glass, .sx-try .form, .sx-try .wa, .sx-cases .body,
+.sx-pillars > div, .sx-plat .grid-a > .cell, .sx-plat .grid-b .f, .sx .sx-footer .fbar { border-color: transparent !important; }
+.sx-pillars > div, .sx-plat .grid-a > .cell, .sx-plat .grid-b .f { background: rgba(255,255,255,.05); }
+.sx-cases .metric { border: 0; }
+.sx-app-wrap { perspective: 1500px; }
+.sx-app { border-radius: 24px; box-shadow: 0 60px 120px -30px rgba(43,92,255,.45); transform-origin: 50% 100%; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) { .sx-rise.in .sx-app, .sx-app { animation: sx-tilt linear both; animation-timeline: view(); animation-range: entry 0% cover 46%; } }
+}
+@keyframes sx-tilt { from { transform: rotateX(36deg) scale(.87); } to { transform: none; } }
+@media (max-width: 900px) { .sx-globe { left: 50%; top: -20px; width: min(118vw, 600px); height: auto; aspect-ratio: 1; transform: translateX(-50%); } .sx-dome { height: 400px; } }
+.sx .sx-live { background: rgba(20,27,56,.95); }
+.sx-nav, .sx-nav.solid { border-color: transparent; }
+.sx-faq .it { border: 0; background: rgba(255,255,255,.05); border-radius: 16px; margin-bottom: 8px; padding: 0 20px; }

@@ -1,4 +1,3 @@
-import { AppFonts } from "@/components/site/app-fonts";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
@@ -75,7 +74,6 @@ export default async function SetupPage({ searchParams }: { searchParams: Promis
 
   return (
     <div className="appx sx sx-inner sx-app">
-      <AppFonts />
       <div className="appx-glow" aria-hidden="true" />
       <main className="mx-auto w-full max-w-3xl flex-1 space-y-6 px-4 py-12">
       <div className="space-y-3">

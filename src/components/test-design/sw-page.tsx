@@ -685,9 +685,9 @@ export function SwPage() {
             <Link href="/commencer" className="sx-btn blue" data-mag>
               Traiter mes 10 avis
             </Link>
-            <Link href="/audit" className="sx-btn white" data-mag>
-              Auditer ma fiche
-            </Link>
+            <a href="#demo" className="sx-btn white" data-mag>
+              Essayer la démo
+            </a>
           </div>
         </div>
         <PointsScene kind="dome" className="sx-dome" />
