@@ -1,3 +1,4 @@
+import { AppFonts } from "@/components/site/app-fonts";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SubmitButton } from "@/components/submit-button";
@@ -37,6 +38,7 @@ export default async function ReviewPage({
 
   return (
     <div className="appx sx sx-inner sx-app">
+      <AppFonts />
       <div className="appx-glow" aria-hidden="true" />
       <main className="appx-solo gap-5">
       <div className="text-center">

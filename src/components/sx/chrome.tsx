@@ -4,66 +4,92 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { METIERS } from "@/lib/metiers";
 
-/** Les trois chevrons des boutons. */
-export function Chev() {
-  return null;
+/** Le mot « evolutio » et son point. */
+export function Wordmark({ href = "/" }: { href?: string }) {
+  return (
+    <Link href={href} className="st-logo" aria-label="Evolutio">
+      evolutio<i>.</i>
+    </Link>
+  );
 }
 
-/** Barre du haut, la même sur tout le site public. `solid` : fond plein dès le départ (pages sans héros). */
-export function SxNav({ solid = false, home = false, lang = "fr" }: { solid?: boolean; home?: boolean; lang?: "fr" | "en" }) {
+/** Barre du haut, la même sur tout le site public. Sur l'accueil elle est posée sur le bleu, puis devient blanche au défilement. */
+export function SxNav({ home = false, lang = "fr" }: { solid?: boolean; home?: boolean; lang?: "fr" | "en" }) {
   const en = lang === "en";
   const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
   useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 30);
+    const on = () => setScrolled(window.scrollY > 24);
     on();
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
   }, []);
+  useEffect(() => {
+    if (!open) return;
+    const esc = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", esc);
+    return () => window.removeEventListener("keydown", esc);
+  }, [open]);
+  const links = [
+    { href: "/outil", label: en ? "The tool" : "L\u2019outil" },
+    { href: home ? "#demo" : "/#demo", label: en ? "Demo" : "Démo" },
+    { href: home ? "#tarifs" : "/#tarifs", label: en ? "Pricing" : "Tarifs" },
+    { href: "/blog", label: "Blog" },
+  ];
   return (
-    <header className={`sx-nav ${solid || scrolled ? "solid" : ""}`}>
-      <div className="sx-w row">
-        <Link href={en ? "/en" : "/"} className="sx-logo">
-          evolutio
-        </Link>
+    <header className={`st-nav ${home && !scrolled && !open ? "over" : ""} ${open ? "open" : ""}`}>
+      <div className="st-w row">
+        <Wordmark href={en ? "/en" : "/"} />
         <nav aria-label={en ? "Main navigation" : "Navigation principale"}>
-          <Link href="/outil">{en ? "The tool" : "L\u2019outil"}</Link>
-          <Link href={home ? "#demo" : "/#demo"}>{en ? "Demo" : "Démo"}</Link>
-          <Link href={home ? "#tarifs" : "/#tarifs"}>{en ? "Pricing" : "Tarifs"}</Link>
-          <Link href="/blog">Blog</Link>
-          <Link href={en ? "/" : "/en"}>{en ? "Français" : "English"}</Link>
+          {links.map((l) => (
+            <Link key={l.href} href={l.href}>
+              {l.label}
+            </Link>
+          ))}
         </nav>
-        <Link href="/mon-espace" className="sx-login">
+        <Link href="/mon-espace" className="login">
           {en ? "Log in" : "Connexion"}
         </Link>
-        <Link href="/commencer" className="sx-btn blue sm">
-          {en ? "Free trial" : "Essai gratuit"}
+        <Link href="/commencer" className="st-btn sm">
+          {en ? "Try for free" : "Essayer"}
         </Link>
+        <button type="button" className="burger" aria-expanded={open} aria-controls="menu" onClick={() => setOpen((v) => !v)}>
+          {open ? (en ? "Close" : "Fermer") : "Menu"}
+        </button>
       </div>
+      {open ? (
+        <nav id="menu" className="sheet" aria-label={en ? "Menu" : "Menu"} onClick={() => setOpen(false)}>
+          {links.map((l) => (
+            <Link key={l.href} href={l.href}>
+              {l.label}
+            </Link>
+          ))}
+          <Link href="/mon-espace">{en ? "Log in" : "Connexion"}</Link>
+          <Link href={en ? "/" : "/en"}>{en ? "Français" : "English"}</Link>
+        </nav>
+      ) : null}
     </header>
   );
 }
 
-/** Pied de page commun. `compact` : sans le dégradé bleu d'entrée (pages intérieures). */
-export function SxFooter({ compact = false, home = false, lang = "fr" }: { compact?: boolean; home?: boolean; lang?: "fr" | "en" }) {
+/** Pied de page commun. */
+export function SxFooter({ home = false, lang = "fr" }: { compact?: boolean; home?: boolean; lang?: "fr" | "en" }) {
   const en = lang === "en";
   const TR: Record<string, string> = { restaurants: "Restaurants", boulangeries: "Bakeries", garages: "Garages", coiffeurs: "Hairdressers", "instituts-de-beaute": "Beauty salons", artisans: "Craftsmen" };
   return (
-    <footer className={`sx-footer ${compact ? "compact" : ""}`}>
-      <div className="sx-w">
+    <footer className="st-foot">
+      <div className="st-w">
         <div className="cols">
-          <span className="plus" aria-hidden="true">
-            +
-          </span>
-          <nav aria-label="Produit">
+          <Wordmark href={en ? "/en" : "/"} />
+          <nav aria-label={en ? "Product" : "Produit"}>
             <b>{en ? "Product" : "Produit"}</b>
             <Link href="/outil">{en ? "The tool" : "L\u2019outil"}</Link>
             <Link href="/avis-google-whatsapp">{en ? "Google reviews on WhatsApp" : "Avis Google sur WhatsApp"}</Link>
             <Link href="/espace/demo">{en ? "Demo space" : "Espace de démo"}</Link>
-            <Link href="/essai-gratuit">{en ? "Free trial" : "Essai gratuit"}</Link>
-            <Link href="/commencer">{en ? "Sign up" : "Inscription"}</Link>
             <Link href={home ? "#tarifs" : "/#tarifs"}>{en ? "Pricing" : "Tarifs"}</Link>
+            <Link href="/commencer">{en ? "Sign up" : "Inscription"}</Link>
           </nav>
-          <nav aria-label="Par métier">
+          <nav aria-label={en ? "By trade" : "Par métier"}>
             <b>{en ? "By trade" : "Par métier"}</b>
             {METIERS.map((m) => (
               <Link key={m.slug} href={`/pour/${m.slug}`}>
@@ -71,36 +97,23 @@ export function SxFooter({ compact = false, home = false, lang = "fr" }: { compa
               </Link>
             ))}
           </nav>
-          <nav aria-label="Ressources">
+          <nav aria-label={en ? "Resources" : "Ressources"}>
             <b>{en ? "Resources" : "Ressources"}</b>
             <Link href="/blog">Blog</Link>
             {en ? null : <Link href="/manifeste">Manifeste</Link>}
-            <Link href="/audit">{en ? "Free audit" : "Audit gratuit"}</Link>
-            <Link href="/partenaires">{en ? "Agencies and partners" : "Agences et partenaires"}</Link>
+            <Link href="/partenaires">{en ? "Partners" : "Partenaires"}</Link>
             <Link href={en ? "/" : "/en"}>{en ? "Français" : "English"}</Link>
           </nav>
-          <nav aria-label="Compte et légal">
-            <b>{en ? "Account" : "Compte"}</b>
-            <Link href="/mon-espace">{en ? "My client space" : "Mon espace client"}</Link>
-            <b className="mt">{en ? "Legal" : "Légal"}</b>
+          <nav aria-label={en ? "Legal" : "Légal"}>
+            <b>{en ? "Legal" : "Légal"}</b>
             <Link href="/mentions-legales">{en ? "Legal notice" : "Mentions légales"}</Link>
             <Link href="/cgv">{en ? "Terms of sale" : "CGV"}</Link>
             <Link href="/confidentialite">{en ? "Privacy" : "Confidentialité"}</Link>
+            <Link href="/mon-espace">{en ? "My space" : "Mon espace"}</Link>
           </nav>
         </div>
-        <div className="fbar">
-          <span>{en ? "© 2026 Evolutio · Independent service, not affiliated with Google." : "© 2026 Evolutio · Service indépendant, sans lien avec Google."}</span>
-          <span className="status">
-            <i /> {en ? "All systems operational" : "Tous les services fonctionnent"}
-          </span>
-          <a href="#" onClick={(e) => (e.preventDefault(), window.scrollTo({ top: 0, behavior: "smooth" }))}>
-            {en ? "BACK TO TOP ↑" : "RETOUR EN HAUT ↑"}
-          </a>
-        </div>
+        <p className="end">{en ? "© 2026 Evolutio. Independent service, not affiliated with Google." : "© 2026 Evolutio. Service indépendant, sans lien avec Google."}</p>
       </div>
-      <p className="sx-word" aria-hidden="true">
-        evolutio
-      </p>
     </footer>
   );
 }

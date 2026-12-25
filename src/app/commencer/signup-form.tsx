@@ -112,7 +112,7 @@ export function SignupForm() {
       <button type="submit" className="btn btn-light btn-lg" disabled={pending}>
         {pending ? "Envoi…" : "Envoyer mon inscription"}
       </button>
-      <p className="ev-hint">Premier mois offert, sans engagement. Aucun mot de passe à créer.</p>
+      <p className="ev-hint">Vos 10 premiers avis sans réponse sont offerts, sans carte bancaire et sans engagement. Aucun mot de passe à créer.</p>
     </form>
   );
 }

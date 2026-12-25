@@ -99,6 +99,9 @@ const THEMES: { id: ThemeId; re: RegExp }[] = [
   { id: "contact", re: /(telephone|injoignable|repond pas|mail|reservation|rendez-vous|rdv|phone|booking|appointment|email)/ },
 ];
 
+// Un thème se cherche en début de mot : sinon « excellent » contient « lent » et « chocolate » contient « late ».
+const themeHit = (re: RegExp, text: string) => new RegExp(`(^|[^a-z])(?:${re.source})`).test(text);
+
 const INSULTS = /\b(connard|connasse|cons?\b|connes?\b|encul|salop|putes?\b|merd|abruti|idiot|debile|cretin|batard|nique|fuck|shit|bitch|asshole|stupid|crap)/;
 const SPAM = /(https?:\/\/|www\.|\.com\b|\.fr\b|whatsapp|telegram|promo code|code promo|visit my|check my|follow me|crypto|bitcoin|gagnez|cliquez)/;
 const STAFF = /(?:merci|bravo|grace|thanks?|thank you|shout ?out)\s+(?:a|à|to)\s+([A-ZÉÈ][a-zéèêëïîôç]{2,})/;
@@ -163,7 +166,9 @@ export function analyzeReview(r: EngineReview): Analysis {
   sentences.forEach((sentence, i) => {
     const fs = fold(sentence);
     for (const t of THEMES) {
-      if (!t.re.test(fs) || themes.some((x) => x.id === t.id)) continue;
+      if (!themeHit(t.re, fs) || themes.some((x) => x.id === t.id)) continue;
+      // « En retard au rendez-vous » parle d'attente, pas d'une difficulté à nous joindre.
+      if (t.id === "contact" && themes.some((x) => x.id === "attente")) continue;
       const polarity: Polarity = sarcastic ? "neg" : scores[i] > 0 ? "pos" : scores[i] < 0 ? "neg" : r.rating >= 4 ? "pos" : "neg";
       themes.push({ id: t.id, polarity });
     }
@@ -391,7 +396,7 @@ export function engineReply(r: EngineReview, s: EngineSettings): string {
   }
 
   // Un à deux thèmes repris de l'avis, les points négatifs d'abord quand la note est basse.
-  const themes = [...a.themes].sort((x, y) => (good ? (x.polarity === "pos" ? -1 : 1) - (y.polarity === "pos" ? -1 : 1) : (x.polarity === "neg" ? -1 : 1) - (y.polarity === "neg" ? -1 : 1)));
+  const themes = [...a.themes].sort((x, y) => (good || a.mood === "mixed" ? (x.polarity === "pos" ? -1 : 1) - (y.polarity === "pos" ? -1 : 1) : (x.polarity === "neg" ? -1 : 1) - (y.polarity === "neg" ? -1 : 1)));
   themes.slice(0, 2).forEach((th, i) => parts.push(pickFrom(t.theme[th.id][th.polarity], seed, 4 + i)));
 
   if (a.staff && (a.mood === "pos" || a.mood === "mixed")) parts.push(pickFrom(t.staff(a.staff), seed, 6));

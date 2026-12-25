@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { homeJsonLd } from "@/lib/home-seo";
-import { SwPageEn } from "@/components/test-design/sw-page-en";
+import { HomePage } from "@/components/site/home";
 
 export const metadata: Metadata = {
   title: "Evolutio · Replies to your Google reviews",
@@ -17,7 +17,7 @@ export default function HomeEn() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: homeJsonLd("en") }} />
-      <SwPageEn />
+      <HomePage lang="en" />
     </>
   );
 }

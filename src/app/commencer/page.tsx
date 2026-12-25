@@ -3,7 +3,7 @@ import { SignupForm } from "./signup-form";
 
 export const metadata: Metadata = {
   title: "Inscription · Evolutio",
-  description: "Inscrivez votre commerce à Evolutio en deux minutes : vos avis Google reçoivent une réponse dans votre ton, validée sur WhatsApp. Premier mois offert.",
+  description: "Inscrivez votre commerce à Evolutio en deux minutes : vos avis Google reçoivent une réponse dans votre ton, validée sur WhatsApp. 10 premiers avis offerts.",
   alternates: { canonical: "/commencer" },
 };
 

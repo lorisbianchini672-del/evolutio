@@ -1,3 +1,5 @@
+import { Chat } from "@/components/site/chat";
+
 export const TOUR_STEPS = [
   {
     n: "1",
@@ -22,22 +24,7 @@ export const TOUR_STEPS = [
 ];
 
 export function WhatsappMock() {
-  return (
-    <div className="tt-phone" aria-label="Exemple de message WhatsApp envoyé par Evolutio">
-      <div className="tt-bubble">
-        <p className="tt-meta">Nouvel avis ★★☆☆☆ · Julie M.</p>
-        <p className="tt-quote">« Attente trop longue, coupe correcte. »</p>
-        <p className="tt-meta">Réponse proposée</p>
-        <p>Bonjour Julie, merci pour votre retour et désolé pour l&apos;attente. On revoit nos créneaux pour que ça n&apos;arrive plus. À bientôt au salon, Karim</p>
-        <div className="tt-btns">
-          <span>Autoriser</span>
-          <span>Modifier le message</span>
-          <span>Refuser</span>
-        </div>
-      </div>
-      <div className="tt-bubble tt-me">Ajoute qu&apos;on lui offre un soin la prochaine fois</div>
-    </div>
-  );
+  return <Chat />;
 }
 
 export function TourSteps() {

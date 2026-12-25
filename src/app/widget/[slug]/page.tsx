@@ -1,3 +1,4 @@
+import { AppFonts } from "@/components/site/app-fonts";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { siteUrl } from "@/lib/config";
@@ -40,6 +41,7 @@ export default async function WidgetPage({ params }: { params: Promise<{ slug: s
 
   return (
     <main className="widget">
+      <AppFonts />
       <header className="widget-head">
         <p className="widget-title">Ce que disent nos clients</p>
         {avg !== null && (

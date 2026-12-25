@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { APP_NAME, PLANS, siteUrl, TRIAL_DAYS } from "@/lib/config";
+import { APP_NAME, PLANS, siteUrl } from "@/lib/config";
 import { GUIDES } from "@/lib/guides";
 import { METIERS, metierBySlug } from "@/lib/metiers";
 
@@ -60,7 +60,7 @@ export default async function MetierPage({ params }: { params: Promise<{ metier:
       <p className="guide-lead">{m.lead}</p>
       <p>
         <Link href="/commencer" className="btn btn-light">
-          Essayer {TRIAL_DAYS} jours gratuitement
+          Traiter mes 10 premiers avis
         </Link>
       </p>
 
@@ -114,11 +114,11 @@ export default async function MetierPage({ params }: { params: Promise<{ metier:
 
       <aside className="guide-cta">
         <p>
-          <strong>{PLANS.essentiel.priceEur} € HT par mois, tout compris.</strong> {TRIAL_DAYS} jours d&apos;essai sans carte bancaire, sans
-          engagement.
+          <strong>{PLANS.essentiel.priceEur} € HT par mois, tout compris.</strong> Vos 10 premiers avis sans réponse sont offerts, sans carte
+          bancaire et sans engagement.
         </p>
         <Link href="/commencer" className="btn btn-light">
-          Commencer l&apos;essai
+          Commencer
         </Link>
       </aside>
 

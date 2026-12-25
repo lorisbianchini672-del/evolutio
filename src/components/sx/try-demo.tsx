@@ -78,7 +78,7 @@ export function TryDemo({ lang = "fr" }: { lang?: Lang }) {
   const [sector, setSector] = useState<keyof typeof t.sectors>("restaurant");
   const [rating, setRating] = useState(3);
   const [name, setName] = useState("");
-  const [review, setReview] = useState("");
+  const [review, setReview] = useState(t.samples[0]);
   const [phase, setPhase] = useState<Phase>("edit");
   const [reply, setReply] = useState("");
   const [error, setError] = useState("");
@@ -118,10 +118,9 @@ export function TryDemo({ lang = "fr" }: { lang?: Lang }) {
   }
 
   return (
-    <div className="sx-try">
+    <div className="st-try">
       <div className="form">
-        <label>
-          <span className="sx-mono">{t.sector}</span>
+        <div className="grp"><span className="st-mono">{t.sector}</span>
           <div className="chips">
             {(Object.keys(t.sectors) as (keyof typeof t.sectors)[]).map((k) => (
               <button key={k} type="button" className={sector === k ? "on" : ""} onClick={() => setSector(k)}>
@@ -129,10 +128,9 @@ export function TryDemo({ lang = "fr" }: { lang?: Lang }) {
               </button>
             ))}
           </div>
-        </label>
+        </div>
         <div className="row2">
-          <label>
-            <span className="sx-mono">{t.stars}</span>
+          <div className="grp"><span className="st-mono">{t.stars}</span>
             <div className="stars" role="radiogroup" aria-label={t.stars}>
               {[1, 2, 3, 4, 5].map((n) => (
                 <button key={n} type="button" role="radio" aria-checked={rating === n} aria-label={`${n}`} className={n <= rating ? "on" : ""} onClick={() => setRating(n)}>
@@ -140,14 +138,14 @@ export function TryDemo({ lang = "fr" }: { lang?: Lang }) {
                 </button>
               ))}
             </div>
-          </label>
+          </div>
           <label>
-            <span className="sx-mono">{t.name}</span>
+            <span className="st-mono">{t.name}</span>
             <input value={name} onChange={(e) => setName(e.target.value)} placeholder={t.namePh} maxLength={40} />
           </label>
         </div>
         <label>
-          <span className="sx-mono">{t.review}</span>
+          <span className="st-mono">{t.review}</span>
           <textarea
             value={review}
             onChange={(e) => {
@@ -167,13 +165,13 @@ export function TryDemo({ lang = "fr" }: { lang?: Lang }) {
           ))}
         </div>
         {error ? <p className="err">{error}</p> : null}
-        <button type="button" className="sx-btn blue" onClick={go} disabled={phase === "loading"}>
+        <button type="button" className="st-btn" onClick={go} disabled={phase === "loading"}>
           {t.go}
         </button>
       </div>
 
       <div className="wa" aria-live="polite">
-        <div className="wa-top">
+        <div className="st-chat-top">
           <span className="av">e</span>
           <div>
             <b>{t.wa}</b>
