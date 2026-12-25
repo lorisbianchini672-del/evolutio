@@ -1,9 +1,12 @@
 import Link from "next/link";
 import { SxFooter, SxNav } from "@/components/sx/chrome";
 import { TryDemo } from "@/components/sx/try-demo";
-import { PUBLIC_PLAN } from "@/lib/config";
+import { PUBLIC_PLAN, siteUrl } from "@/lib/config";
 import { FAQ_EN, FAQ_FR } from "@/lib/home-seo";
 import { METIERS } from "@/lib/metiers";
+import { PointsScene } from "@/components/test-design/gl";
+import QRCode from "qrcode";
+import { Cases } from "./cases";
 import { Chat } from "./chat";
 
 type Lang = "fr" | "en";
@@ -24,6 +27,24 @@ const T = {
       { t: "Vous nous ajoutez", d: "Evolutio devient gestionnaire de votre fiche Google. Deux minutes depuis votre téléphone, aucun mot de passe à donner." },
       { t: "Vous recevez la réponse", d: "À chaque nouvel avis, une réponse prête arrive sur WhatsApp : votre tutoiement ou vouvoiement, vos formules, votre signature." },
       { t: "Vous validez", d: "Autoriser, Modifier ou Refuser. Si vous voulez changer un mot, dites-le : une nouvelle version arrive." },
+    ],
+    featT: "Un seul outil, du premier avis à la réponse publiée.",
+    feat: {
+      tone: { t: "Une voix qui vous ressemble", d: "Tu ou vous, vos formules, votre signature. Vous le réglez une fois, à l'inscription.", a: "Merci Léa, à très vite ! Karim", b: "Merci à vous, au plaisir de vous revoir. Karim", la: "Vous tutoyez", lb: "Vous vouvoyez" },
+      tap: { t: "Un geste, pas un logiciel", d: "Trois boutons sous chaque réponse. Une consigne suffit pour la réécrire.", b: ["Autoriser", "Modifier", "Refuser"] },
+      past: { t: "Vos anciens avis aussi", d: "Ceux restés sans réponse sont repris en douceur, dix par jour au maximum." },
+      qr: { t: "Plus d'avis, sans tricher", d: "Un QR code au comptoir mène chaque client vers votre fiche Google, content ou pas." },
+    },
+    caseT: "Quel que soit votre métier, une réponse juste.",
+    caseL: { tabs: "Métier", review: "L'avis du client", reply: "La réponse proposée" },
+    caseCap: "Exemples pour illustrer, pas des témoignages.",
+    cases: [
+      { n: "Restaurant", s: 3, q: "Plat excellent, mais 40 minutes d'attente.", r: "Merci pour ce retour. Ravis que le plat vous ait plu, et désolés pour l'attente : on renforce l'équipe le samedi. Au plaisir de vous revoir." },
+      { n: "Coiffeur", s: 4, q: "Coupe top, mais retard au rendez-vous.", r: "Merci, content que la coupe vous plaise ! Désolé pour le retard, on revoit nos créneaux. À bientôt au salon, Karim." },
+      { n: "Garage", s: 5, q: "Réparation rapide, devis respecté.", r: "Merci pour votre confiance. Un devis, ça se respecte. Bonne route, et à votre service." },
+      { n: "Boulangerie", s: 4, q: "Super croissants, vendeuse un peu pressée.", r: "Merci pour les croissants ! On prend note pour l'accueil, le matin ça va vite mais ce n'est pas une excuse." },
+      { n: "Institut", s: 5, q: "Soin très agréable, je reviendrai.", r: "Merci, votre message nous fait très plaisir. On vous attend pour le prochain soin." },
+      { n: "Artisan", s: 5, q: "Chantier propre et dans les temps.", r: "Merci pour ce retour. Laisser un chantier propre, c'est la moindre des choses pour nous. À bientôt." },
     ],
     demoT: "Essayez avec un vrai avis.",
     demoP: "Collez un avis de votre fiche. La réponse arrive ici comme elle arriverait sur votre téléphone. Rien n'est publié.",
@@ -71,6 +92,24 @@ const T = {
       { t: "You get the reply", d: "For every new review, a ready reply lands on WhatsApp: your level of formality, your phrases, your signature." },
       { t: "You approve", d: "Approve, Edit or Decline. If you want to change a word, just say so and a new version arrives." },
     ],
+    featT: "One tool, from the first review to the published reply.",
+    feat: {
+      tone: { t: "A voice that sounds like you", d: "Casual or formal, your phrases, your signature. You set it once, when you sign up.", a: "Thanks Lea, see you soon! Karim", b: "Thank you for your visit, we hope to see you again. Karim", la: "Casual", lb: "Formal" },
+      tap: { t: "One tap, not another app", d: "Three buttons under every reply. One instruction is enough to rewrite it.", b: ["Approve", "Edit", "Decline"] },
+      past: { t: "Your older reviews too", d: "The ones left unanswered are picked up gently, ten a day at most." },
+      qr: { t: "More reviews, no tricks", d: "A QR code on the counter takes every customer to your Google profile, happy or not." },
+    },
+    caseT: "Whatever your trade, the right reply.",
+    caseL: { tabs: "Trade", review: "The customer's review", reply: "The suggested reply" },
+    caseCap: "Examples for illustration, not testimonials.",
+    cases: [
+      { n: "Restaurant", s: 3, q: "Excellent food, but a 40-minute wait.", r: "Thank you for telling us. So glad you enjoyed the food, and sorry about the wait: we're adding staff on Saturdays. Hope to see you again." },
+      { n: "Hairdresser", s: 4, q: "Great cut, but my appointment ran late.", r: "Thanks, glad you like the cut! Sorry for the delay, we're reworking our slots. See you soon, Karim." },
+      { n: "Garage", s: 5, q: "Quick repair, quote respected.", r: "Thank you for your trust. A quote is a promise. Safe travels, and see you next time." },
+      { n: "Bakery", s: 4, q: "Amazing croissants, slightly rushed service.", r: "Thanks for the kind words on the croissants! Noted on the welcome: mornings are busy, but that's no excuse." },
+      { n: "Beauty salon", s: 5, q: "Lovely treatment, I'll be back.", r: "Thank you, your message made our day. See you for the next one." },
+      { n: "Craftsman", s: 5, q: "Clean work, finished on time.", r: "Thank you. Leaving a clean site is the least we can do. See you soon." },
+    ],
     demoT: "Try it with a real review.",
     demoP: "Paste a review from your profile. The reply shows up here just as it would on your phone. Nothing is published.",
     trades: "Examples for your trade (in French):",
@@ -104,6 +143,19 @@ const T = {
   },
 };
 
+/** Le QR code est un vrai : il ouvre evolutio.site. */
+function Qr() {
+  const { modules } = QRCode.create(siteUrl(), { errorCorrectionLevel: "M" });
+  const n = modules.size;
+  let d = "";
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (modules.get(y, x)) d += `M${x} ${y}h1v1h-1z`;
+  return (
+    <svg viewBox={`-3 -3 ${n + 6} ${n + 6}`} className="qr" aria-hidden="true" shapeRendering="crispEdges">
+      <path d={d} fill="currentColor" />
+    </svg>
+  );
+}
+
 export function HomePage({ lang = "fr" }: { lang?: Lang }) {
   const t = T[lang];
   const faq = lang === "en" ? FAQ_EN : FAQ_FR;
@@ -112,6 +164,7 @@ export function HomePage({ lang = "fr" }: { lang?: Lang }) {
       <SxNav home lang={lang} />
 
       <section className="st-hero">
+        <PointsScene kind="mountain" className="st-gl" />
         <div className="st-w">
           <div className="copy">
             <h1>{t.h1}</h1>
@@ -126,7 +179,6 @@ export function HomePage({ lang = "fr" }: { lang?: Lang }) {
             </div>
             <small>{t.ctaNote}</small>
           </div>
-          <Chat lang={lang} animated />
         </div>
       </section>
 
@@ -146,16 +198,117 @@ export function HomePage({ lang = "fr" }: { lang?: Lang }) {
 
         <section className="st-sec st-how" id="comment">
           <div className="st-w">
-            <h2>{t.howT}</h2>
-            <ol>
-              {t.how.map((s, i) => (
-                <li key={s.t}>
-                  <span aria-hidden="true">{i + 1}</span>
-                  <h3>{s.t}</h3>
-                  <p>{s.d}</p>
-                </li>
-              ))}
-            </ol>
+            <div>
+              <h2>{t.howT}</h2>
+              <ol>
+                {t.how.map((s, i) => (
+                  <li key={s.t}>
+                    <span aria-hidden="true">{i + 1}</span>
+                    <div>
+                      <h3>{s.t}</h3>
+                      <p>{s.d}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+            <div className="viz">
+              <PointsScene kind="globe" className="st-globe" />
+              <Chat lang={lang} animated />
+            </div>
+          </div>
+        </section>
+
+        <section className="st-sec st-feat">
+          <div className="st-w">
+            <h2>{t.featT}</h2>
+            <div className="grid">
+              <article className="tone">
+                <div className="v" aria-hidden="true">
+                  <small>{t.feat.tone.la}</small>
+                  <p>{t.feat.tone.a}</p>
+                  <small>{t.feat.tone.lb}</small>
+                  <p>{t.feat.tone.b}</p>
+                </div>
+                <h3>{t.feat.tone.t}</h3>
+                <p>{t.feat.tone.d}</p>
+              </article>
+              <article className="tap">
+                <div className="v" aria-hidden="true">
+                  {t.feat.tap.b.map((x) => (
+                    <span key={x}>{x}</span>
+                  ))}
+                </div>
+                <h3>{t.feat.tap.t}</h3>
+                <p>{t.feat.tap.d}</p>
+              </article>
+              <article className="past">
+                <div className="v" aria-hidden="true">
+                  {Array.from({ length: 10 }, (_, k) => (
+                    <i key={k} style={{ animationDelay: `${k * 0.35}s` }}>
+                      ★
+                    </i>
+                  ))}
+                </div>
+                <h3>{t.feat.past.t}</h3>
+                <p>{t.feat.past.d}</p>
+              </article>
+              <article className="col">
+                <div className="v">
+                  <Qr />
+                </div>
+                <div>
+                  <h3>{t.feat.qr.t}</h3>
+                  <p>{t.feat.qr.d}</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section className="st-space">
+          <div className="st-w">
+            <div className="txt">
+              <h2>{t.spaceT}</h2>
+              <p>{t.spaceP}</p>
+              <Link href="/espace/demo" className="st-a">
+                {t.spaceL}
+              </Link>
+            </div>
+            <figure>
+              <div className="stage">
+              <div className="win">
+                <header>
+                  <b>Salon Karim</b>
+                  <span>Villeurbanne</span>
+                </header>
+                <div className="nums">
+                  {[lang === "en" ? "4.6" : "4,6", "52", "1"].map((v, i) => (
+                    <div key={t.kpi[i]}>
+                      <strong>{v}</strong>
+                      <span>{t.kpi[i]}</span>
+                    </div>
+                  ))}
+                </div>
+                <ul>
+                  {t.rows.map((r) => (
+                    <li key={r.n}>
+                      <span className="s" aria-label={`${r.s}/5`}>
+                        {"★".repeat(r.s)}
+                        <i>{"★".repeat(5 - r.s)}</i>
+                      </span>
+                      <div>
+                        <b>{r.n}</b>
+                        <p>{r.q}</p>
+                      </div>
+                      <em className={"w" in r && r.w ? "w" : ""}>{r.st}</em>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              </div>
+              <figcaption>{t.spaceCap}</figcaption>
+            </figure>
           </div>
         </section>
 
@@ -195,47 +348,11 @@ export function HomePage({ lang = "fr" }: { lang?: Lang }) {
           </div>
         </section>
 
-        <section className="st-space">
+        <section className="st-sec st-ex">
           <div className="st-w">
-            <div className="txt">
-              <h2>{t.spaceT}</h2>
-              <p>{t.spaceP}</p>
-              <Link href="/espace/demo" className="st-a">
-                {t.spaceL}
-              </Link>
-            </div>
-            <figure>
-              <div className="win">
-                <header>
-                  <b>Salon Karim</b>
-                  <span>Villeurbanne</span>
-                </header>
-                <div className="nums">
-                  {[lang === "en" ? "4.6" : "4,6", "52", "1"].map((v, i) => (
-                    <div key={t.kpi[i]}>
-                      <strong>{v}</strong>
-                      <span>{t.kpi[i]}</span>
-                    </div>
-                  ))}
-                </div>
-                <ul>
-                  {t.rows.map((r) => (
-                    <li key={r.n}>
-                      <span className="s" aria-label={`${r.s}/5`}>
-                        {"★".repeat(r.s)}
-                        <i>{"★".repeat(5 - r.s)}</i>
-                      </span>
-                      <div>
-                        <b>{r.n}</b>
-                        <p>{r.q}</p>
-                      </div>
-                      <em className={"w" in r && r.w ? "w" : ""}>{r.st}</em>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <figcaption>{t.spaceCap}</figcaption>
-            </figure>
+            <h2>{t.caseT}</h2>
+            <Cases list={t.cases} labels={t.caseL} />
+            <p className="cap">{t.caseCap}</p>
           </div>
         </section>
 
@@ -277,11 +394,12 @@ export function HomePage({ lang = "fr" }: { lang?: Lang }) {
         </section>
       </main>
 
-      <section className="st-end">
+      <section className="st-end dome">
+        <PointsScene kind="dome" className="st-dome" />
         <div className="st-w">
           <h2>{t.endT}</h2>
           <div className="act">
-            <Link href="/commencer" className="st-btn">
+            <Link href="/commencer" className="st-btn on-blue">
               {t.endB}
             </Link>
             <a href="#demo" className="st-a">

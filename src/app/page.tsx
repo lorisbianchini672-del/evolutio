@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/", languages: { fr: "/", en: "/en" } },
 };
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#1d4dff" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#060a1b" };
 
 export default function Home() {
   return (

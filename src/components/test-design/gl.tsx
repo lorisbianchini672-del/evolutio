@@ -13,6 +13,7 @@ uniform float uTime;
 uniform float uSize;
 uniform float uPix;
 uniform float uWave;
+uniform float uSphere;
 varying float vB;
 varying float vTw;
 void main(){
@@ -23,6 +24,8 @@ void main(){
   gl_Position = projectionMatrix * mv;
   vTw = 0.9 + 0.1*sin(uTime*1.5 + aSeed*40.0);
   vB = aB;
+  // Sur les sphères, les points s'éteignent en approchant du bord au lieu de s'y entasser.
+  if (uSphere > 0.5) vB *= smoothstep(0.02, 0.42, dot(normalize(normalMatrix * position), normalize(-mv.xyz)));
   gl_PointSize = max(1.0, uSize * uPix * (0.6 + aB*0.9) / -mv.z);
 }`;
 
@@ -81,7 +84,7 @@ function build(kind: SceneKind, small: boolean) {
   const b: number[] = [];
   const seed: number[] = [];
   if (kind === "mountain") {
-    const N = small ? 320 : 470;
+    const N = small ? 340 : 560;
     const S = 3.4;
     const step = S / (N - 1);
     // Hauteurs calculées une seule fois sur la grille ; la pente vient des voisins (3 fois moins de calcul).
@@ -95,27 +98,24 @@ function build(kind: SceneKind, small: boolean) {
     for (let i = 0; i < N; i++) {
       for (let j = 0; j < N; j++) {
         const y = H[i * N + j];
-        if (y < 0.05 && Math.random() < 0.7) continue;
+        if (y < 0.05 && Math.random() < 0.55) continue;
         const x = (i / (N - 1) - 0.5) * S + (Math.random() - 0.5) * 0.008;
         const z = (j / (N - 1) - 0.5) * S + (Math.random() - 0.5) * 0.008;
         const gx = (H[Math.min(N - 1, i + 1) * N + j] - y) / step;
         const gz = (H[i * N + Math.min(N - 1, j + 1)] - y) / step;
         const g = Math.hypot(gx, gz);
         const crest = Math.exp(-Math.pow((y - 1.56) / 0.1, 2));
-        const bright = Math.min(
-          1,
-          Math.max(
-            0,
-            (y - 0.3) * 0.4 + Math.max(0, g - 1.1) * 0.25 + crest * 0.9,
-          ),
-        );
+        // Lumière rasante venue de la gauche : une face s'éclaire, l'autre reste dans l'ombre.
+        const lit = Math.max(0, (gx * 0.62 + 0.72 - gz * 0.34) / Math.sqrt(1 + g * g));
+        const fade = Math.exp(-Math.pow(Math.hypot(x, z) / 1.55, 4));
+        const bright = Math.min(1, Math.max(0, (0.1 + lit * (0.2 + y * 0.46) + crest * 0.55) * fade));
         pos.push(x, y, z);
         b.push(bright * (0.7 + Math.random() * 0.3));
         seed.push(Math.random());
       }
     }
   } else {
-    const N = kind === "globe" ? 40000 : 120000;
+    const N = kind === "globe" ? 62000 : 120000;
     const top = kind === "dome";
     for (let i = 0; i < N; i++) {
       const y = top ? 1 - i / (N - 1) : 1 - (i / (N - 1)) * 2;
@@ -124,7 +124,7 @@ function build(kind: SceneKind, small: boolean) {
       const x = Math.cos(th) * r;
       const z = Math.sin(th) * r;
       const onLand = isLand(x, y, z) === 1;
-      if (!onLand && i % 4 !== 0) continue;
+      if (!onLand && i % 5 !== 0) continue;
       pos.push(x, y, z);
       b.push(onLand ? 0.75 + Math.random() * 0.25 : 0.06);
       seed.push(Math.random());
@@ -136,6 +136,21 @@ function build(kind: SceneKind, small: boolean) {
   geo.setAttribute("aSeed", new THREE.Float32BufferAttribute(seed, 1));
   return geo;
 }
+
+const BODY_VERT = `
+varying vec3 vN; varying vec3 vV;
+void main(){ vec4 mv = modelViewMatrix * vec4(position,1.0); vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }`;
+/** Corps du globe : opaque (il cache les points de derrière), avec un bord lumineux côté lumière. */
+const BODY_FRAG = `
+precision highp float; uniform vec3 uCore; uniform vec3 uRim; varying vec3 vN; varying vec3 vV;
+void main(){ float f = pow(1.0 - max(0.0, dot(vN, vV)), 2.6); float l = 0.35 + 0.65 * smoothstep(-0.7, 0.9, dot(vN, normalize(vec3(-0.5, 0.75, 0.4)))); gl_FragColor = vec4(uCore + uRim * f * l, 1.0); }`;
+/** Halo d'atmosphère, dessiné autour du globe. */
+const HALO_FRAG = `
+precision highp float; uniform vec3 uRim; uniform float uHalo; varying vec3 vN; varying vec3 vV;
+void main(){ float d = abs(dot(vN, vV)); float l = 0.25 + 0.75 * smoothstep(-0.8, 0.9, dot(-vN, normalize(vec3(0.5, -0.75, 0.0)))); gl_FragColor = vec4(uRim, pow(smoothstep(0.0, 0.55, d), 2.6) * uHalo * l); }`;
+
+/** Villes où un signal s'allume (latitude, longitude). */
+const CITIES = [[45.76, 4.84], [48.86, 2.35], [51.5, -0.12], [40.4, -3.7], [41.9, 12.5], [52.5, 13.4], [40.7, -74], [45.5, -73.6], [19.4, -99.1], [-23.5, -46.6], [33.6, -7.6], [14.7, -17.4], [30, 31.2], [25.2, 55.3], [19, 72.8], [1.35, 103.8], [35.7, 139.7], [-33.9, 151.2]];
 
 function makeStart(kind: SceneKind) {
   return (el: HTMLDivElement): (() => void) => {
@@ -199,12 +214,65 @@ function makeStart(kind: SceneKind) {
         uLow: { value: colors[0] },
         uHigh: { value: colors[1] },
         uAlpha: { value: 1 },
+        uSphere: { value: kind === "mountain" ? 0 : 1 },
       },
     });
     const pts = new THREE.Points(geo, mat);
     const group = new THREE.Group();
     group.add(pts);
     scene.add(group);
+
+    // Globe et dôme : sphère pleine, halo et signaux.
+    const extra: { dispose(): void }[] = [];
+    const pings: { m: THREE.Mesh; k: number }[] = [];
+    if (kind !== "mountain") {
+      const R = kind === "dome" ? 3.2 : 1;
+      const sphere = new THREE.SphereGeometry(R * 0.992, 96, 64);
+      const body = new THREE.ShaderMaterial({
+        vertexShader: BODY_VERT,
+        fragmentShader: BODY_FRAG,
+        uniforms: {
+          uCore: { value: new THREE.Color(kind === "dome" ? "#0a1a66" : "#050a20").convertLinearToSRGB() },
+          uRim: { value: new THREE.Color(kind === "dome" ? "#7fa6ff" : "#2f63ff").convertLinearToSRGB() },
+        },
+      });
+      const core = new THREE.Mesh(sphere, body);
+      core.renderOrder = -1;
+      scene.add(core);
+      const haloGeo = new THREE.SphereGeometry(R * 1.17, 96, 64);
+      const halo = new THREE.ShaderMaterial({
+        vertexShader: BODY_VERT,
+        fragmentShader: HALO_FRAG,
+        side: THREE.BackSide,
+        transparent: true,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+        uniforms: { uHalo: { value: kind === "dome" ? 0.4 : 0.6 }, uRim: { value: new THREE.Color(kind === "dome" ? "#9db9ff" : "#3a6bff").convertLinearToSRGB() } },
+      });
+      const haloMesh = new THREE.Mesh(haloGeo, halo);
+      haloMesh.renderOrder = -2;
+      scene.add(haloMesh);
+      extra.push(sphere, body, haloGeo, halo);
+      const ring = new THREE.RingGeometry(0.72, 1, 40);
+      const dot = new THREE.CircleGeometry(0.0085 * R, 20);
+      const dotMat = new THREE.MeshBasicMaterial({ color: "#ffffff" });
+      extra.push(ring, dot, dotMat);
+      CITIES.forEach(([la, lo], k) => {
+        const a = (la * Math.PI) / 180;
+        const o = (lo * Math.PI) / 180;
+        const dir = new THREE.Vector3(Math.cos(a) * Math.cos(o), Math.sin(a), -Math.cos(a) * Math.sin(o));
+        const rm = new THREE.MeshBasicMaterial({ color: "#8fb2ff", transparent: true, opacity: 0, depthWrite: false });
+        const m = new THREE.Mesh(ring, rm);
+        const d = new THREE.Mesh(dot, dotMat);
+        for (const x of [m, d]) {
+          x.position.copy(dir).multiplyScalar(R * 1.006);
+          x.lookAt(dir.clone().multiplyScalar(R * 2));
+          group.add(x);
+        }
+        extra.push(rm);
+        pings.push({ m, k });
+      });
+    }
 
     if (kind === "dome") {
       pts.scale.setScalar(3.2);
@@ -230,9 +298,9 @@ function makeStart(kind: SceneKind) {
 
     // Pas d'interaction : la scène tourne seule, en continu, à vitesse constante.
     if (kind === "mountain") {
-      group.position.x = 0.95;
-      camera.position.set(0.9, 1.05, 3.3);
-      camera.lookAt(0.15, 0.95, 0);
+      group.position.x = small ? 0.25 : 1.0;
+      camera.position.set(0.9, 1.05, small ? 4.1 : 3.15);
+      camera.lookAt(0.15, small ? 0.75 : 0.98, 0);
     }
     const clock = new THREE.Clock();
     // Qualité adaptative : si l'ordinateur n'arrive pas à suivre 60 images/s, la finesse baisse un peu
@@ -273,14 +341,28 @@ function makeStart(kind: SceneKind) {
       }
       const t = clock.getElapsedTime();
       mat.uniforms.uTime.value = t;
-      if (kind === "mountain") group.rotation.y = t * 0.11;
+      for (const { m, k } of pings) {
+        const u = (t * 0.34 + k * 0.37) % 1;
+        m.scale.setScalar((kind === "dome" ? 3.2 : 1) * (0.012 + u * 0.075));
+        (m.material as THREE.MeshBasicMaterial).opacity = (1 - u) * (1 - u) * 0.95;
+      }
+      if (kind === "mountain") {
+        group.rotation.y = 0.5 + t * 0.09;
+        // La caméra prend de la hauteur quand on descend dans la page : le relief se découvre.
+        const k = Math.min(1, window.scrollY / Math.max(1, window.innerHeight));
+        camera.position.y += (1.05 + k * 1.25 - camera.position.y) * 0.08;
+        camera.lookAt(0.15, small ? 0.75 : 0.98 - k * 0.25, 0);
+      }
       else if (kind === "globe") {
-        group.rotation.y = -1.75 + t * 0.08;
+        group.rotation.y = -1.45 + t * 0.07;
         group.rotation.x = 0.35;
       } else group.rotation.y = -1.75 + t * 0.03;
       renderer.render(scene, camera);
     };
-    if (reduce) renderer.render(scene, camera);
+    if (reduce) {
+      frame(0);
+      ro.disconnect();
+    }
     else renderer.setAnimationLoop(frame);
 
     return () => {
@@ -289,6 +371,7 @@ function makeStart(kind: SceneKind) {
       io.disconnect();
       geo.dispose();
       mat.dispose();
+      extra.forEach((x) => x.dispose());
       renderer.dispose();
       renderer.domElement.remove();
     };
